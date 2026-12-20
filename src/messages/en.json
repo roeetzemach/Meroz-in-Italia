@@ -370,6 +370,17 @@
         "samePassword": "That's your current password. Choose a different one.",
         "generic": "The password wasn't saved. Try again in a moment, or message Roy on WhatsApp."
       }
+    },
+    "confirm": {
+      "title": "Almost in",
+      "titleRecovery": "Reset your password",
+      "body": "Press the button to sign in to your account.",
+      "bodyRecovery": "Press the button to choose a new password.",
+      "submit": "Sign in",
+      "submitRecovery": "Choose a new password",
+      "submitting": "One moment...",
+      "expired": "This link is no longer valid. Ask for a new one and we'll send it right away.",
+      "newLink": "Send me a new link"
     }
   },
   "dashboard": {

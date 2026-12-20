@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
+import { confirmUrl } from '@/lib/auth-links'
 
 function GoogleIcon() {
   return (
@@ -53,8 +54,7 @@ function LoginForm() {
     e.preventDefault()
     setIsLoading(true)
     setError(null)
-    const callbackUrl = `${window.location.origin}/${locale}/auth/callback`
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: callbackUrl } })
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: confirmUrl(window.location.origin, locale) } })
     if (error) { setError(t('errors.generic')); setIsLoading(false); return }
     setMagicLinkSent(true)
     setIsLoading(false)

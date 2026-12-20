@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
+import { safeNext } from '@/lib/auth-links'
 
 /**
  * Auth callback handler.
@@ -24,8 +25,15 @@ export async function GET(
   // If login was triggered from a protected page, go back there after auth
   // Only a path on this site: "//other.host" or "https://other.host" would turn
   // this route into an open redirect.
-  const asked = searchParams.get('redirectTo')
-  const redirectTo = asked && /^\/(?!\/)/.test(asked) && !asked.includes('\\') ? asked : `/${locale}/dashboard`
+  const redirectTo = safeNext(searchParams.get('redirectTo'), `/${locale}/dashboard`)
+
+  // A link from the token-hash email templates: confirm it on the confirm page.
+  const tokenHash = searchParams.get('token_hash')
+  if (tokenHash && !code) {
+    const url = new URL(`/${locale}/auth/confirm`, origin)
+    url.search = searchParams.toString()
+    return NextResponse.redirect(url)
+  }
 
   if (code) {
     const cookieStore = await cookies()

@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
+import { confirmUrl } from '@/lib/auth-links'
 
 // Whitelist matches Services.tsx. Anything else from the URL is silently
 // ignored — prevents arbitrary strings being injected into user metadata
@@ -71,7 +72,10 @@ export default function RegisterPage() {
     const { error } = await supabase.auth.signUp({
       email, password,
       options: {
+        emailRedirectTo: confirmUrl(window.location.origin, locale),
         data: {
+          // Lets the Supabase email templates write in the visitor's language.
+          locale,
           first_name: firstName,
           last_name: lastName,
           phone: phone || null,

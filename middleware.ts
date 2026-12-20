@@ -91,11 +91,17 @@ function rescueAuthCode(request: NextRequest): NextResponse | null {
   const { pathname, searchParams } = request.nextUrl
   const m = pathname.match(/^\/(?:(he|en)\/?)?$/)
   if (!m) return null
+  const tokenHash = searchParams.get('token_hash')
   const code = searchParams.get('code')
   const failed = searchParams.get('error_description') || searchParams.get('error')
-  if (!code && !failed) return null
+  if (!code && !tokenHash && !failed) return null
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
   const locale = m[1] ?? (cookieLocale === 'en' ? 'en' : 'he')
+  if (tokenHash) {
+    const url = new URL(`/${locale}/auth/confirm`, request.url)
+    url.search = searchParams.toString()
+    return NextResponse.redirect(url)
+  }
   if (code) {
     const url = new URL(`/${locale}/auth/callback`, request.url)
     url.searchParams.set('code', code)

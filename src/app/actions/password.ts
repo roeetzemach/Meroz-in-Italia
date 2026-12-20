@@ -3,6 +3,7 @@
 import { headers } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
 import { authEmailDryRun } from '@/lib/auth-dry-run';
+import { resetUrl } from '@/lib/auth-links';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,7 +32,7 @@ export async function requestPasswordReset(_prev: ForgotState, formData: FormDat
   if (!authEmailDryRun) {
     try {
       const supabase = await createClient();
-      const redirectTo = `${await siteOrigin()}/${locale}/auth/callback?redirectTo=/${locale}/auth/reset-password`;
+      const redirectTo = resetUrl(await siteOrigin(), locale);
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) {
         console.error('password reset request failed', error.code ?? error.status);
