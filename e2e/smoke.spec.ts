@@ -62,7 +62,7 @@ for (const locale of locales) {
         expect(res?.status()).toBe(200);
         await expect(page.locator('input[type="email"]')).toBeVisible();
         await expect(page.locator('input[type="password"]').first()).toBeVisible();
-        await expect(page.locator('button[type="submit"]')).toBeVisible();
+        await expect(page.locator('button[type="submit"]').first()).toBeVisible();
         await page.waitForLoadState('load');
         await page.waitForTimeout(1000);
         expect(errors).toEqual([]);

@@ -448,3 +448,20 @@ mark.placeholder { background: #FFF1B8; color: #4A3B05; border-radius: 4px; padd
 .authc-small a, .form-alert a { color: var(--burgundy); text-decoration: underline; font-weight: 700; }
 .authc-back { align-self: center; color: var(--burgundy); font-weight: 700; padding: 10px 0; }
 @media (min-width: 768px) { .authc-main { padding-top: 64px; } }
+.btn-google { min-height: 52px; border: 1.5px solid var(--green); background: #FFFFFF; color: var(--green); border-radius: 999px; font: inherit; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+.btn-outline-green { min-height: 52px; border: 1.5px solid var(--green); color: var(--green); border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.authc-divider { display: flex; align-items: center; gap: 12px; color: var(--brown); font-size: .9rem; }
+.authc-divider span { flex: 1; height: 1px; background: var(--line); }
+.authc-link { align-self: flex-start; color: var(--burgundy); font-weight: 700; padding: 6px 0; }
+.authc-foot { text-align: center; color: var(--brown); }
+.authc-foot a { color: var(--burgundy); font-weight: 700; }
+.authc-help a { color: var(--green); }
+.authc-chosen { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--cream); border-radius: 12px; padding: 10px 14px; color: var(--green); }
+.authc-chosen a { color: var(--burgundy); font-weight: 700; }
+.link-button { background: none; border: 0; padding: 10px 0; font: inherit; font-weight: 700; color: var(--green); text-decoration: underline; cursor: pointer; min-height: 44px; }
+.link-button-center { align-self: center; }
+.form-alert .link-button { color: inherit; padding: 4px 0 0; }
+.form-note { background: #E8F1EA; border: 1px solid var(--green); color: var(--green); border-radius: 12px; padding: 10px 14px; }
+.check-field { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--brown); }
+.check-field input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--green); }
+.check-field a { color: var(--burgundy); text-decoration: underline; }
