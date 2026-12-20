@@ -50,6 +50,8 @@ export default function RegisterPage() {
 
     if (fromUrl && (VALID_SERVICES as readonly string[]).includes(fromUrl)) {
       sessionStorage.setItem(SERVICE_STORAGE_KEY, fromUrl);
+      // Mount-time read of browser-only state (URL, sessionStorage); cannot run during SSG.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setServiceType(fromUrl);
       return;
     }
