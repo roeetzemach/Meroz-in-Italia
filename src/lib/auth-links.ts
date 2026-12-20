@@ -18,7 +18,19 @@ export function resetUrl(origin: string, locale: string) {
   return `${origin}/${locale}/auth/reset-password`;
 }
 
-/** A path on this site only: never "//host", "https://host" or a backslash trick. */
+/**
+ * A path on this site only. Rejects "//host", "https://host", backslashes and
+ * control characters (a URL parser drops tabs and newlines, so "/\t/host" would
+ * become "//host"), then confirms the parsed URL stays on the same origin.
+ */
 export function safeNext(next: string | null | undefined, fallback: string) {
-  return next && /^\/(?!\/)/.test(next) && !next.includes('\\') ? next : fallback;
+  if (!next || !/^\/(?!\/)/.test(next) || next.includes('\\') || /[\u0000-\u001F\u007F]/.test(next)) return fallback;
+  try {
+    const base = 'https://same.invalid';
+    const u = new URL(next, base);
+    if (u.origin !== base) return fallback;
+    return `${u.pathname}${u.search}${u.hash}`;
+  } catch {
+    return fallback;
+  }
 }

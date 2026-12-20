@@ -26,6 +26,9 @@ for (const locale of ['he', 'en'] as const) {
     });
 
     test('wrong password gets the translated message (real Supabase, no email sent)', async ({ page }) => {
+      // Calls the production auth service, so it runs only when asked (LIVE_AUTH=1),
+      // never on every test run.
+      test.skip(!process.env.LIVE_AUTH, 'set LIVE_AUTH=1 to run against the real auth service');
       await page.goto(`/${locale}/auth/login`);
       await page.getByLabel(l.email).fill('no-such-user@example.com');
       await page.getByLabel(l.password).fill('wrong-password-123');

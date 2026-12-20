@@ -20,14 +20,19 @@ comment on table public.callback_requests is 'Homepage call-back form. Insert-on
 alter table public.callback_requests enable row level security;
 
 revoke all on public.callback_requests from anon, authenticated;
-grant insert on public.callback_requests to anon, authenticated;
+-- Column-level grant: the API may send only these five values. Time stamps,
+-- status and id are always set by the database (review 2026-12-20, finding 11).
+grant insert (name, phone, service, locale, privacy_policy_version)
+  on public.callback_requests to anon, authenticated;
 
 drop policy if exists callback_requests_public_insert on public.callback_requests;
 create policy callback_requests_public_insert on public.callback_requests
   for insert to anon, authenticated
   with check (status = 'new');
 
--- Rate limit: one request per phone number per 10 minutes, 30 requests per minute in total.
+-- Rate limit: one request per phone number per 10 minutes, and at most 60
+-- requests in total per 10 minutes. The trigger also forces the server-side
+-- values, so a client cannot back-date a row past the limit.
 create or replace function public.callback_requests_rate_limit()
 returns trigger
 language plpgsql
@@ -35,13 +40,16 @@ security definer
 set search_path = public
 as $$
 begin
+  new.created_at := now();
+  new.privacy_consent_at := now();
+  new.status := 'new';
   if exists (
     select 1 from public.callback_requests
     where phone = new.phone and created_at > now() - interval '10 minutes'
   ) then
     raise exception 'rate_limited' using errcode = 'P0001';
   end if;
-  if (select count(*) from public.callback_requests where created_at > now() - interval '1 minute') >= 30 then
+  if (select count(*) from public.callback_requests where created_at > now() - interval '10 minutes') >= 60 then
     raise exception 'rate_limited' using errcode = 'P0001';
   end if;
   return new;

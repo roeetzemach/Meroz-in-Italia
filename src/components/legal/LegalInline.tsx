@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 // and web addresses. A placeholder is shown marked, so it is never mistaken for
 // final text (CLAUDE.md: every placeholder is marked in the UI).
 const PHONE = /^\+\d[\d -]{6,}\d$/;
-const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]|[\w.+-]+@[\w-]+\.[\w.-]*\w|https?:\/\/[^\s)]+|\+\d[\d -]{6,}\d)/g;
+const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]|[\w][\w.+-]*@[\w-]+\.[\w.-]*\w|https?:\/\/[^\s)]+|\+\d[\d -]{6,}\d)/g;
 
 export default function LegalInline({ text }: { text: string }) {
   const out: ReactNode[] = [];

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { safeNext } from '../src/lib/auth-links';
 import he from '../src/messages/he.json' with { type: 'json' };
 import en from '../src/messages/en.json' with { type: 'json' };
 
@@ -53,11 +54,15 @@ for (const locale of ['he', 'en'] as const) {
   });
 }
 
-test('callback never redirects to another site', async ({ request }) => {
-  // No code: goes to login with the error flag, whatever redirectTo says.
-  for (const bad of ['//evil.example', 'https://evil.example', '/\\evil.example']) {
-    const res = await request.get(`/he/auth/callback?redirectTo=${encodeURIComponent(bad)}`, { maxRedirects: 0 });
-    const loc = res.headers()['location'] ?? '';
-    expect(loc).not.toContain('evil.example');
+test('safeNext keeps every sign-in redirect on this site', () => {
+  // Unit check of the sanitizer every auth redirect goes through. Each bad value
+  // here once escaped, or would escape, to another host.
+  const fb = '/he/dashboard';
+  for (const bad of ['//evil.example', 'https://evil.example', '/\\evil.example', '/\t/evil.example',
+    '/\n/evil.example', '/\r/evil.example', '\t//evil.example', 'javascript:alert(1)', '/%0a/x', '', null]) {
+    const out = safeNext(bad as string | null, fb);
+    expect(new URL(out, 'https://www.merozinitalia.com').host, JSON.stringify(bad)).toBe('www.merozinitalia.com');
   }
+  expect(safeNext('/en/dashboard?x=1#a', fb)).toBe('/en/dashboard?x=1#a');
+  expect(safeNext('/he/auth/reset-password', fb)).toBe('/he/auth/reset-password');
 });
