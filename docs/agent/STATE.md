@@ -15,6 +15,8 @@ Last updated: 2026-12-20 (first loop session, G0)
   noindex) and footer legal links. Sign-in rescue for codes landing on the homepage.
 - Also done: forgot-password and reset pages (real-email run waits for H22);
   callback open-redirect fixed.
+- Also done (4d13407): email links that work in any browser (`/auth/confirm`),
+  Supabase email templates ready (H21, paste after G1 merge).
 - Next tasks, in order: login/register rebuilt to their artboards with the
   distinct error messages, register autofill bug, 404/error pages,
   robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
@@ -169,9 +171,9 @@ Report the whole queue at G0 and the open part at every gate.
 | H16 | Roee | RESOLVED 2026-12-20 (project restored, auth answers again). Was: URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
 | H17 | Roee | Vercel preview links ask for a Vercel login, so the agent cannot test them. Either switch off Vercel Authentication for previews (Project Settings, Deployment Protection), or create a "Protection Bypass for Automation" secret there and put it in `.env.local` as `VERCEL_AUTOMATION_BYPASS_SECRET` (do not paste it in chat) | Milestone QA runs on a local production build; Roee opens previews while logged in to Vercel | Milestone QA on previews |
 | H18 | Roy | RESOLVED 2026-12-20 by Roee: WhatsApp uses the Italian number +39 351 723 1156 (`src/lib/contact.ts`). | - | - |
-| H19 | Roee | ROOT CAUSE FOUND 2026-12-20. The forwarded email ("Confirm Your Signup", Supabase default English template) links with `redirect_to=https://merozinitalia.com`. Reason: production serves from `www.merozinitalia.com` (the bare domain 308s to www), the login page asks Supabase to return to `https://www.merozinitalia.com/{locale}/auth/callback`, and the Supabase redirect allow-list has only the bare domain, so Supabase falls back to the Site URL (homepage) and the one-time code is never used. Same for Google sign-in and registration emails: on production only password sign-in can work. Fix in code on ms/1-trust: middleware forwards `?code=` from `/` or `/{locale}` to the callback (e2e/auth-rescue.spec.ts). Fix in Supabase: see H20. Still to retest end to end after H20 | none | G0 auth tick |
+| H19 | Roee | IN PROGRESS. Allow-list fixed (H20). Retest 2026-12-20 17:02: magic link for r.tzemach@albyan.de, forwarded to Gmail, opened in Chrome -> `/en/auth/login?error=callback_failed`. The email link was right (`redirect_to=https://www.merozinitalia.com/en/auth/callback`) and no `#error` fragment came back, so Supabase accepted the token and the failure was the code exchange: either the link was opened later than the 5-minute PKCE flow window or in a browser without the code-verifier cookie. Cannot confirm without the auth logs (H1). Fix built (4d13407): token-hash links via `/[locale]/auth/confirm`, live after G1 + H21 | none | G0 auth tick |
 | H20 | Roee | RESOLVED 2026-12-20. Roee changed the Supabase URL settings. Verified: Supabase now returns to `https://www.merozinitalia.com/he/auth/callback` instead of falling back to the homepage. End-to-end retest of a sign-in link on production: H19 | none | done |
-| H21 | Roee | Supabase auth email templates are the default English ones ("Confirm your signup", "powered by Supabase"). Hebrew/English branded templates need texts from the emails chat and a dashboard change | Agent writes working versions in M1, Roee pastes them at G1 | G1 |
+| H21 | Roee | Paste the three Supabase auth email templates from `docs/agent/supabase-email-templates.md` (Hebrew/English, built from `content/emails/`). ONLY after the code with `/[locale]/auth/confirm` is on production, else every auth email breaks. Auth-provider setting, so Roee does it | Default English templates stay until then | Right after the G1 merge |
 | H22 | Roee | Permission to create one test account on the live database, `roeetzemach+meroztest@gmail.com` (Gmail delivers it to Roee's inbox, which the agent can read). Used only for end-to-end tests of sign-up, sign-in by link, Google-free password reset. Creating an account needs a yes | Until then sign-up/reset are tested with the email step skipped (dry run) | Before G1 |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
@@ -260,7 +262,23 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   line and everything from "## שאלות פתוחות"/"## Open questions" on, and shows
   its own draft banner while `status` is not `approved`. No Markdown library.
 
+- 2026-12-20 (agent): every email link lands on `/[locale]/auth/confirm` and
+  signs in only on a button press (token hash + verifyOtp). Reason: the code
+  flow fails when the link is opened in another browser or after 5 minutes,
+  which is what happened to Roee (H19), and business mail scanners can use up
+  a GET link. One extra tap for the visitor.
+- 2026-12-20 (agent): Supabase email templates hold both languages and pick
+  by `user_metadata.locale`, stored at sign-up from now on; default Hebrew.
+  Subject lines carry both languages (one subject field per template).
+
 ## Content problems for the parallel chats and Roy
+
+- `content/emails/*` end every client email with `https://wa.me/972544614060`
+  (Israeli number); the site uses the Italian number (H18). Same question as
+  the legal texts below.
+- `content/emails/password-reset.*` tells the reader to tap "שכחת סיסמה?" /
+  "Forgot password?"; the site link now reads "שכחתם סיסמה?" / "Forgot your
+  password?" (from `content/microcopy`). Small mismatch for the emails chat.
 
 - `content/legal/privacy.*` and `terms.*` list WhatsApp as the Israeli number
   +972 544614060, while every WhatsApp button on the site uses the Italian
@@ -274,6 +292,9 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, sixth run: H20 confirmed fixed. Roee's retest of a sign-in link
+  failed at the code exchange (H19). Built `/auth/confirm` token-hash flow and
+  generated the Supabase templates (H21). 160 tests green.
 - 2026-12-20, fifth run: Roee said he will make the H20 Supabase change.
   Built legal pages + footer links, forgot/reset password pages, fixed an open
   redirect in the sign-in callback. 140 tests green. Asked Roee for H22.
