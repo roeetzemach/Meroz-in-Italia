@@ -27,8 +27,8 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
   preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
-- G0: done except the database baseline (H1), a full signup run (H19) and
-  preview QA (H17). Report: `docs/agent/reports/G0.md`.
+- G0: done except the database baseline (H1) and preview QA (H17). Production
+  auth check passed 2026-12-20 (sign-in link, client area, sign out). Report: `docs/agent/reports/G0.md`.
 - Gate GD: homepage approved. Other screens wait for H12.
 - Next gate: G1. Launch target: 2026-12-31.
 - Production auth: restored on 2026-12-20 (see H16).
@@ -174,7 +174,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H16 | Roee | RESOLVED 2026-12-20 (project restored, auth answers again). Was: URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
 | H17 | Roee | Vercel preview links ask for a Vercel login, so the agent cannot test them. Either switch off Vercel Authentication for previews (Project Settings, Deployment Protection), or create a "Protection Bypass for Automation" secret there and put it in `.env.local` as `VERCEL_AUTOMATION_BYPASS_SECRET` (do not paste it in chat) | Milestone QA runs on a local production build; Roee opens previews while logged in to Vercel | Milestone QA on previews |
 | H18 | Roy | RESOLVED 2026-12-20 by Roee: WhatsApp uses the Italian number +39 351 723 1156 (`src/lib/contact.ts`). | - | - |
-| H19 | Roee | RESOLVED 2026-12-20. A sign-in link for r.tzemach@albyan.de, opened straight from that inbox in the same Chrome within minutes, lands on the production client area (evidence/g0/prod-magic-link-dashboard.png). Confirms the earlier failure was the forwarding/delay (PKCE), fixed for G1 by /auth/confirm + H21. Only log out is still unverified | none | done |
+| H19 | Roee | RESOLVED 2026-12-20. A sign-in link for r.tzemach@albyan.de, opened straight from that inbox in the same Chrome within minutes, lands on the production client area (evidence/g0/prod-magic-link-dashboard.png). Confirms the earlier failure was the forwarding/delay (PKCE), fixed for G1 by /auth/confirm + H21. Log out verified the same day (lands on /en, signed out) | none | done |
 | H20 | Roee | RESOLVED 2026-12-20. Roee changed the Supabase URL settings. Verified: Supabase now returns to `https://www.merozinitalia.com/he/auth/callback` instead of falling back to the homepage. End-to-end retest of a sign-in link on production: H19 | none | done |
 | H21 | Roee | Paste the three Supabase auth email templates from `docs/agent/supabase-email-templates.md` (Hebrew/English, built from `content/emails/`). ONLY after the code with `/[locale]/auth/confirm` is on production, else every auth email breaks. Auth-provider setting, so Roee does it | Default English templates stay until then | Right after the G1 merge |
 | H22 | Roee | Permission to create one test account on the live database, `roeetzemach+meroztest@gmail.com` (Gmail delivers it to Roee's inbox, which the agent can read). Used only for end-to-end tests of sign-up, sign-in by link, Google-free password reset. Creating an account needs a yes | Until then sign-up/reset are tested with the email step skipped (dry run) | Before G1 |

@@ -43,7 +43,7 @@ tooling every later milestone depends on. No visible feature work.
       dismiss every item under "Observed, unverified" in STATE. Screenshots in
       `docs/agent/evidence/`. Evidence: `docs/agent/evidence/g0/` (screenshots,
       `live-audit.json`, `scripts/audit-live.mjs`). Results written into STATE.
-- [ ] Production auth check: register a test user, confirm email, log in, log
+- [x] Production auth check: register a test user, confirm email, log in, log
       out, Google button reaches Google. If it fails, check whether the Supabase
       project is paused.
       FAILED 2026-12-20 morning: the Supabase host returned NXDOMAIN (H16).
@@ -56,7 +56,8 @@ tooling every later milestone depends on. No visible feature work.
       lands on the client area ("Welcome, r.tzemach@albyan.de",
       `evidence/g0/prod-magic-link-dashboard.png`). Needed H20 (www in the Supabase
       allow-list). A forwarded link opened later fails (PKCE window/browser), fixed for
-      G1 by `/auth/confirm` + H21. Still open: log out.
+      G1 by `/auth/confirm` + H21. Log out (Roee, 2026-12-20): "Sign out" lands on
+      https://www.merozinitalia.com/en, signed out. All steps passed.
 - [ ] Database baseline (needs H1): export the live schema to
       `supabase/migrations/0000_baseline.sql`. Then verify and record: table list,
       RLS on or off per table, every policy expression, `is_admin()`,
