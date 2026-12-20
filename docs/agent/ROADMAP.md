@@ -122,7 +122,10 @@ Redesign (after GD)
       no step indicator and no "continue to payment" on register until M3 (payment does
       not exist yet); separate privacy checkbox instead of the combined terms+privacy box
       (privacy-notes, legal call for H8). Built before H12: flagged for G1.
-- [ ] Not-found and error pages to the not-found artboard.
+- [x] Not-found and error pages to the not-found artboard.
+      Evidence 2026-12-20, commit 57669af: `e2e/errors.spec.ts` green (he/en 404 with status
+      404 for one- and multi-segment paths, error page without the error text).
+      Screenshots `evidence/m1/404-he-390.png`, `error-en-390.png`.
 - [ ] Client area shell to its artboard, with real data only where it exists in
       M1 (name, service). The payment, meeting and files cards arrive in M3.
 - [ ] Call-back form, if H13 says yes: saves a lead on the server, validates,
@@ -181,7 +184,10 @@ Account flows
       Evidence 05320ec: `src/lib/auth-errors.ts`; `e2e/auth-errors.spec.ts` (every failure
       maps to its own key, present in both languages); `e2e/auth.spec.ts` (field
       messages, real wrong-password answer from Supabase shown translated).
-- [ ] Branded 404 and error pages in both locales.
+- [x] Branded 404 and error pages in both locales.
+      Evidence 2026-12-20, commit 57669af: `e2e/errors.spec.ts` green (he/en 404 with status
+      404 for one- and multi-segment paths, error page without the error text).
+      Screenshots `evidence/m1/404-he-390.png`, `error-en-390.png`.
 
 Machines as an audience (rules in BRIEF)
 - [ ] `robots.txt` with an explicit allow policy for search and AI crawlers on

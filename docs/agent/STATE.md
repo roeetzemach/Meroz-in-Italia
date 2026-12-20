@@ -21,7 +21,8 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Open in auth (not yet in ROADMAP as tasks, raised at G1): first-time Google
   users skip the privacy notice (privacy-notes asks for a one-time consent
   screen); a service chosen before "continue with Google" is not kept.
-- Next tasks, in order: 404/error pages,
+- Also done (57669af): translated 404 and error pages.
+- Next tasks, in order:
   robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
@@ -303,6 +304,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, ninth run: G0 production auth check passed (sign out verified by
+  Roee). 404 and error pages built. 218 tests green.
 - 2026-12-20, eighth run: login and register rebuilt with distinct errors and
   the autofill fix. 206 tests green.
 - 2026-12-20, seventh run: Roee confirmed production sign-in by link works (H19
