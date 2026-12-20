@@ -53,9 +53,15 @@ export async function GET(
       }
     )
 
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code)
 
     if (!error) {
+      // First Google sign-in: the privacy notice and consent come first.
+      if (!data.user?.user_metadata?.privacy_consent_at) {
+        const url = new URL(`/${locale}/auth/consent`, origin)
+        url.searchParams.set('next', redirectTo)
+        return NextResponse.redirect(url)
+      }
       // Session established — send the user where they were going
       return NextResponse.redirect(new URL(redirectTo, origin))
     }

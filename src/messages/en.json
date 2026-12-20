@@ -393,6 +393,15 @@
       "passwordRequiredLogin": "We're missing your password. Enter it to sign in.",
       "passwordTooShort": "The password needs at least 8 characters. Add a few more and try again.",
       "privacyRequired": "Please accept the Privacy Policy to sign up."
+    },
+    "consent": {
+      "metaTitle": "Privacy policy consent",
+      "title": "One step before you continue",
+      "intro": "This is your first sign-in with Google. Before we open your account area, please confirm the Privacy Policy.",
+      "continue": "Confirm and continue",
+      "submitting": "Saving...",
+      "decline": "Not now, sign out",
+      "required": "To continue, please confirm the Privacy Policy."
     }
   },
   "dashboard": {

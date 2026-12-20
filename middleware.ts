@@ -77,6 +77,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
+  // Signed in but never agreed to the privacy policy (a first-time Google
+  // sign-in skips the register form): ask once before the client area.
+  if (isProtected && user && !user.user_metadata?.privacy_consent_at) {
+    const consentUrl = new URL(`/${detectedLocale}/auth/consent`, request.url)
+    consentUrl.searchParams.set('next', pathname)
+    return NextResponse.redirect(consentUrl)
+  }
+
   // Authenticated user on login/register → redirect to dashboard
   if (isAuthPage && user) {
     return NextResponse.redirect(

@@ -9,7 +9,7 @@ const PAGES = [
   '/auth/forgot-password', '/auth/reset-password', '/auth/confirm?token_hash=x&type=email',
   '/no-such-page',
 ];
-const LOCAL_ONLY = ['/qa-dashboard?name=Noa&service=full_planning', '/qa-dashboard', '/qa-error'];
+const LOCAL_ONLY = ['/qa-dashboard?name=Noa&service=full_planning', '/qa-dashboard', '/qa-error', '/qa-consent'];
 const remote = Boolean(process.env.BASE_URL);
 
 for (const locale of ['he', 'en'] as const) {
