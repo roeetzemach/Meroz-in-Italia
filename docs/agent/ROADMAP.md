@@ -42,7 +42,7 @@ tooling every later milestone depends on. No visible feature work.
 - [x] Live-site audit of https://merozinitalia.com in both locales. Confirm or
       dismiss every item under "Observed, unverified" in STATE. Screenshots in
       `docs/agent/evidence/`. Evidence: `docs/agent/evidence/g0/` (screenshots,
-      `live-audit.json`, `scripts/audit-live.cjs`). Results written into STATE.
+      `live-audit.json`, `scripts/audit-live.mjs`). Results written into STATE.
 - [ ] Production auth check: register a test user, confirm email, log in, log
       out, Google button reaches Google. If it fails, check whether the Supabase
       project is paused.

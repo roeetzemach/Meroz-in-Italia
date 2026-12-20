@@ -65,7 +65,7 @@ Accounts and billing
 
 ## G0 audit results (2026-12-20)
 
-Evidence: `docs/agent/evidence/g0/`, produced by `node scripts/audit-live.cjs`.
+Evidence: `docs/agent/evidence/g0/`, produced by `node scripts/audit-live.mjs`.
 
 - CONFIRMED, severe: Supabase project `tgeifs…` (the URL in `.env.local` and in
   the production bundle) returns NXDOMAIN. Every auth call on production fails

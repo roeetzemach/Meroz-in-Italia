@@ -27,7 +27,7 @@ for (const locale of locales) {
     test('language toggle switches locale', async ({ page }) => {
       const other = locale === 'he' ? 'en' : 'he';
       await page.goto(`/${locale}`);
-      await page.locator('nav .lang-btn').first().click();
+      await page.locator('header .header-lang').click();
       await expect(page).toHaveURL(new RegExp(`/${other}/?$`));
       await expect(page.locator('html')).toHaveAttribute('lang', other);
     });
@@ -49,9 +49,9 @@ for (const locale of locales) {
       for (const h of hrefs) expect(h).toMatch(/^https:\/\/wa\.me\/\d+/);
     });
 
-    test('login link in navbar reaches login page', async ({ page }) => {
+    test('login link in header reaches login page', async ({ page }) => {
       await page.goto(`/${locale}`);
-      await page.locator(`nav a[href="/${locale}/auth/login"]`).click();
+      await page.locator(`header a[href="/${locale}/auth/login"]`).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/auth/login`));
     });
 

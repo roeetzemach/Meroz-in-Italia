@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const locales = ['he', 'en'];
 // Keys that are empty on purpose in one locale (grammar differs). Keep this list short.
-const allowEmpty = new Set(['en:hero.headlineAccent']);
+const allowEmpty = new Set(['he:home.reviews.translationNote']);
 const flat = (obj, prefix = '', out = {}) => {
   for (const [k, v] of Object.entries(obj)) {
     const key = prefix ? `${prefix}.${k}` : k;

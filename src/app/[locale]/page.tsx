@@ -1,45 +1,53 @@
 import { setRequestLocale } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Services from '@/components/Services';
-import WhyUs from '@/components/WhyUs';
-import Testimonials from '@/components/Testimonials';
-import CTASection from '@/components/CTASection';
-import Footer from '@/components/Footer';
-import WAFloat from '@/components/WAFloat';
-import FadeObserver from '@/components/FadeObserver';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
+import Hero from '@/components/home/Hero';
+import WhyUs from '@/components/home/WhyUs';
+import Services from '@/components/home/Services';
+import HowItWorks from '@/components/home/HowItWorks';
+import About from '@/components/home/About';
+import Reviews from '@/components/home/Reviews';
+import Faq from '@/components/home/Faq';
+import Contact from '@/components/home/Contact';
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
+type Props = { params: Promise<{ locale: string }> };
 
+// Every section is a server component: the whole page text is in the first HTML
+// response, nothing waits for JavaScript or a scroll to become visible.
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Read auth state on the server so the navbar renders the correct
-  // login/account button on first paint — no flash of wrong state.
-  // The Navbar then subscribes client-side to keep this fresh on
-  // login/logout from other tabs.
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  // Auth state read on the server so the header shows the right link on first paint.
+  // If Supabase is unreachable the page still renders, as logged out.
+  let isLoggedIn = false;
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getUser();
+    isLoggedIn = Boolean(data.user);
+  } catch {
+    isLoggedIn = false;
+  }
+
+  const altLocale = locale === 'he' ? 'en' : 'he';
 
   return (
-    <>
-      <Navbar initialUser={user} />
-      <main>
+    <div id="top">
+      <SiteHeader locale={locale} isLoggedIn={isLoggedIn} altLocaleHref={`/${altLocale}`} />
+      <main id="main">
         <Hero />
-        <About />
-        <Services />
         <WhyUs />
-        <Testimonials />
-        <CTASection />
+        <Services locale={locale} />
+        <HowItWorks />
+        <About />
+        <Reviews />
+        <Faq />
+        <Contact />
       </main>
-      <Footer />
-      <WAFloat />
-      <FadeObserver />
-    </>
+      <SiteFooter />
+      <WhatsAppFloat />
+    </div>
   );
 }

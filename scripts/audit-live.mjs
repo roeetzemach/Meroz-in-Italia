@@ -1,5 +1,5 @@
-// G0 live-site audit. Usage: node scripts/audit-live.cjs [baseUrl] [outDir]
-const { chromium } = require('@playwright/test');
+// G0 live-site audit. Usage: node scripts/audit-live.mjs [baseUrl] [outDir]
+import { chromium } from '@playwright/test';
 const base = process.argv[2] || 'https://merozinitalia.com';
 const out = process.argv[3] || 'docs/agent/evidence/g0';
 (async () => {

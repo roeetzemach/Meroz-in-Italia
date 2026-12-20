@@ -1,215 +1,258 @@
 {
-  "nav": {
-    "langToggle": "עב",
-    "cta": "Let's Talk",
-    "login": "Sign in",
-    "myAccount": "My Account"
-  },
-  "hero": {
-    "eyebrow": "Roy Meroz — Living and breathing Tuscany",
-    "headlineLine1": "The Italy trip",
-    "headlineLine2": "you've dreamed of.",
-    "headlineAccent": "",
-    "headlineItalic": "Planned for you.",
-    "sub": "I've been living and studying in Tuscany for three years. The places I find — family wineries, villages hidden from the tourist trail, restaurants no guidebook mentions — that's what I bring to your trip.",
-    "ctaPrimary": "See the packages",
-    "or": "or",
-    "ctaSecondary": "Not sure yet — let's talk",
-    "waMsg": "Hi Roy, I'm not sure yet which option suits me - can we talk?"
-  },
-  "about": {
-    "label": "About Me",
-    "quote": "\"I'm not a tour guide. I'm someone who lives here, loves this place, and wants you to experience it the way it deserves.\"",
-    "p1": "My name is Roy Meroz. I've been living and studying medicine in Italy for three years. In my free time I pursue a hobby that became a calling — finding the less-visited corners of Tuscany and northern Italy.",
-    "p2": "Towns frozen in time. Panoramic lake views. Generous wineries with tastings paired with local cheeses and cured meats. Restaurants where I've eaten real Tuscan food — not what's served to tourists.",
-    "p3": "All of this is what I bring to planning your trip.",
-    "sig": "— Roy Meroz | רועי מרוז, Tuscany 🍷"
-  },
-  "services": {
-    "label": "Our Packages",
-    "headline1": "Choose what",
-    "headlineItalic": "works for you",
-    "intro": "Not sure which fits? Send a message and Roy will walk you through all options. No commitment.",
-    "howItWorks": "How it works ←",
-    "waFallback": "or message on WhatsApp",
-    "packages": [
-      {
-        "badge": "Most Popular",
-        "icon": "🗺️",
-        "title": "Full Trip Planning",
-        "desc": "From understanding your needs to an approved, booked itinerary — everything handled. You leave with everything ready.",
-        "includes": [
-          "Personal questionnaire + two Zoom calls",
-          "Detailed day-by-day itinerary",
-          "Restaurant, winery & activity bookings",
-          "Area info files + recommendations",
-          "Full accompaniment during the trip 🍷"
-        ],
-        "price": "€195",
-        "priceDir": "ltr",
-        "priceUnit": "for a 7-day trip",
-        "priceAlt": "5 days — €165 | Each extra day — €15",
-        "steps": [
-          "Choose package & pay deposit",
-          "Fill personal questionnaire & schedule first Zoom",
-          "First Zoom — introductions, approve general direction",
-          "Receive info files + planned itinerary, schedule second call",
-          "Second Zoom — review itinerary, changes, final approval",
-          "Bookings + departure + accompaniment throughout"
-        ],
-        "cta": "Let's start",
-        "waMsg": "Hi Roy, I'm interested in Full Trip Planning to Tuscany 🍷"
+  "home": {
+    "header": {
+      "homeLabel": "Meroz in Italia, back to top",
+      "skip": "Skip to content",
+      "navLabel": "Main navigation",
+      "nav": {
+        "services": "Services",
+        "how": "How it works",
+        "about": "About me",
+        "reviews": "Reviews",
+        "faq": "FAQ"
       },
-      {
-        "icon": "☕",
-        "title": "Consultation Call",
-        "desc": "A full picture of Tuscany — recommendations, region breakdown, and a trip framework. You take it from there.",
-        "includes": [
-          "One Zoom call",
-          "Detailed recommendations tailored to you",
-          "Trip framework / outline",
-          "Full breakdown of regions"
-        ],
-        "price": "€80",
-        "priceDir": "ltr",
-        "priceUnit": "per consultation 🥂",
-        "steps": [
-          "Send a message & schedule the Zoom call",
-          "One Zoom call — questions, recommendations, building a framework",
-          "You continue planning independently with all the tools you received"
-        ],
-        "cta": "Book a call",
-        "waMsg": "Hi Roy, I'd like to book a consultation call ☕"
-      },
-      {
-        "icon": "🏨",
-        "title": "Existing Trip Advisory",
-        "desc": "Already have an itinerary but something's missing? Roy reviews it, flags the gaps, and adds the places that will upgrade it.",
-        "includes": [
-          "Review & critique of your existing itinerary",
-          "Recommendations to upgrade & fill gaps",
-          "Hidden gems no guidebook mentions"
-        ],
-        "price": "€95",
-        "priceDir": "ltr",
-        "priceUnit": "for existing trip 🍷",
-        "steps": [
-          "Send Roy your existing itinerary before the call",
-          "Zoom call — go through itinerary, critique, upgrades, add hidden spots",
-          "You leave with an upgraded itinerary"
-        ],
-        "cta": "Send your itinerary",
-        "waMsg": "Hi Roy, I'd like advisory for my existing trip 🏨"
-      }
-    ],
-    "addons": [
-      {
-        "title": "Organized Route Map",
-        "desc": "Visual map of all stops, order, distances",
-        "price": "+€30"
-      },
-      {
-        "title": "Single Attraction Booking",
-        "desc": "Just need one booking? That works too",
-        "price": "+€5"
-      }
-    ]
-  },
-  "why": {
-    "label": "Why Meroz In Italia",
-    "headline1": "More than a travel agent.",
-    "headlineItalic": "The local who became a friend.",
-    "cards": [
-      {
-        "icon": "🗺️",
-        "title": "Real Local Knowledge",
-        "text": "Roy doesn't plan from a screen. He lives in Tuscany and finds the places you can't Google."
-      },
-      {
-        "icon": "✍️",
-        "title": "Fully Personalized",
-        "text": "Every trip built from scratch around who you are. No two trips alike."
-      },
-      {
-        "icon": "🤝",
-        "title": "Full Support",
-        "text": "From first call until you're home — you're never alone. Roy is available during the trip too."
-      },
-      {
-        "icon": "🍷",
-        "title": "Places With No Guidebook",
-        "text": "Family wineries, villages frozen in time, local chefs — the corners Roy finds for you."
-      }
-    ]
-  },
-  "testimonials": {
-    "label": "What People Say",
-    "headline1": "Clients who came back",
-    "headlineItalic": "and can't stop talking about it",
-    "readMore": "Read more",
-    "readLess": "Less",
-    "reviews": [
-      {
-        "quote": "We traveled as 6 people — 4 days in Tuscany and 2 in Florence — and the decision to go with Roy Meroz was one of the best we made. He built us a precise, smooth itinerary that balanced attractions, great food, scenery and genuine downtime with no stress. Beyond the planning, he was available throughout the trip: answered questions, gave extra recommendations, and gave us tips that upgraded every single day. We felt like we had someone truly looking out for us. If you are planning a trip and want peace of mind and an itinerary that actually works — do not think twice.",
-        "author": "Eden Patel",
-        "city": ""
-      },
-      {
-        "quote": "I want to leave a glowing recommendation for Roy Meroz who planned our trip to Tuscany, Florence and Umbria. Thanks to him we had a dream week, planned so cleverly that it saved us enormous energy and took us to places we never would have found on our own. A boutique hotel in San Gimignano, a day in Florence with Roy himself, truffle hunting, Christmas markets, breathtaking views, a winery in Umbria, and a stunning boutique hotel on Lake Bolsena. Throughout it all Roy was present, warm, attentive to every detail, and open to last-minute changes. If you are planning a trip to Tuscany — do not hesitate. It is simply worth it.",
-        "author": "Carmi Shimron",
-        "city": ""
-      },
-      {
-        "quote": "If you are planning a Tuscany trip and want an honest recommendation — this is for you. It took us a while to hire a professional planner because we thought we could do it ourselves. But then we started and discovered that Tuscany is a land of endless possibilities, which led us to Roy Meroz. Roy is a pro who knows Tuscany inside out and was with us throughout the entire trip — from planning all the way until we landed back home. The communication, guidance, restaurant recommendations, and even remote help booking a table late at night reminded us that there is no substitute for close, attentive human support. We would do it again with you in a heartbeat.",
-        "author": "Aviv Koren",
-        "city": ""
-      },
-      {
-        "quote": "A warm recommendation! I had long dreamed of a trip to Italy, and my husband decided to make it happen. From the very first conversation with Roy it was clear we had found the right person. Roy and his sister Adi guided us with calm, warmth, and real professionalism — even accounting for traveling with a 15-month-old baby. Every detail was planned, from accommodation to the daily route to constant check-ins. Every day felt magical — wine tastings in Montalcino, hot springs, peaceful days in the Florentine countryside, and the incredible town of Volterra. Thank you Roy and Adi — it was a trip far beyond what we could have imagined.",
-        "author": "Ella Fridman-Waisberg",
-        "city": ""
-      },
-      {
-        "quote": "We visited multiple locations with complex logistics, some requiring long drives after landing in Rome. We started planning with Roy almost a year in advance, and he tailored the trip to us perfectly. Many last-minute changes during the trip were handled with detailed and pleasant responses. We even got to meet him in person in Florence. I warmly recommend him to anyone planning a trip to Italy.",
-        "author": "Sharon Cohen",
-        "city": ""
-      },
-      {
-        "quote": "After seeing many recommendations for Roy Meroz in a Tuscany travel group, we decided to reach out — and our intuition was absolutely right. Roy and Liead organized a trip that was so precise, invested and perfect. Every detail was felt, including parking at each location. The hotel and restaurant recommendations were outstanding. Throughout the trip we received fast responses and support, and they sent daily messages checking how we were doing. Because of you we had an unforgettable trip.",
-        "author": "Cochi Horesh",
-        "city": ""
-      },
-      {
-        "quote": "We are back from two wonderful weeks in Tuscany. I want to recommend Roy Meroz and his sister Adi, who we turned to when we felt overwhelmed by information. We received personal attention from the first call, help with all the technical details — bus from the airport, nearest parking, best museum tickets — and every small detail before and during the trip. On one stormy day when we were stuck in the car, Roy immediately sent us a nearby coffee shop to wait in. Everything is marked on a clear map and well explained. Thank you Roy and Adi!",
-        "author": "Galil Tzuri",
-        "city": ""
-      },
-      {
-        "quote": "A must recommendation! We just returned from our perfect trip to Tuscany, and it was truly all thanks to Roy Meroz who built us a dream itinerary and was available at any hour for any change we wanted to make. We managed to experience Tuscany on a much deeper level because of him. He knows everything and all the most authentic places.",
-        "author": "Yael Shiri",
-        "city": ""
-      }
-    ]
-  },
-  "cta": {
-    "label": "Ready to start?",
-    "headline1": "Tuscany is waiting.",
-    "headlineItalic": "Let's plan together.",
-    "sub": "Send a WhatsApp message and Roy will get back to you. No forms, no bureaucracy — just a real conversation.",
-    "whatsapp": "Contact on WhatsApp",
-    "waMsg": "Hi Roy, I'm interested in your trip planning service",
-    "secondary": "See packages & pricing",
-    "note": "+39 351-723-1156 | @Meroz_In_Toscana"
-  },
-  "footer": {
-    "tagline": "The Authentic Tuscany Experience",
-    "links": [
-      { "label": "About Roy", "href": "about" },
-      { "label": "Packages & Pricing", "href": "services" },
-      { "label": "Why Us", "href": "why" },
-      { "label": "Reviews", "href": "reviews" }
-    ],
-    "copyright": "© 2025 Meroz In Italia"
+      "langSwitch": "עברית",
+      "langSwitchLabel": "גרסה בעברית",
+      "login": "Sign in",
+      "myAccount": "My account",
+      "cta": "Let's talk"
+    },
+    "hero": {
+      "eyebrow": "Roy Meroz · lives and breathes Tuscany",
+      "line1": "The Italy trip",
+      "line2": "you've dreamed of.",
+      "accent": "Planned for you.",
+      "sub": "Family wineries, tucked-away villages and restaurants tourists never find. I live in Tuscany, and that's what I bring to your trip.",
+      "ctaPrimary": "Start planning",
+      "ctaWhatsApp": "Not sure yet? Message me on WhatsApp",
+      "waMsg": "Hi Roy, I'm not sure yet which option suits me - can we talk?",
+      "reassurance": "Support throughout the trip · Places no guidebook covers · Calls on Zoom and WhatsApp",
+      "imageAlt": "A winding cypress-lined road through the hills of Tuscany at sunset"
+    },
+    "why": {
+      "eyebrow": "Why Meroz in Italia",
+      "title": "A local who became a friend.",
+      "cards": [
+        {
+          "title": "Real local knowledge",
+          "text": "Roy doesn't plan from a screen. He lives in Tuscany and knows these places from living there."
+        },
+        {
+          "title": "Fully personalized",
+          "text": "Every trip is built from scratch around you. No two trips are alike."
+        },
+        {
+          "title": "Support from start to finish",
+          "text": "From the first call until you're back home, you're not on your own. With Full Trip Planning, Roy is available during the trip too."
+        },
+        {
+          "title": "Places no guidebook covers",
+          "text": "Family wineries, villages frozen in time, local chefs - the corners Roy finds for you."
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Choose what works for you",
+      "intro": "Not sure which one fits? Send a message and Roy will walk you through the options. No obligation.",
+      "paymentLabel": "How payment works:",
+      "addonsLabel": "Optional add-ons:",
+      "addons": "Route Map of all the stops · Single attraction booking",
+      "items": [
+        {
+          "id": "full_planning",
+          "badge": "Most popular",
+          "title": "Full Trip Planning",
+          "desc": "From understanding what you want to an approved, booked itinerary - everything is taken care of. You set off with everything ready.",
+          "includes": [
+            "Personal questionnaire and two Zoom calls",
+            "Detailed day-by-day itinerary",
+            "Bookings for restaurants, wineries and activities",
+            "Written area guides + recommendations",
+            "Support throughout your trip"
+          ],
+          "payment": "An advance on booking. The final price is set in a call with Roy according to the trip, and the remainder is paid after you approve the itinerary.",
+          "cta": "Let's start"
+        },
+        {
+          "id": "consultation",
+          "badge": "One call",
+          "title": "Consultation Call",
+          "desc": "A full picture of Tuscany - recommendations, an overview of the areas, and an outline for your trip. You take it from there.",
+          "includes": [
+            "One Zoom call",
+            "Detailed recommendations tailored to you",
+            "Trip outline",
+            "Full overview of the areas"
+          ],
+          "payment": "Paid in full up front, then the call is scheduled. You see the amount before you pay.",
+          "cta": "Book a call"
+        },
+        {
+          "id": "existing_trip",
+          "badge": "Already have a route",
+          "title": "Existing Trip Advisory",
+          "desc": "Already have an itinerary, but something's missing? Roy goes through it, points out the gaps, and adds the places that will make it better.",
+          "includes": [
+            "A review of your existing itinerary",
+            "Recommendations to improve it and fill the gaps",
+            "Places that aren't in any guidebook"
+          ],
+          "payment": "Paid in full up front; you send your itinerary, then the call is scheduled. You see the amount before you pay.",
+          "cta": "Send your itinerary"
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From the first message to the flight home",
+      "intro": "This is how Full Trip Planning works, step by step.",
+      "steps": [
+        {
+          "title": "Choose a service",
+          "text": "Pick what suits you and pay the advance."
+        },
+        {
+          "title": "Questionnaire and first call",
+          "text": "Fill out a personal questionnaire and schedule the first Zoom call."
+        },
+        {
+          "title": "Getting to know you",
+          "text": "We get to know each other, understand what you love and agree on the general direction."
+        },
+        {
+          "title": "Your itinerary arrives",
+          "text": "You receive the area guides and the planned itinerary, then schedule the second call."
+        },
+        {
+          "title": "Fine-tune and approve",
+          "text": "We go over the itinerary together, change what's needed, and you give final approval."
+        },
+        {
+          "title": "Off you go",
+          "text": "The bookings are made, and Roy is with you throughout the trip."
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": "About me",
+      "title": "Nice to meet you, I'm Roy",
+      "quote": "\"I'm not a tour guide. I'm someone who lives here, loves this place, and wants you to experience it the way it's meant to be experienced.\"",
+      "p1": "I'm Roy Meroz, and I live in Tuscany. In my free time I follow a hobby that turned into a calling: finding the less-visited corners of Tuscany and northern Italy.",
+      "p2": "Picturesque towns frozen in time. Panoramic views over the lakes. Generous wineries where tastings come with local cheeses and cured meats. Restaurants where I've eaten real Tuscan food, not the version served to tourists.",
+      "p3": "All of this goes into planning your trip.",
+      "photoPlaceholder": "Roy's photo goes here"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "Back from Tuscany and still talking about it",
+      "source": "Written by clients in Facebook travel groups.",
+      "translationNote": "Translated from Hebrew. The original text is on the Hebrew version of this page.",
+      "showAll": "Read all reviews",
+      "showAllCount": "{count} reviews",
+      "items": [
+        {
+          "author": "Eden Patel",
+          "quote": "Six of us flew to Italy for a trip - four days in Tuscany and two more in Florence - and choosing Roy Meroz was one of the best decisions we made on this trip. He built us a schedule that was precise, pleasant and flowing, one that manages to combine attractions, good food, views and time to really enjoy ourselves, with no pressure and without missing out. Beyond the perfect planning in advance, he was available to us during the trip itself: he answered questions, gave more recommendations, made small changes when needed and shared tips that made every day better. We felt we had someone who was truly with us, thinking about every detail and making sure we enjoyed every moment. If you're planning a trip and want peace of mind and a schedule that works - go only with him, don't think twice!",
+          "excerpt": "We felt we had someone who was truly with us, thinking about every detail and making sure we enjoyed every moment."
+        },
+        {
+          "author": "Carmi Shimron",
+          "quote": "I want to leave a glowing recommendation here for Roy Meroz (the prince!), who planned our trip to Tuscany, Florence and Umbria. Thanks to him we had a dream of a week, planned so cleverly that it spared us the energy tourists waste on not knowing their way around, and let us get the most out of the experience and end up in places we would never have reached on our own. A boutique hotel in San Gimignano as beautiful as a dream, a day out in Florence with Roy himself, a truffle hunt that was a funny experience we'll remember for years, Christmas markets in ancient Tuscan towns, breathtaking views, a visit to a wonderful winery in Umbria, and a stay at one of the most beautiful boutique hotels I've seen, at Lake Bracciano. Through all of it Roy was present, approachable and warm, attentive to the small details and open to last-minute changes. If you're planning a trip to the Tuscany and Florence area - don't hesitate. It's simply worth the investment! Thank you Roy, see you on the next trip."
+        },
+        {
+          "author": "Aviv Koren",
+          "quote": "If you're in the middle of planning a trip to Tuscany and want a recommendation from the heart, this is for you. When Yotam and I settled on Tuscany as the place to unwind after military reserve duty, a friend recommended planning with a professional who knows Tuscany. It took us a while to act on it - because what, we can't plan it ourselves? But then we started, and discovered that Tuscany is a land of endless possibilities, which led us to the smartest decision we made - Roy Meroz. Roy, a champion who knows Tuscany so well, was simply with us for the whole trip, from the planning stage to the moment we landed back home. The communication, the support, the recommendations for stunning places, villages, good food, the car, where to park, and finding us somewhere to eat in the middle of the night just because we felt like it - all of these reminded us that there is no substitute for human support that is close and attentive. Thank you Roy, we would do it with you again.",
+          "excerpt": "All of these reminded us that there is no substitute for human support that is close and attentive. Thank you Roy, we would do it with you again."
+        },
+        {
+          "author": "Ella Fridman-Waisberg",
+          "quote": "A warm recommendation. I had been dreaming of a trip to Italy for a long time, and Raz, my dear husband, simply decided to make it happen for me. He got in touch with Roy, and from the very first call it was clear we had found the right person! Roy and his sister Adi were with us from the first step - with calm, a smile and a great deal of professionalism. They built us an itinerary that was precise, personal and considerate, including the fact that we were traveling with a 15-month-old girl (!). Every detail was planned - from the places we stayed, through the daily route, to the constant care that we were enjoying ourselves, resting and eating well. Every day was magic in its own right - wine tasting at a small, intimate winery in Montalcino, a dip in the hot springs, calm days in the pastoral air outside Florence. And not to forget the amazing Volterra - a town with gorgeous views and an atmosphere that can't be put into words. A huge thank you for the heart, the care and the availability. It was a trip far beyond what we could have imagined."
+        },
+        {
+          "author": "Sharon Cohen",
+          "quote": "We stayed in central locations and visited various attractions. Some of the locations meant fairly long drives, especially on the first day, when we landed in Rome. Special hotels that we chose carefully, with an emphasis on the kitchen, a pool and a view. For all the complex logistics and the planning of the trip, I want to give credit to Roy Meroz, a champion, whom we also got to meet face to face in Florence. We started planning with him almost a year in advance, and Roy fitted the trip to us like a glove. Quite a few changes were made during the trip itself, and each got a detailed and pleasant answer over the phone. I warmly recommend him to anyone who wants to take a trip in Italy."
+        },
+        {
+          "author": "Cochi Horesh",
+          "quote": "After joining the Tuscany for Travelers group and seeing many recommendations for Roy, we decided to contact him and put our trust in him. And to our great joy, our intuition was right. Roy, together with Liead, organized a trip for us that was so precise, carefully prepared and perfect. Everything was planned with great care, every small detail was felt, and the attention to detail, down to where to park at every place we went, helped us throughout the trip. The hotel and restaurant recommendations were simply perfect! Throughout the trip we got fast answers, guidance and support. On top of that, every day they sent messages asking how we were, how things were going, whether we had arrived. Dear Roy and Liead - thank you for everything! Thanks to you we had an unforgettable trip."
+        },
+        {
+          "author": "Galil Tzuri",
+          "quote": "We're back from two wonderful weeks in Tuscany. There is so much to see, and everything is green and blooming right now. I want to recommend Roy Meroz and his sister Adi, whom we turned to for help planning the trip when we felt we were drowning in a sea of information and had no time to organize it ourselves. We got personal attention from the first moment, and help with all the technical steps that really stress me out - which bus to book from the airport, where the nearest parking is, which museum ticket is the best value, and every small detail before and during the trip. Even on a day when it poured and we were sitting in the car, Roy immediately sent us the location of a cafe near us where we could wait. Everything is marked on a convenient map and well explained. Thank you Roy and Adi!"
+        },
+        {
+          "author": "Yael Shiri",
+          "quote": "Highly recommended, a must! We're just back from our perfect trip to Tuscany, and truly it's all thanks to Roy, who built us a dream trip and was available at any hour for any change we wanted to make. We got to experience Tuscany so much more thanks to him. He knows everything, and all the most authentic places.",
+          "excerpt": "We're just back from our perfect trip to Tuscany, and truly it's all thanks to Roy, who built us a dream trip and was available at any hour for any change we wanted to make."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "What people ask before they start",
+      "items": [
+        {
+          "id": "cost",
+          "q": "How much does it cost?",
+          "a": "It depends on the service. The consultation call and the existing trip advisory each have a fixed price, paid up front. For full trip planning you pay an advance, and Roy sets the final price in a call, based on your trip. You always see the exact amount before you pay."
+        },
+        {
+          "id": "difference",
+          "q": "What's the difference between a consultation call and full trip planning?",
+          "a": "In a consultation call you get recommendations, an explanation of the regions and a framework for your trip in one Zoom call, and you carry on planning yourselves. With full trip planning Roy builds a day-by-day itinerary, books restaurants, wineries and activities, and stays with you throughout the trip."
+        },
+        {
+          "id": "undecided",
+          "q": "We haven't decided what suits us yet. Can we still get in touch?",
+          "a": "Yes. Message Roy on WhatsApp or leave your details in the form at the bottom of the page, and he'll explain what each service gives you. Getting in touch doesn't commit you to anything."
+        },
+        {
+          "id": "existingTrip",
+          "q": "We've already built an itinerary ourselves. Is there anything here for us?",
+          "a": "Yes. With the existing trip advisory you send Roy your itinerary and he goes through it with you on a Zoom call, pointing out the gaps and adding places you won't find in guidebooks."
+        },
+        {
+          "id": "support",
+          "q": "Is there support during the trip itself?",
+          "a": "With full trip planning, yes. Roy is available on WhatsApp for questions and changes, from the first call until you're back home."
+        },
+        {
+          "id": "calls",
+          "q": "How do the calls with Roy take place?",
+          "a": "On Zoom. After you pay, you pick a day and time on the site that suit you and get an email with the link. Roy lives in Tuscany, and times on the site are shown in Israel time."
+        },
+        {
+          "id": "payment",
+          "q": "How do we pay, and do we get a receipt?",
+          "a": "You pay on the payment provider's secure page, and your card details are not stored on this site. A receipt is emailed to you after every payment. Roy is registered in Israel as an exempt dealer (osek patur), so no VAT is charged and no tax invoice is issued."
+        },
+        {
+          "id": "areas",
+          "q": "Which areas do you plan trips for?",
+          "a": "Tuscany and northern Italy. These are the areas where Roy lives and travels, and where his recommendations come from."
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "Ready to start?",
+      "title": "Tuscany is waiting. Let's plan together.",
+      "sub": "Message Roy on WhatsApp and he'll get back to you. Just a real conversation.",
+      "whatsapp": "Message Roy on WhatsApp",
+      "waMsg": "Hi Roy, I'm interested in your trip planning service",
+      "phone": "Phone",
+      "email": "Email",
+      "instagram": "Instagram"
+    },
+    "footer": {
+      "tagline": "The authentic Tuscany experience",
+      "siteNav": "Site links",
+      "contactNav": "Contact",
+      "about": "About Roy",
+      "whatsapp": "WhatsApp",
+      "copyright": "© {year} Meroz in Italia · Roy Meroz, exempt dealer (osek patur)"
+    },
+    "waFloat": "Message Roy on WhatsApp"
   },
   "auth": {
     "login": {

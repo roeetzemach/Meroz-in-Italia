@@ -1,0 +1,35 @@
+import { getTranslations } from 'next-intl/server';
+import { EMAIL, INSTAGRAM_URL, whatsappLink } from '@/lib/contact';
+
+export default async function SiteFooter() {
+  const t = await getTranslations('home.footer');
+  const nav = await getTranslations('home.header.nav');
+  const contact = await getTranslations('home.contact');
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <div className="footer-cols">
+          <div className="footer-brand">
+            <span className="footer-brand-name">Meroz <span className="brand-italia" lang="it">In Italia</span></span>
+            <span>{t('tagline')}</span>
+          </div>
+          <nav aria-label={t('siteNav')} className="footer-col">
+            <a href="#services">{nav('services')}</a>
+            <a href="#how">{nav('how')}</a>
+            <a href="#about">{t('about')}</a>
+            <a href="#reviews">{nav('reviews')}</a>
+            <a href="#faq">{nav('faq')}</a>
+          </nav>
+          <nav aria-label={t('contactNav')} className="footer-col">
+            <a href={whatsappLink()}>{t('whatsapp')}</a>
+            <a href={INSTAGRAM_URL}>{contact('instagram')}</a>
+            <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
+          </nav>
+        </div>
+        <p className="footer-copy">{t('copyright', { year })}</p>
+      </div>
+    </footer>
+  );
+}
