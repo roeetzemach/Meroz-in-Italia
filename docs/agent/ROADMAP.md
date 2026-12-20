@@ -277,6 +277,10 @@ Accessibility and SEO
 
 Exit
 - [ ] Milestone QA (QA.md section 2) green, evidence recorded.
+      Progress 2026-12-20: run on a local production build (H17); record in
+      `evidence/m1/qa-m1.md`. Not green yet: RLS and the Supabase advisor need H1;
+      Roy's photo and the legal approval are open blockers. Gate report:
+      `docs/agent/reports/G1.md`.
 - [ ] G1 report sent. Approval received. Merged. Production smoke suite green.
 
 G1 cannot publish with: any placeholder, an unanswered refund policy, or legal

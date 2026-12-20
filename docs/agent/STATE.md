@@ -27,8 +27,10 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (ab35ebe): forms pass the agent checks.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Also done (ff3a4bf): metadata, OG image, icons, sitemap, accessibility pass.
-- Next tasks, in order: the agent's strict review of the three legal drafts,
-  then milestone QA and the G1 report.
+- WAITING AT GATE G1 (report `docs/agent/reports/G1.md`, 2026-12-20). Merge is
+  blocked on H9 (photo), H8+H11+H4 (legal), H1 (call-back migration, RLS check),
+  H23/H24 (draft texts). On approval plus those inputs: rerun QA, ask for the
+  push, merge, apply the migration, H21, production smoke.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
   preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
@@ -351,6 +353,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, thirteenth run: legal review, independent review and fixes, Google
+  consent screen, agent walkthrough, milestone QA, G1 report. 402 tests green.
 - 2026-12-20, twelfth run: full-text test, JSON-LD, agent form checks,
   metadata/sitemap/icons, accessibility pass. 390 tests green.
 - 2026-12-20, eleventh run: content defects verified gone, robots.txt, upstream
