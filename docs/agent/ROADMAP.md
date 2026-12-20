@@ -226,10 +226,18 @@ Machines as an audience (rules in BRIEF)
       /, /reviews, /privacy, /terms, /accessibility, /callback/thanks: every visible
       text node of the rendered page (FAQ opened) is in the plain HTTP response, no
       text at opacity 0, all FAQ answers and all 8 reviews present.
-- [ ] JSON-LD on the homepage: business and founder, the three services, FAQ,
+- [x] JSON-LD on the homepage: business and founder, the three services, FAQ,
       generated from the same strings as the visible text. Validate it.
+      Evidence 2026-12-20, commit bbed578: `src/lib/jsonld.ts`; `e2e/jsonld.spec.ts` green
+      (every service, question and answer equals visible text; no rating, review or
+      price); validator.schema.org on the he and en output: 0 errors, 0 warnings.
+      Google Rich Results Test needs a public URL: run it on production after G1.
 - [ ] Canonical business description from `content/ai-search/` (task 13) used
       on the homepage, in the metadata and in the JSON-LD.
+      Progress 2026-12-20, commit bbed578: the one-sentence version is visible in the footer
+      (`data-canonical="business-description"`) and is the JSON-LD description. Still
+      open: page metadata (with the metadata task). The fact sheet is `draft`: it needs
+      `reviewed` before production (H23).
 - [ ] Call-back form and auth forms pass the agent checks in QA.md.
 
 Accessibility and SEO

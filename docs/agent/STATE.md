@@ -24,9 +24,10 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (57669af): translated 404 and error pages.
 - Also done (e699848): client area shell (name, service, help, sign out without JS).
 - Also done (db478f4): full-text-in-HTML test for all public pages.
+- Also done (bbed578): homepage JSON-LD, canonical description in footer.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Next tasks, in order:
-  JSON-LD, canonical description, sitemap/metadata, accessibility pass, agent review of the
+  canonical description in metadata, sitemap/metadata, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
@@ -182,6 +183,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H20 | Roee | RESOLVED 2026-12-20. Roee changed the Supabase URL settings. Verified: Supabase now returns to `https://www.merozinitalia.com/he/auth/callback` instead of falling back to the homepage. End-to-end retest of a sign-in link on production: H19 | none | done |
 | H21 | Roee | Paste the three Supabase auth email templates from `docs/agent/supabase-email-templates.md` (Hebrew/English, built from `content/emails/`). ONLY after the code with `/[locale]/auth/confirm` is on production, else every auth email breaks. Auth-provider setting, so Roee does it | Default English templates stay until then | Right after the G1 merge |
 | H22 | Roee | CLOSED 2026-12-20. Roee consented, but the agent's own safety rules forbid it to create an account with a password or type a password into the live auth system, even with consent. Instead the real-email runs (sign-up confirm, password reset to new password) go into the G1 report's "מה לבדוק" list for Roee to click; automated tests keep the email step as a dry run | none | G1 report |
+| H23 | Roee + Roy | Approve the business descriptions in `content/ai-search/fact-sheet.*.md` (task 13) and answer its open questions 1-4 (city, year moved, studying medicine), so the file becomes `reviewed`. Default: the one-sentence version is built and shown on the preview; it has no brackets. It cannot go to production while the file is `draft` | ships the footer text and JSON-LD | before G1 merge |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -297,6 +299,11 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 - 2026-12-20 (agent): customer review quotes stay word for word, including
   two that spell Roy "רוי". Site copy always says רועי / Roy.
+
+- 2026-12-20 (agent): JSON-LD `url` is https://www.merozinitalia.com (the fact
+  sheet says the bare domain, but production serves www and the bare domain
+  redirects to it). JSON-LD telephone is the Italian number, as decided in H18.
+  The canonical one-sentence description is shown in the footer of every page.
 
 ## Content problems for the parallel chats and Roy
 
