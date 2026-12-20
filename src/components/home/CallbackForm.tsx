@@ -28,7 +28,8 @@ export default function CallbackForm({ locale, services }: Props) {
 
       <input type="hidden" name="locale" value={locale} />
       <div className="hp-field" aria-hidden="true">
-        <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+        {/* Spam trap. Its label tells any reader, person or agent, to leave it empty. */}
+        <label>{t('honeypot')}<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
       <div className="field">
