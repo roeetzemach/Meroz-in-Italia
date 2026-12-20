@@ -21,6 +21,6 @@ export default defineConfig({
         reuseExistingServer: false,
         timeout: 60_000,
         // Valid call-back submissions must not write to the production database during tests.
-        env: { CALLBACK_DRY_RUN: '1' },
+        env: { CALLBACK_DRY_RUN: '1', AUTH_EMAIL_DRY_RUN: '1' },
       },
 });

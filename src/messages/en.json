@@ -282,7 +282,7 @@
       "subtitle": "Welcome back",
       "email": "Email address",
       "password": "Password",
-      "forgotPassword": "Forgot password?",
+      "forgotPassword": "Forgot your password?",
       "loginButton": "Sign in",
       "loading": "Loading...",
       "orDivider": "or",
@@ -329,6 +329,46 @@
         "passwordTooShort": "Password must be at least 8 characters.",
         "emailInUse": "This email address is already registered.",
         "generic": "Something went wrong. Please try again."
+      }
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter the email you signed up with and we'll send a link to choose a new password.",
+      "emailLabel": "Email",
+      "submit": "Send me a reset link",
+      "submitting": "Sending...",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If there's an account for {email}, we've sent it a link to choose a new password.",
+      "help": "No email? Check your spam folder, or <wa>message Roy on WhatsApp</wa>.",
+      "backToLogin": "Back to sign in",
+      "errors": {
+        "rateLimit": "We sent an email just a moment ago. Check your inbox, and if it hasn't arrived, try again in a minute.",
+        "generic": "The request didn't go through. Try again in a moment, or message Roy on WhatsApp.",
+        "email": {
+          "required": "We're missing an email address. Enter it to continue.",
+          "invalid": "That address looks incomplete. Check that it follows the pattern name@example.com."
+        }
+      }
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "newPassword": "New password",
+      "confirmPassword": "New password, once more",
+      "hint": "At least 8 characters",
+      "submit": "Save password",
+      "submitting": "Saving...",
+      "successTitle": "Your password is updated",
+      "successBody": "From now on, sign in with your new password.",
+      "successAction": "Go to my account",
+      "newLink": "Send me a new link",
+      "backToLogin": "Back to sign in",
+      "errors": {
+        "required": "We're missing a password. Choose one with at least 8 characters.",
+        "tooShort": "The password needs at least 8 characters. Add a few more and try again.",
+        "mismatch": "The two passwords don't match. Please type them again.",
+        "expired": "This link is no longer valid. Ask for a new one and we'll send it right away.",
+        "samePassword": "That's your current password. Choose a different one.",
+        "generic": "The password wasn't saved. Try again in a moment, or message Roy on WhatsApp."
       }
     }
   },

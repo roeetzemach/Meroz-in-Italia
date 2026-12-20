@@ -434,3 +434,17 @@ mark.placeholder { background: #FFF1B8; color: #4A3B05; border-radius: 4px; padd
 .legal-contact { background: #F5EFE0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .legal-contact-title { font-size: 1.1rem; font-weight: 800; color: var(--green); }
 .nowrap { white-space: nowrap; }
+
+/* ─ SMALL AUTH SCREENS (artboard "איפוס סיסמה") ─ */
+.authc-page { min-height: 100svh; background: var(--cream); }
+.authc-header { background: var(--white); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; }
+.authc-main { padding: 22px 20px 32px; max-width: 480px; margin: 0 auto; }
+.authc-card { background: #FFFFFF; border-radius: 22px; padding: 24px; box-shadow: 0 2px 14px rgba(29, 61, 42, .08); display: flex; flex-direction: column; gap: 16px; color: var(--text-dark); }
+.authc-title { font-size: 1.9rem; line-height: 1.15; font-weight: 800; color: var(--green); }
+.authc-sub { color: var(--brown); }
+.authc-h2 { font-size: 1.25rem; font-weight: 800; color: var(--green); }
+.authc-stack { display: flex; flex-direction: column; gap: 16px; }
+.authc-small { font-size: .9rem; color: var(--brown); }
+.authc-small a, .form-alert a { color: var(--burgundy); text-decoration: underline; font-weight: 700; }
+.authc-back { align-self: center; color: var(--burgundy); font-weight: 700; padding: 10px 0; }
+@media (min-width: 768px) { .authc-main { padding-top: 64px; } }

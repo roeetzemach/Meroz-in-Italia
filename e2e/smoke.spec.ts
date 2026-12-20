@@ -57,10 +57,6 @@ for (const locale of locales) {
 
     for (const p of ['login', 'register']) {
       test(`${p} page renders`, async ({ page }) => {
-        // Known defect found in G0: the login page links to /auth/forgot-password, which does not
-        // exist yet, so the prefetch logs a 404. Fixed by the M1 task "forgot-password and reset flow".
-        // When that page exists this test passes, Playwright reports it as unexpected, and this line goes.
-        test.fail(p === 'login', 'forgot-password link is a 404 until M1');
         const errors = collectConsoleErrors(page);
         const res = await page.goto(`/${locale}/auth/${p}`);
         expect(res?.status()).toBe(200);

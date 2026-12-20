@@ -22,7 +22,10 @@ export async function GET(
 
   const code = searchParams.get('code')
   // If login was triggered from a protected page, go back there after auth
-  const redirectTo = searchParams.get('redirectTo') ?? `/${locale}/dashboard`
+  // Only a path on this site: "//other.host" or "https://other.host" would turn
+  // this route into an open redirect.
+  const asked = searchParams.get('redirectTo')
+  const redirectTo = asked && /^\/(?!\/)/.test(asked) && !asked.includes('\\') ? asked : `/${locale}/dashboard`
 
   if (code) {
     const cookieStore = await cookies()
