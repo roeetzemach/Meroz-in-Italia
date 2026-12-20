@@ -395,11 +395,22 @@
     }
   },
   "dashboard": {
-    "welcome": "Welcome, {name}",
-    "comingSoon": "Your client portal is coming soon",
-    "comingSoonBody": "We're building your personal area. Soon you'll see your meetings, trip plan status, files, and everything you need — right here.",
+    "navLabel": "Client area",
+    "myArea": "My account",
     "signOut": "Sign out",
-    "backToHome": "Back to homepage"
+    "metaTitle": "My account",
+    "greeting": "Hi {name}",
+    "greetingNoName": "Hi there",
+    "subtitleFullPlanning": "This is where you see how your planning is going and what comes next.",
+    "subtitleCall": "This is where you see your meeting, your payment and what comes next.",
+    "noServiceTitle": "This is where it starts",
+    "noServiceBody": "Once you choose a service, your meetings, payments and files will appear here.",
+    "noServiceAction": "Choose a service",
+    "noServiceSecondary": "Not sure what fits? Message Roy",
+    "serviceTitle": "Your service",
+    "helpTitle": "Need anything?",
+    "helpBody": "A question, a change, or just something you're weighing up. Roy is on WhatsApp.",
+    "helpAction": "Message Roy"
   },
   "legal": {
     "docsNav": "Legal documents",
