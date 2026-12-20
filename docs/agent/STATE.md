@@ -15,9 +15,9 @@ Last updated: 2026-12-20 (first loop session, G0)
   table does not exist the action must fail with the translated generic error.
   After that: footer legal links + legal page template, forgot-password flow,
   auth error messages, robots/sitemap/metadata/JSON-LD, 404/error pages.
-- Vercel preview of c8a5397 FAILED to build; the same commit builds clean on
-  Node 20, 22 and 24 from a fresh clone. Logs need a Vercel login (H17). Check
-  the next push's status: `curl -s https://api.github.com/repos/roeetzemach/Meroz-in-Italia/commits/<sha>/statuses`.
+- Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
+  login); the next push, 8db9739, built fine. Treated as transient. Latest
+  preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
 - G0: done except the database baseline (H1), a full signup run (H19) and
   preview QA (H17). Report: `docs/agent/reports/G0.md`.
 - Gate GD: homepage approved. Other screens wait for H12.
