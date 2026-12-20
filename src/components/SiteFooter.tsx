@@ -5,6 +5,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
   const t = await getTranslations('home.footer');
   const nav = await getTranslations('home.header.nav');
   const contact = await getTranslations('home.contact');
+  const legal = await getTranslations('legal.docs');
   const year = new Date().getFullYear();
 
   return (
@@ -26,6 +27,11 @@ export default async function SiteFooter({ locale }: { locale: string }) {
             <a href={whatsappLink()}>{t('whatsapp')}</a>
             <a href={INSTAGRAM_URL}>{contact('instagram')}</a>
             <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
+          </nav>
+          <nav aria-label={t('legalNav')} className="footer-col">
+            <a href={`/${locale}/privacy`}>{legal('privacy')}</a>
+            <a href={`/${locale}/terms`}>{legal('terms')}</a>
+            <a href={`/${locale}/accessibility`}>{legal('accessibility')}</a>
           </nav>
         </div>
         <p className="footer-copy">{t('copyright', { year })}</p>

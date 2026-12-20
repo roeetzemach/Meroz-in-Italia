@@ -250,7 +250,8 @@
       "contactNav": "יצירת קשר",
       "about": "קצת על רועי",
       "whatsapp": "וואטסאפ",
-      "copyright": "© {year} Meroz in Italia · רועי מרוז, עוסק פטור"
+      "copyright": "© {year} Meroz in Italia · רועי מרוז, עוסק פטור",
+      "legalNav": "מסמכים משפטיים"
     },
     "waFloat": "כתבו לרועי בוואטסאפ",
     "callback": {
@@ -337,5 +338,23 @@
     "comingSoonBody": "אנחנו בונים עבורכם את האזור האישי. בקרוב תוכלו לראות כאן את הפגישות שלכם, סטטוס התכנון, קבצים, וכל מה שתצטרכו — במקום אחד.",
     "signOut": "התנתקות",
     "backToHome": "חזרה לדף הבית"
+  },
+  "legal": {
+    "docsNav": "מסמכים משפטיים",
+    "docs": {
+      "privacy": "מדיניות פרטיות",
+      "terms": "תקנון",
+      "accessibility": "הצהרת נגישות"
+    },
+    "business": "Meroz in Italia, רועי מרוז, עוסק פטור",
+    "toc": "בעמוד הזה",
+    "draftTitle": "טיוטה.",
+    "draftBody": "הנוסח עוד לא אושר על ידי בעל מקצוע. פרטים בסוגריים מרובעים עוד חסרים.",
+    "contactTitle": {
+      "privacy": "שאלה על המידע שלכם?",
+      "terms": "שאלה על התקנון?",
+      "accessibility": "נתקלתם בבעיית נגישות?"
+    },
+    "contactBody": "כתבו אל <email></email> ונחזור אליכם."
   }
 }
