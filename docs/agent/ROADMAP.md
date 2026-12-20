@@ -51,8 +51,12 @@ tooling every later milestone depends on. No visible feature work.
       200, providers on: email, google; signup open; email confirmation required.
       A wrong password on production now gets Supabase's 400, and the Google button
       lands on accounts.google.com (`evidence/g0/live-google-button.png`).
-      Still open: a full register, confirm, log in, log out run needs a real inbox
-      (H19).
+      2026-12-20 evening, with Roee: account r.tzemach@albyan.de created by the sign-in
+      link, email confirmed, and a sign-in link opened directly in the same browser
+      lands on the client area ("Welcome, r.tzemach@albyan.de",
+      `evidence/g0/prod-magic-link-dashboard.png`). Needed H20 (www in the Supabase
+      allow-list). A forwarded link opened later fails (PKCE window/browser), fixed for
+      G1 by `/auth/confirm` + H21. Still open: log out.
 - [ ] Database baseline (needs H1): export the live schema to
       `supabase/migrations/0000_baseline.sql`. Then verify and record: table list,
       RLS on or off per table, every policy expression, `is_admin()`,
