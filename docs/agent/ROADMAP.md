@@ -126,8 +126,13 @@ Redesign (after GD)
       Evidence 2026-12-20, commit 57669af: `e2e/errors.spec.ts` green (he/en 404 with status
       404 for one- and multi-segment paths, error page without the error text).
       Screenshots `evidence/m1/404-he-390.png`, `error-en-390.png`.
-- [ ] Client area shell to its artboard, with real data only where it exists in
+- [x] Client area shell to its artboard, with real data only where it exists in
       M1 (name, service). The payment, meeting and files cards arrive in M3.
+      Evidence 2026-12-20, commit e699848: `e2e/dashboard.spec.ts` green (sign-in
+      required; first-name greeting, no email shown; service card; start state;
+      sign out works with JS off). Screenshots `evidence/m1/dashboard-*`. Checked
+      through a local-only test view (`/qa-dashboard`, 404 on Vercel), because the
+      agent does not sign in to production; Roee checks the real one at G1.
 - [ ] Call-back form, if H13 says yes: saves a lead on the server, validates,
       rate-limits, shows a translated confirmation. Needs a migration (H1).
       Progress 2026-12-20, commit e77517d: form, server action, validation, honeypot,

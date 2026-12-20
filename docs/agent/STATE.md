@@ -22,6 +22,7 @@ Last updated: 2026-12-20 (first loop session, G0)
   users skip the privacy notice (privacy-notes asks for a one-time consent
   screen); a service chosen before "continue with Google" is not kept.
 - Also done (57669af): translated 404 and error pages.
+- Also done (e699848): client area shell (name, service, help, sign out without JS).
 - Next tasks, in order:
   robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
   legal drafts.
@@ -287,6 +288,11 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   end-to-end checks of sign-up and password reset are done by Roee as part of
   the G1 gate checklist.
 
+- 2026-12-20 (agent): the client area greets by first name only; with no
+  name it says "שלום" and never shows the email. Local-only test routes
+  (`/qa-error`, `/qa-dashboard`) run only when E2E_ERROR_ROUTE=1 and not on
+  Vercel; everywhere else they are 404.
+
 ## Content problems for the parallel chats and Roy
 
 - `content/emails/*` end every client email with `https://wa.me/972544614060`
@@ -308,6 +314,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, tenth run: H22 closed (no agent sign-ins on production). Client
+  area shell built. 234 tests green.
 - 2026-12-20, ninth run: G0 production auth check passed (sign out verified by
   Roee). 404 and error pages built. 218 tests green.
 - 2026-12-20, eighth run: login and register rebuilt with distinct errors and
