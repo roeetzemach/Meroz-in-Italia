@@ -9,12 +9,11 @@ Last updated: 2026-12-20 (first loop session, G0)
 
 - Current milestone: M1 - Trust. Branch `ms/1-trust` (from `ms/0-baseline`), pushed.
 - Done in M1: homepage rebuilt to the mockup (c8a5397), all amounts removed.
-- Next task: the call-back form (H13 default yes). It needs a `leads`-type table:
-  write the migration in `supabase/migrations/`, but applying it waits for H1 and
-  the gate. Build the form and its server action against the migration; if the
-  table does not exist the action must fail with the translated generic error.
-  After that: footer legal links + legal page template, forgot-password flow,
-  auth error messages, robots/sitemap/metadata/JSON-LD, 404/error pages.
+- Also done: call-back form (built, waits for its migration to be applied: H1),
+  reviews page `/[locale]/reviews`, hydration fix (public pages read no cookies).
+- Next tasks, in order: footer legal links + legal page template (texts in
+  `content/legal/`, drafts), forgot-password flow, register/login error
+  messages, 404/error pages, robots/sitemap/metadata/JSON-LD, accessibility pass.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
   preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
@@ -229,10 +228,32 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 - 2026-12-20 (Roee): WhatsApp links use the Italian number (H18).
 
+- 2026-12-20 (agent): all reviews moved from a `<details>` on the homepage to
+  their own page `/[locale]/reviews` (the mockup's "לכל ההמלצות" link); gives
+  the reviews a URL of their own.
+- 2026-12-20 (agent): public pages do not read the auth cookie. The header always
+  shows "כניסה"; a signed-in visitor who taps it is sent to the client area by
+  middleware. Reason: the server auth read made React hydrate a half-loaded page
+  (error #418 in about 1 of 12 concurrent loads, also on c8a5397); without it 0
+  of 105, and the homepage is prerendered.
+- 2026-12-20 (agent): call-back form validates on the server only (`noValidate`),
+  so the translated messages show with or without JavaScript. Spam control is a
+  honeypot field plus a database rate limit (one request per phone per 10
+  minutes, 30 per minute overall). No CAPTCHA (BRIEF).
+- 2026-12-20 (agent): e2e runs set `CALLBACK_DRY_RUN=1`; the server action skips
+  the insert then, and ignores the flag on Vercel. Tests never write rows.
+- 2026-12-20 (agent): the Desktop folder appears to be synced by iCloud: copies
+  named "* 2.*" appear in `.next/` and `test-results/` (ignored folders). Harmless
+  so far; if one ever appears in `src/`, delete it before building.
+
 ## Session log
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, third run: Roee closed H18 (Italian WhatsApp) and gave
+  r.tzemach@albyan.de for H19; sign-in link sent, waiting for his click. Built the
+  call-back form, the reviews page, fixed an intermittent hydration error. 74
+  tests green. Next: legal page template and footer links.
 - 2026-12-20, second run: Supabase was back (H16 resolved). Opened `ms/1-trust`,
   rebuilt the homepage to the mockup with copy from `content/`, 54 tests green.
   Vercel preview build failed for an unknown reason (logs need login). Next: the

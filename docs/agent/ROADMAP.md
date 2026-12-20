@@ -117,6 +117,13 @@ Redesign (after GD)
       M1 (name, service). The payment, meeting and files cards arrive in M3.
 - [ ] Call-back form, if H13 says yes: saves a lead on the server, validates,
       rate-limits, shows a translated confirmation. Needs a migration (H1).
+      Progress 2026-12-20, commit e77517d: form, server action, validation, honeypot,
+      thank-you page and migration `20261220120000_callback_requests.sql` (insert-only
+      RLS, consent time and policy version, rate-limit trigger) built; `e2e/callback.spec.ts`
+      green (labels, errors, kept values, dry-run success, works with JS off).
+      NOT ticked: the insert and the rate limit are untested against a real table until
+      the migration is applied (H1, at the gate). Until then a real submission shows
+      the translated error message, never a raw one.
 - [ ] Roy's photo in the about section (H9). Until it arrives the slot stays a
       marked placeholder and blocks publishing.
 
