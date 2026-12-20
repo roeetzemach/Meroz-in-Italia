@@ -13,8 +13,10 @@ Last updated: 2026-12-20 (first loop session, G0)
   reviews page `/[locale]/reviews`, hydration fix (public pages read no cookies).
 - Also done: legal pages (privacy, terms, accessibility; drafts with banner,
   noindex) and footer legal links. Sign-in rescue for codes landing on the homepage.
-- Next tasks, in order: forgot-password flow (then drop the test.fail in
-  e2e/smoke.spec.ts), register/login error messages, 404/error pages,
+- Also done: forgot-password and reset pages (real-email run waits for H22);
+  callback open-redirect fixed.
+- Next tasks, in order: login/register rebuilt to their artboards with the
+  distinct error messages, register autofill bug, 404/error pages,
   robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
@@ -170,6 +172,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H19 | Roee | ROOT CAUSE FOUND 2026-12-20. The forwarded email ("Confirm Your Signup", Supabase default English template) links with `redirect_to=https://merozinitalia.com`. Reason: production serves from `www.merozinitalia.com` (the bare domain 308s to www), the login page asks Supabase to return to `https://www.merozinitalia.com/{locale}/auth/callback`, and the Supabase redirect allow-list has only the bare domain, so Supabase falls back to the Site URL (homepage) and the one-time code is never used. Same for Google sign-in and registration emails: on production only password sign-in can work. Fix in code on ms/1-trust: middleware forwards `?code=` from `/` or `/{locale}` to the callback (e2e/auth-rescue.spec.ts). Fix in Supabase: see H20. Still to retest end to end after H20 | none | G0 auth tick |
 | H20 | Roee | Supabase dashboard → Authentication → URL Configuration → Redirect URLs: add `https://www.merozinitalia.com/**`, and set Site URL to `https://www.merozinitalia.com`. Auth-provider setting, so Roee decides. Fixes production sign-in by link and Google today, without a deploy | Until done, production link and Google sign-in land on the homepage signed out; the middleware fix reaches production only at G1 | Now (production is affected) |
 | H21 | Roee | Supabase auth email templates are the default English ones ("Confirm your signup", "powered by Supabase"). Hebrew/English branded templates need texts from the emails chat and a dashboard change | Agent writes working versions in M1, Roee pastes them at G1 | G1 |
+| H22 | Roee | Permission to create one test account on the live database, `roeetzemach+meroztest@gmail.com` (Gmail delivers it to Roee's inbox, which the agent can read). Used only for end-to-end tests of sign-up, sign-in by link, Google-free password reset. Creating an account needs a yes | Until then sign-up/reset are tested with the email step skipped (dry run) | Before G1 |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -271,6 +274,9 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, fifth run: Roee said he will make the H20 Supabase change.
+  Built legal pages + footer links, forgot/reset password pages, fixed an open
+  redirect in the sign-in callback. 140 tests green. Asked Roee for H22.
 - 2026-12-20, fourth run: read the forwarded sign-in email, found the www vs
   bare-domain allow-list mismatch (H19 root cause, H20, H21). Middleware now
   forwards a stray `?code=` to the callback. 86 tests green. One full run hung

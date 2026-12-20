@@ -111,6 +111,7 @@ Redesign (after GD)
       the Italian number as today (H18); copy follows `content/` rules (no "three
       years", no "travel agent", heading "מקומי שהפך לחבר").
 - [ ] Rebuild login, register and forgot-password to their artboards.
+      Forgot-password done (f1e3f61); shared shell `AuthCardPage` ready for login/register.
 - [x] Legal page template to its artboard. Texts come from `content/legal/`.
       Evidence 2026-12-20, commit f5992bd: `/[locale]/{privacy,terms,accessibility}`, static,
       read from `content/legal/*.md` at build (`src/lib/legal.ts`, no Markdown library).
@@ -164,6 +165,10 @@ Legal (drafts by the agent, approval by a professional - H8)
 
 Account flows
 - [ ] `/auth/forgot-password` and the reset flow, he and en, end to end.
+      Progress 2026-12-20, commit f1e3f61: both pages built to the "איפוס סיסמה" artboard,
+      server actions, no-JS, neutral confirmation, expired-link state; `e2e/password.spec.ts`
+      green (dry run, no email sent). NOT ticked: the real email-to-new-password run needs a
+      test account whose inbox the agent can read (H22).
 - [ ] Register page: the browser autofill bug (phone field receives the email).
 - [ ] Register and login errors: distinct, translated messages for rate limit,
       duplicate email, invalid input and network failure. No raw errors.
