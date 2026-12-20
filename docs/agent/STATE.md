@@ -27,8 +27,9 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (bbed578): homepage JSON-LD, canonical description in footer.
 - Also done (ab35ebe): forms pass the agent checks.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
+- Also done (ff3a4bf): metadata, OG image, icons, sitemap, accessibility pass.
 - Next tasks, in order:
-  canonical description in metadata, sitemap/metadata, accessibility pass, agent review of the
+  sitemap/metadata, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
@@ -185,6 +186,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H21 | Roee | Paste the three Supabase auth email templates from `docs/agent/supabase-email-templates.md` (Hebrew/English, built from `content/emails/`). ONLY after the code with `/[locale]/auth/confirm` is on production, else every auth email breaks. Auth-provider setting, so Roee does it | Default English templates stay until then | Right after the G1 merge |
 | H22 | Roee | CLOSED 2026-12-20. Roee consented, but the agent's own safety rules forbid it to create an account with a password or type a password into the live auth system, even with consent. Instead the real-email runs (sign-up confirm, password reset to new password) go into the G1 report's "מה לבדוק" list for Roee to click; automated tests keep the email step as a dry run | none | G1 report |
 | H23 | Roee + Roy | Approve the business descriptions in `content/ai-search/fact-sheet.*.md` (task 13) and answer its open questions 1-4 (city, year moved, studying medicine), so the file becomes `reviewed`. Default: the one-sentence version is built and shown on the preview; it has no brackets. It cannot go to production while the file is `draft` | ships the footer text and JSON-LD | before G1 merge |
+| H24 | Roee | content/seo (task 10) is `draft`. Its open questions: (1) homepage heading "הטיול לאיטליה" to "הטיול לטוסקנה" - default: keep the approved mockup wording; (2) approve the URL structure - default: as built (/he, /en, /he/reviews, legal pages); (4, Roy) Tuscany only in titles - default: yes. The file must reach `reviewed` before production | titles and share text in production | before G1 merge |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -306,6 +308,18 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   redirects to it). JSON-LD telephone is the Italian number, as decided in H18.
   The canonical one-sentence description is shown in the footer of every page.
 
+- 2026-12-20 (agent): page metadata is read from content/seo through a generated
+  `src/lib/seo-data.json` (`node scripts/seo-data.mjs`; `npm run qa` fails if it is
+  stale). Share image is a crop of the hero photo. Register has no meta
+  description in M1 because the content/seo text promises payment. Legal pages
+  moved from one dynamic route to three fixed routes so every unknown address
+  gets the same 404. The 404 title arrives with the page stream, not in the
+  first HTML; browsers get it, crawlers get the 404 status.
+- 2026-12-20 (agent): header language link spoken name now starts with its
+  visible text ("EN, English version"), and the logo link reads "Meroz In
+  Italia": WCAG label-in-name. Differs from content/microcopy langSwitchLabel.
+- 2026-12-20 (agent): added @axe-core/playwright (dev only) for the axe checks.
+
 ## Content problems for the parallel chats and Roy
 
 - `content/emails/*` end every client email with `https://wa.me/972544614060`
@@ -327,6 +341,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, twelfth run: full-text test, JSON-LD, agent form checks,
+  metadata/sitemap/icons, accessibility pass. 390 tests green.
 - 2026-12-20, eleventh run: content defects verified gone, robots.txt, upstream
   crawler check. 236 tests green.
 - 2026-12-20, tenth run: H22 closed (no agent sign-ins on production). Client

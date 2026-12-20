@@ -232,7 +232,7 @@ Machines as an audience (rules in BRIEF)
       (every service, question and answer equals visible text; no rating, review or
       price); validator.schema.org on the he and en output: 0 errors, 0 warnings.
       Google Rich Results Test needs a public URL: run it on production after G1.
-- [ ] Canonical business description from `content/ai-search/` (task 13) used
+- [x] Canonical business description from `content/ai-search/` (task 13) used
       on the homepage, in the metadata and in the JSON-LD.
       Progress 2026-12-20, commit bbed578: the one-sentence version is visible in the footer
       (`data-canonical="business-description"`) and is the JSON-LD description. Still
@@ -243,12 +243,24 @@ Machines as an audience (rules in BRIEF)
       labels, autocomplete, named buttons, POST, no CAPTCHA, result page URL). Fixed: the
       spam-trap label was untranslated "Website"; it now says to leave it empty. The
       fresh-agent walkthrough runs in milestone QA on the preview URL (needs H17).
+      Done ff3a4bf: page descriptions come from content/seo (task 10), as the fact sheet
+      itself directs ("keep those for the <meta> tags"); the two do not contradict.
 
 Accessibility and SEO
-- [ ] Accessibility fixes: contrast, alt text, labels, keyboard path through every
+- [x] Accessibility fixes: contrast, alt text, labels, keyboard path through every
       interactive element, visible focus, reduced-motion respected.
-- [ ] Per-locale metadata, Open Graph image, favicon and app icons, `sitemap.xml`,
+      Evidence 2026-12-20, commit ff3a4bf: `e2e/a11y.spec.ts` (axe, WCAG 2.2 A/AA, every page
+      he+en incl. 404, auth, client area view: 0 serious/critical; fixed label-in-name on
+      logo and language links, missing page titles); `e2e/keyboard.spec.ts` (Tab order from
+      the skip link through every control, visible focus ring on each; reduced motion
+      turns off transitions and smooth scroll). Manual screen-reader pass not done.
+- [x] Per-locale metadata, Open Graph image, favicon and app icons, `sitemap.xml`,
       `robots.txt`, `hreflang` alternates, canonical URLs.
+      Evidence 2026-12-20, commit ff3a4bf: `e2e/metadata.spec.ts` green (title, description,
+      canonical, hreflang, og:*, icon per page and locale; sitemap lists /he, /en,
+      /he/reviews, /en/reviews with alternates, nothing private; robots points to it).
+      Texts from content/seo (draft: needs `reviewed` before production, H24). Legal
+      pages stay out of the sitemap and noindex until approved (H8).
 
 Exit
 - [ ] Milestone QA (QA.md section 2) green, evidence recorded.
