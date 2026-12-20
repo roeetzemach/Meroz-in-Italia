@@ -444,5 +444,10 @@
     "retry": "Reload the page",
     "home": "Back to home",
     "whatsapp": "Message Roy"
+  },
+  "business": {
+    "name": "Meroz in Italia",
+    "founder": "Roy Meroz",
+    "description": "Roy Meroz lives in Tuscany and plans Tuscany trips as Meroz in Italia: full trip planning, a consultation call, or a review of your own itinerary."
   }
 }

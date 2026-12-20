@@ -6,6 +6,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
   const nav = await getTranslations('home.header.nav');
   const contact = await getTranslations('home.contact');
   const legal = await getTranslations('legal.docs');
+  const biz = await getTranslations('business');
   const year = new Date().getFullYear();
 
   return (
@@ -15,6 +16,8 @@ export default async function SiteFooter({ locale }: { locale: string }) {
           <div className="footer-brand">
             <span className="footer-brand-name">Meroz <span className="brand-italia" lang="it">In Italia</span></span>
             <span>{t('tagline')}</span>
+            {/* The canonical business description (content/ai-search, task 13), word for word. */}
+            <p className="footer-about" data-canonical="business-description">{biz('description')}</p>
           </div>
           <nav aria-label={t('siteNav')} className="footer-col">
             <a href={`/${locale}#services`}>{nav('services')}</a>

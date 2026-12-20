@@ -10,6 +10,7 @@ import About from '@/components/home/About';
 import Reviews from '@/components/home/Reviews';
 import Faq from '@/components/home/Faq';
 import Contact from '@/components/home/Contact';
+import { homeJsonLd, jsonLdString } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -18,12 +19,13 @@ type Props = { params: Promise<{ locale: string }> };
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-
+  const jsonLd = await homeJsonLd(locale);
 
   const altLocale = locale === 'he' ? 'en' : 'he';
 
   return (
     <div id="top">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <SiteHeader locale={locale} altLocaleHref={`/${altLocale}`} />
       <main id="main">
         <Hero />
