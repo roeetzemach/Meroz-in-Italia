@@ -9,8 +9,6 @@ import { LEGAL_DOCS, isLegalDoc, loadLegal, type Block } from '@/lib/legal';
 
 type Props = { params: Promise<{ locale: string; legal: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return ['he', 'en'].flatMap((locale) => LEGAL_DOCS.map((legal) => ({ locale, legal })));
 }

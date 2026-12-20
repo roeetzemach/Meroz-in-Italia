@@ -449,7 +449,7 @@ mark.placeholder { background: #FFF1B8; color: #4A3B05; border-radius: 4px; padd
 .authc-back { align-self: center; color: var(--burgundy); font-weight: 700; padding: 10px 0; }
 @media (min-width: 768px) { .authc-main { padding-top: 64px; } }
 .btn-google { min-height: 52px; border: 1.5px solid var(--green); background: #FFFFFF; color: var(--green); border-radius: 999px; font: inherit; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
-.btn-outline-green { min-height: 52px; border: 1.5px solid var(--green); color: var(--green); border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.btn-outline-green { min-height: 52px; border: 1.5px solid var(--green); color: var(--green); background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .authc-divider { display: flex; align-items: center; gap: 12px; color: var(--brown); font-size: .9rem; }
 .authc-divider span { flex: 1; height: 1px; background: var(--line); }
 .authc-link { align-self: flex-start; color: var(--burgundy); font-weight: 700; padding: 6px 0; }
@@ -465,3 +465,7 @@ mark.placeholder { background: #FFF1B8; color: #4A3B05; border-radius: 4px; padd
 .check-field { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--brown); }
 .check-field input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--green); }
 .check-field a { color: var(--burgundy); text-decoration: underline; }
+.status-card { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; padding-block: 12px; }
+.status-code { font-size: 4.5rem; line-height: 1; font-weight: 800; color: var(--burgundy); }
+.status-title { font-size: 1.6rem; line-height: 1.2; font-weight: 800; color: var(--green); }
+.status-card .btn { align-self: stretch; }

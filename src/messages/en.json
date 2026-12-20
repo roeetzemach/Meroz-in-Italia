@@ -418,5 +418,20 @@
       "accessibility": "Found an accessibility problem?"
     },
     "contactBody": "Write to <email></email> and we will get back to you."
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This road doesn't lead anywhere",
+    "body": "The link may have changed, or the page may have been removed. You can carry on from here:",
+    "home": "Back to home",
+    "whatsapp": "Message Roy"
+  },
+  "error": {
+    "metaTitle": "Temporary problem",
+    "title": "Something went wrong along the way",
+    "body": "The problem is on our side, not yours. Try loading the page again. If it keeps happening, message Roy and we'll sort it out.",
+    "retry": "Reload the page",
+    "home": "Back to home",
+    "whatsapp": "Message Roy"
   }
 }

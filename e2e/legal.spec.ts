@@ -57,7 +57,7 @@ for (const locale of ['he', 'en'] as const) {
   });
 }
 
-test('an unknown page under a locale is a 404', async ({ request }) => {
+test('an unknown page under a locale is a 404 (legal route)', async ({ request }) => {
   expect((await request.get('/he/no-such-page')).status()).toBe(404);
 });
 
