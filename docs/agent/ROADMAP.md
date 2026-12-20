@@ -67,9 +67,11 @@ tooling every later milestone depends on. No visible feature work.
       through `NEXT_PUBLIC_` variables. Evidence 2026-12-20: no `.env*` file ever committed,
       no JWT / service-role / API-key pattern in `git log --all -p`. Only
       `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are used; the key's role is `anon`.
-- [ ] Write the G0 report (Hebrew, same format as a gate report, plus the full
+- [x] Write the G0 report (Hebrew, same format as a gate report, plus the full
       Human queue as one list). Merge `ms/0-baseline` only if it changes nothing a
       visitor can see. Otherwise carry it into `ms/1-trust`.
+      Evidence: `docs/agent/reports/G0.md`, 2026-12-20. Not merged (merging is a production
+      change that needs approval); carried into `ms/1-trust`.
 
 ## GD - Design direction (no branch, approval needed before M1 visual work)
 
