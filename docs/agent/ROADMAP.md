@@ -111,7 +111,13 @@ Redesign (after GD)
       the Italian number as today (H18); copy follows `content/` rules (no "three
       years", no "travel agent", heading "מקומי שהפך לחבר").
 - [ ] Rebuild login, register and forgot-password to their artboards.
-- [ ] Legal page template to its artboard. Texts come from `content/legal/`.
+- [x] Legal page template to its artboard. Texts come from `content/legal/`.
+      Evidence 2026-12-20, commit f5992bd: `/[locale]/{privacy,terms,accessibility}`, static,
+      read from `content/legal/*.md` at build (`src/lib/legal.ts`, no Markdown library).
+      `e2e/legal.spec.ts` green: every section heading in the server HTML, no builder notes
+      or open questions, draft banner + noindex, every [placeholder] inside a highlight,
+      phone numbers left to right. Screenshots `evidence/m1/legal-*`. Built before H12
+      (artboard not yet approved by Roee): flagged for G1.
 - [ ] Not-found and error pages to the not-found artboard.
 - [ ] Client area shell to its artboard, with real data only where it exists in
       M1 (name, service). The payment, meeting and files cards arrive in M3.
@@ -137,7 +143,9 @@ Pricing and copy
 - [ ] Fix every confirmed content defect from the G0 audit: duplicated reviews,
       inconsistent spelling of Roy's name, broken hero sentence, "no forms" copy
       that contradicts the real flow, mistranslated headings.
-- [ ] Footer: dynamic year, links to privacy, terms and accessibility statement.
+- [x] Footer: dynamic year, links to privacy, terms and accessibility statement.
+      Evidence: commit f5992bd, test "footer links to all three legal pages" (he, en);
+      the call-back form's privacy link now opens the policy (test green).
 
 Legal (drafts by the agent, approval by a professional - H8)
 - [ ] Privacy policy, he and en. Covers what is collected at registration, Google
@@ -150,6 +158,9 @@ Legal (drafts by the agent, approval by a professional - H8)
       selling (check the current law), the advance-then-quote flow, and the refund
       policy for a rejected quote (needs H4).
 - [ ] Accessibility statement page, he and en.
+      Progress 2026-12-20: all three texts (drafts from the parallel chats) are live on
+      the preview through the legal template. Still open: the agent's own strict review
+      of each text (BRIEF), the professional's approval (H8), the facts only Roy has.
 
 Account flows
 - [ ] `/auth/forgot-password` and the reset flow, he and en, end to end.

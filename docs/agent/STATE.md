@@ -11,9 +11,12 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Done in M1: homepage rebuilt to the mockup (c8a5397), all amounts removed.
 - Also done: call-back form (built, waits for its migration to be applied: H1),
   reviews page `/[locale]/reviews`, hydration fix (public pages read no cookies).
-- Next tasks, in order: footer legal links + legal page template (texts in
-  `content/legal/`, drafts), forgot-password flow, register/login error
-  messages, 404/error pages, robots/sitemap/metadata/JSON-LD, accessibility pass.
+- Also done: legal pages (privacy, terms, accessibility; drafts with banner,
+  noindex) and footer legal links. Sign-in rescue for codes landing on the homepage.
+- Next tasks, in order: forgot-password flow (then drop the test.fail in
+  e2e/smoke.spec.ts), register/login error messages, 404/error pages,
+  robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
+  legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
   preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
@@ -247,6 +250,22 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 - 2026-12-20 (agent): the Desktop folder appears to be synced by iCloud: copies
   named "* 2.*" appear in `.next/` and `test-results/` (ignored folders). Harmless
   so far; if one ever appears in `src/`, delete it before building.
+
+- 2026-12-20 (agent): legal pages read `content/legal/*.md` directly at build
+  time, so a new version from the parallel chat appears without code changes.
+  The page drops the status lines, the notes blockquote, a bold "טיוטה/Draft"
+  line and everything from "## שאלות פתוחות"/"## Open questions" on, and shows
+  its own draft banner while `status` is not `approved`. No Markdown library.
+
+## Content problems for the parallel chats and Roy
+
+- `content/legal/privacy.*` and `terms.*` list WhatsApp as the Israeli number
+  +972 544614060, while every WhatsApp button on the site uses the Italian
+  number (H18). Roy/the legal chat should confirm which number the legal texts
+  name. Not changed by the agent (content/ is input only).
+- `content/legal/terms-notes.md` asks for a "ביטול עסקה / Cancel a transaction"
+  link reachable from every page (Consumer Protection Law 14ט). Not in the
+  ROADMAP yet; planned with the M3 checkout, flagged for G1.
 
 ## Session log
 
