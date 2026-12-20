@@ -152,9 +152,16 @@ Pricing and copy
       Evidence: commit c8a5397 removed the old price keys; grep for currency signs
       and amounts in `src/messages` and `src/components` finds nothing; test
       "no price amount on the page" green in he and en. Wording still awaits H5.
-- [ ] Fix every confirmed content defect from the G0 audit: duplicated reviews,
+- [x] Fix every confirmed content defect from the G0 audit: duplicated reviews,
       inconsistent spelling of Roy's name, broken hero sentence, "no forms" copy
       that contradicts the real flow, mistranslated headings.
+      Evidence 2026-12-20 (re-checked on ms/1-trust after the GD homepage rebuild):
+      server HTML has 4 review quotes on /he and /en and 8 on /he/reviews, no
+      duplicates; "no forms"/"בלי טפסים", "three years", "travel agent" and price
+      signs appear in no locale string; "why" label is "למה Meroz in Italia" (brand
+      kept, no literal translation); hero sentence was a false alarm (G0 audit).
+      Roy's name: site copy is רועי / Roy everywhere; two customer quotes say "רוי"
+      and stay verbatim (decision logged in STATE).
 - [x] Footer: dynamic year, links to privacy, terms and accessibility statement.
       Evidence: commit f5992bd, test "footer links to all three legal pages" (he, en);
       the call-back form's privacy link now opens the policy (test green).

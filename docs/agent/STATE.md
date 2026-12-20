@@ -293,6 +293,9 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   (`/qa-error`, `/qa-dashboard`) run only when E2E_ERROR_ROUTE=1 and not on
   Vercel; everywhere else they are 404.
 
+- 2026-12-20 (agent): customer review quotes stay word for word, including
+  two that spell Roy "רוי". Site copy always says רועי / Roy.
+
 ## Content problems for the parallel chats and Roy
 
 - `content/emails/*` end every client email with `https://wa.me/972544614060`
