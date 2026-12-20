@@ -178,7 +178,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H19 | Roee | RESOLVED 2026-12-20. A sign-in link for r.tzemach@albyan.de, opened straight from that inbox in the same Chrome within minutes, lands on the production client area (evidence/g0/prod-magic-link-dashboard.png). Confirms the earlier failure was the forwarding/delay (PKCE), fixed for G1 by /auth/confirm + H21. Log out verified the same day (lands on /en, signed out) | none | done |
 | H20 | Roee | RESOLVED 2026-12-20. Roee changed the Supabase URL settings. Verified: Supabase now returns to `https://www.merozinitalia.com/he/auth/callback` instead of falling back to the homepage. End-to-end retest of a sign-in link on production: H19 | none | done |
 | H21 | Roee | Paste the three Supabase auth email templates from `docs/agent/supabase-email-templates.md` (Hebrew/English, built from `content/emails/`). ONLY after the code with `/[locale]/auth/confirm` is on production, else every auth email breaks. Auth-provider setting, so Roee does it | Default English templates stay until then | Right after the G1 merge |
-| H22 | Roee | Permission to create one test account on the live database, `roeetzemach+meroztest@gmail.com` (Gmail delivers it to Roee's inbox, which the agent can read). Used only for end-to-end tests of sign-up, sign-in by link, Google-free password reset. Creating an account needs a yes | Until then sign-up/reset are tested with the email step skipped (dry run) | Before G1 |
+| H22 | Roee | CLOSED 2026-12-20. Roee consented, but the agent's own safety rules forbid it to create an account with a password or type a password into the live auth system, even with consent. Instead the real-email runs (sign-up confirm, password reset to new password) go into the G1 report's "מה לבדוק" list for Roee to click; automated tests keep the email step as a dry run | none | G1 report |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -282,6 +282,10 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 - 2026-12-20 (agent): register in M1 has no step indicator and says "create
   account", not "continue to payment": payment arrives in M3. Phone is required
   (microcopy lists phoneRequired for registration; Roy works by WhatsApp).
+
+- 2026-12-20 (agent): no test account on production (H22). Real-email
+  end-to-end checks of sign-up and password reset are done by Roee as part of
+  the G1 gate checklist.
 
 ## Content problems for the parallel chats and Roy
 

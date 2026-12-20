@@ -174,7 +174,7 @@ Account flows
       Progress 2026-12-20, commit f1e3f61: both pages built to the "איפוס סיסמה" artboard,
       server actions, no-JS, neutral confirmation, expired-link state; `e2e/password.spec.ts`
       green (dry run, no email sent). NOT ticked: the real email-to-new-password run needs a
-      test account whose inbox the agent can read (H22).
+      human: it is in the G1 report's check list (H22 closed).
 - [x] Register page: the browser autofill bug (phone field receives the email).
       Evidence 05320ec: every field has its own `name`, `type` and `autocomplete`
       (name, email, tel, new-password); test "chosen service is shown and the fields
