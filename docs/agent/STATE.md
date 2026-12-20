@@ -17,8 +17,11 @@ Last updated: 2026-12-20 (first loop session, G0)
   callback open-redirect fixed.
 - Also done (4d13407): email links that work in any browser (`/auth/confirm`),
   Supabase email templates ready (H21, paste after G1 merge).
-- Next tasks, in order: login/register rebuilt to their artboards with the
-  distinct error messages, register autofill bug, 404/error pages,
+- Also done (05320ec): login and register rebuilt, distinct auth errors, autofill bug.
+- Open in auth (not yet in ROADMAP as tasks, raised at G1): first-time Google
+  users skip the privacy notice (privacy-notes asks for a one-time consent
+  screen); a service chosen before "continue with Google" is not kept.
+- Next tasks, in order: 404/error pages,
   robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
@@ -271,6 +274,14 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   by `user_metadata.locale`, stored at sign-up from now on; default Hebrew.
   Subject lines carry both languages (one subject field per template).
 
+- 2026-12-20 (agent): sign-in by email link no longer creates accounts
+  (`shouldCreateUser: false`). Accounts open only through registration, where the
+  privacy notice and checkbox are shown. An unknown address gets the same
+  "link sent" answer.
+- 2026-12-20 (agent): register in M1 has no step indicator and says "create
+  account", not "continue to payment": payment arrives in M3. Phone is required
+  (microcopy lists phoneRequired for registration; Roy works by WhatsApp).
+
 ## Content problems for the parallel chats and Roy
 
 - `content/emails/*` end every client email with `https://wa.me/972544614060`
@@ -292,6 +303,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, eighth run: login and register rebuilt with distinct errors and
+  the autofill fix. 206 tests green.
 - 2026-12-20, seventh run: Roee confirmed production sign-in by link works (H19
   resolved). Next: login/register to their artboards.
 - 2026-12-20, sixth run: H20 confirmed fixed. Roee's retest of a sign-in link

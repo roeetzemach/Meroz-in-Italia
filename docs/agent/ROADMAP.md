@@ -114,15 +114,13 @@ Redesign (after GD)
       exist; footer task); WhatsApp floating button kept (BRIEF); WhatsApp links use
       the Italian number as today (H18); copy follows `content/` rules (no "three
       years", no "travel agent", heading "מקומי שהפך לחבר").
-- [ ] Rebuild login, register and forgot-password to their artboards.
-      Forgot-password done (f1e3f61); shared shell `AuthCardPage` ready for login/register.
-- [x] Legal page template to its artboard. Texts come from `content/legal/`.
-      Evidence 2026-12-20, commit f5992bd: `/[locale]/{privacy,terms,accessibility}`, static,
-      read from `content/legal/*.md` at build (`src/lib/legal.ts`, no Markdown library).
-      `e2e/legal.spec.ts` green: every section heading in the server HTML, no builder notes
-      or open questions, draft banner + noindex, every [placeholder] inside a highlight,
-      phone numbers left to right. Screenshots `evidence/m1/legal-*`. Built before H12
-      (artboard not yet approved by Roee): flagged for G1.
+- [x] Rebuild login, register and forgot-password to their artboards.
+      Evidence 2026-12-20, commits f1e3f61 (forgot/reset) and 05320ec (login/register):
+      `e2e/auth.spec.ts`, `e2e/password.spec.ts`, `e2e/confirm.spec.ts` green, incl. JS off.
+      Screenshots `evidence/m1/login-*`, `register-*`, `forgot-*`. Differences on purpose:
+      no step indicator and no "continue to payment" on register until M3 (payment does
+      not exist yet); separate privacy checkbox instead of the combined terms+privacy box
+      (privacy-notes, legal call for H8). Built before H12: flagged for G1.
 - [ ] Not-found and error pages to the not-found artboard.
 - [ ] Client area shell to its artboard, with real data only where it exists in
       M1 (name, service). The payment, meeting and files cards arrive in M3.
@@ -173,9 +171,15 @@ Account flows
       server actions, no-JS, neutral confirmation, expired-link state; `e2e/password.spec.ts`
       green (dry run, no email sent). NOT ticked: the real email-to-new-password run needs a
       test account whose inbox the agent can read (H22).
-- [ ] Register page: the browser autofill bug (phone field receives the email).
-- [ ] Register and login errors: distinct, translated messages for rate limit,
+- [x] Register page: the browser autofill bug (phone field receives the email).
+      Evidence 05320ec: every field has its own `name`, `type` and `autocomplete`
+      (name, email, tel, new-password); test "chosen service is shown and the fields
+      autofill correctly" green in he and en.
+- [x] Register and login errors: distinct, translated messages for rate limit,
       duplicate email, invalid input and network failure. No raw errors.
+      Evidence 05320ec: `src/lib/auth-errors.ts`; `e2e/auth-errors.spec.ts` (every failure
+      maps to its own key, present in both languages); `e2e/auth.spec.ts` (field
+      messages, real wrong-password answer from Supabase shown translated).
 - [ ] Branded 404 and error pages in both locales.
 
 Machines as an audience (rules in BRIEF)
