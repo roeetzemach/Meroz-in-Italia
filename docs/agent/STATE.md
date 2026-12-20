@@ -7,21 +7,22 @@ Last updated: 2026-12-20 (first loop session, G0)
 
 ## Position
 
-- Current milestone: G0 - Baseline
-- Current task: G0 done except the tasks blocked on H16 (Supabase project gone),
-  H1 (database access) and H17 (preview protection). G0 report written:
-  `docs/agent/reports/G0.md`. Next: start M1 on `ms/1-trust` (branch from
-  `ms/0-baseline`, which carries no visitor-visible change), first with the
-  homepage rebuild. Re-run the production auth check as soon as H16 is answered.
-- Branch: `ms/0-baseline` exists and is pushed. Not merged to `main`.
-- PRODUCTION INCIDENT (found 2026-12-20): login, registration, magic link and
-  Google sign-in on https://merozinitalia.com all fail. See H16.
-- Gate GD: the homepage design is approved (Roee, 17 Dec 2026). Homepage work
-  may start as soon as G0 is done. The other screens in the mockup (auth,
-  checkout, scheduling, client area, legal template, not found) still wait for
-  his look: build them last in M1 and check H12 first.
-- Next gate after that: G1 (end of M1 - Trust)
-- Launch target: 2026-12-31 (see ROADMAP)
+- Current milestone: M1 - Trust. Branch `ms/1-trust` (from `ms/0-baseline`), pushed.
+- Done in M1: homepage rebuilt to the mockup (c8a5397), all amounts removed.
+- Next task: the call-back form (H13 default yes). It needs a `leads`-type table:
+  write the migration in `supabase/migrations/`, but applying it waits for H1 and
+  the gate. Build the form and its server action against the migration; if the
+  table does not exist the action must fail with the translated generic error.
+  After that: footer legal links + legal page template, forgot-password flow,
+  auth error messages, robots/sitemap/metadata/JSON-LD, 404/error pages.
+- Vercel preview of c8a5397 FAILED to build; the same commit builds clean on
+  Node 20, 22 and 24 from a fresh clone. Logs need a Vercel login (H17). Check
+  the next push's status: `curl -s https://api.github.com/repos/roeetzemach/Meroz-in-Italia/commits/<sha>/statuses`.
+- G0: done except the database baseline (H1), a full signup run (H19) and
+  preview QA (H17). Report: `docs/agent/reports/G0.md`.
+- Gate GD: homepage approved. Other screens wait for H12.
+- Next gate: G1. Launch target: 2026-12-31.
+- Production auth: restored on 2026-12-20 (see H16).
 
 ## Verified facts
 
@@ -161,8 +162,10 @@ Report the whole queue at G0 and the open part at every gate.
 | H13 | Roee | Is the call-back form in the mockup in scope for M1? It needs a server action and a database change | Yes, build it | One M1 task |
 | H14 | Roee | Google Search Console: DONE 17 Dec 2026. `merozinitalia.com` is a verified Domain property (auto-verified through the DNS provider) under Roee's personal Google account. Do not remove the Google TXT record from Cloudflare DNS. Still open: add the site to Bing Webmaster Tools by importing it from Search Console, and add the business account as a second owner | Sitemap is published but not submitted to Bing | Bing and assistants that rely on it |
 | H15 | Roy | Public presence outside the site: reviews on a public platform (the existing ones sit in closed Facebook groups), a business profile where he is eligible, consistent name and description on Instagram and Facebook | Site launches without it | Being cited by AI search |
-| H16 | Roee | URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
+| H16 | Roee | RESOLVED 2026-12-20 (project restored, auth answers again). Was: URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
 | H17 | Roee | Vercel preview links ask for a Vercel login, so the agent cannot test them. Either switch off Vercel Authentication for previews (Project Settings, Deployment Protection), or create a "Protection Bypass for Automation" secret there and put it in `.env.local` as `VERCEL_AUTOMATION_BYPASS_SECRET` (do not paste it in chat) | Milestone QA runs on a local production build; Roee opens previews while logged in to Vercel | Milestone QA on previews |
+| H18 | Roy | Which number receives WhatsApp from the site: +39 351 723 1156 (the live site and the code) or +972 54 461 4060 (BRIEF, mockup). One constant in `src/lib/contact.ts` | Italian number, as the live site | Nothing; one-line change |
+| H19 | Roee | A full signup test on production needs an inbox the agent can read. Either allow the agent to use a `+test` alias of an existing mailbox through the Gmail connector, or run the signup once yourself | Partial check only (login rejects a wrong password, Google button reaches Google) | G0 auth tick |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -209,9 +212,29 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 - 2026-12-20 (agent): G0 audit runs against production, because previews are
   behind Vercel login (H17).
 
+- 2026-12-20 (agent): homepage copy follows the `content/` rules over the
+  mockup where they conflict: no "three years", no "travel agent", no "can't
+  find on Google", no star ratings, "Meroz in Italia" in Latin letters in the
+  eyebrow, "studies medicine" left out of the about text until Roy decides.
+- 2026-12-20 (agent): reviews keep the clients' original Hebrew, including the
+  "רוי"/"Roy" spellings and the two typos in review 1. Changing a quote is Roy's call.
+- 2026-12-20 (agent): "how it works" says it describes Full Trip Planning,
+  because "pay an advance" is only true there.
+- 2026-12-20 (agent): all reviews are on the homepage inside a `<details>`
+  ("לכל ההמלצות"), so the text is in the HTML without a separate page.
+- 2026-12-20 (agent): service buttons go to registration with the service (the
+  working flow) instead of `#contact` as drawn. M3 replaces this with checkout.
+- 2026-12-20 (agent): fonts self-hosted with `next/font` (Heebo, Cormorant
+  Garamond), replacing the Google Fonts `@import`.
+
 ## Session log
 
 Newest first. Two or three lines per session: what was done, what is next.
+
+- 2026-12-20, second run: Supabase was back (H16 resolved). Opened `ms/1-trust`,
+  rebuilt the homepage to the mockup with copy from `content/`, 54 tests green.
+  Vercel preview build failed for an unknown reason (logs need login). Next: the
+  call-back form.
 
 - 2026-12-20: First loop session. Created `ms/0-baseline`, committed setup docs
   and `content/`, pinned next-intl, added `npm run qa` (lint, typecheck, i18n,

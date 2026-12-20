@@ -46,9 +46,13 @@ tooling every later milestone depends on. No visible feature work.
 - [ ] Production auth check: register a test user, confirm email, log in, log
       out, Google button reaches Google. If it fails, check whether the Supabase
       project is paused.
-      FAILED 2026-12-20: the Supabase host of the project in use returns NXDOMAIN.
-      Production login POSTs to it and gets ERR_NAME_NOT_RESOLVED; the visitor sees
-      "Incorrect email or password". Blocked on H16.
+      FAILED 2026-12-20 morning: the Supabase host returned NXDOMAIN (H16).
+      Later on 2026-12-20 the host resolves again (project restored): `/auth/v1/health`
+      200, providers on: email, google; signup open; email confirmation required.
+      A wrong password on production now gets Supabase's 400, and the Google button
+      lands on accounts.google.com (`evidence/g0/live-google-button.png`).
+      Still open: a full register, confirm, log in, log out run needs a real inbox
+      (H19).
 - [ ] Database baseline (needs H1): export the live schema to
       `supabase/migrations/0000_baseline.sql`. Then verify and record: table list,
       RLS on or off per table, every policy expression, `is_admin()`,
@@ -94,9 +98,18 @@ Purpose: a stranger can believe this is a real, legal, working business, and the
 site looks current next to its competitors.
 
 Redesign (after GD)
-- [ ] Rebuild the homepage to the approved mockup: tokens, typography, header,
+- [x] Rebuild the homepage to the approved mockup: tokens, typography, header,
       hero, why us, services, how it works, about, reviews, FAQ, contact, footer.
       Hebrew and English. No text hidden behind a reveal animation.
+      Evidence 2026-12-20, commit c8a5397: `npm run qa` green (54 tests), incl.
+      `e2e/home.spec.ts` (all text in server HTML, zero opacity-0 elements with JS off,
+      no amounts, nav anchors, all reviews open). Screenshots `evidence/m1/home-*`.
+      Differences from the mockup, on purpose: no star ratings (no source rating);
+      service buttons go to registration with the service, not to #contact; contact
+      band has no form yet (next task); footer has no legal links yet (pages do not
+      exist; footer task); WhatsApp floating button kept (BRIEF); WhatsApp links use
+      the Italian number as today (H18); copy follows `content/` rules (no "three
+      years", no "travel agent", heading "מקומי שהפך לחבר").
 - [ ] Rebuild login, register and forgot-password to their artboards.
 - [ ] Legal page template to its artboard. Texts come from `content/legal/`.
 - [ ] Not-found and error pages to the not-found artboard.
@@ -108,9 +121,12 @@ Redesign (after GD)
       marked placeholder and blocks publishing.
 
 Pricing and copy
-- [ ] Remove every amount from the site, in both locale files and in any
+- [x] Remove every amount from the site, in both locale files and in any
       component. Each service card states how payment works (wording in BRIEF,
       Roy confirms: H5).
+      Evidence: commit c8a5397 removed the old price keys; grep for currency signs
+      and amounts in `src/messages` and `src/components` finds nothing; test
+      "no price amount on the page" green in he and en. Wording still awaits H5.
 - [ ] Fix every confirmed content defect from the G0 audit: duplicated reviews,
       inconsistent spelling of Roy's name, broken hero sentence, "no forms" copy
       that contradicts the real flow, mistranslated headings.
