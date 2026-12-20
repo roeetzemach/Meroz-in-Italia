@@ -18,9 +18,8 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (4d13407): email links that work in any browser (`/auth/confirm`),
   Supabase email templates ready (H21, paste after G1 merge).
 - Also done (05320ec): login and register rebuilt, distinct auth errors, autofill bug.
-- Open in auth (not yet in ROADMAP as tasks, raised at G1): first-time Google
-  users skip the privacy notice (privacy-notes asks for a one-time consent
-  screen); a service chosen before "continue with Google" is not kept.
+- Done (e042e3b): one-time consent screen for first Google sign-ins. Still open in
+  auth: a service chosen before "continue with Google" is not kept (M3 task).
 - Also done (57669af): translated 404 and error pages.
 - Also done (e699848): client area shell (name, service, help, sign out without JS).
 - Also done (db478f4): full-text-in-HTML test for all public pages.
@@ -322,6 +321,14 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 - 2026-12-20 (agent): legal review findings that need code became tasks: the
   first-time Google consent screen (M1) and the "ביטול עסקה" link (M3). BRIEF's
   contact line updated to the Italian WhatsApp number (H18).
+
+- 2026-12-20 (agent): consent screen texts (auth.consent.title/intro/continue/
+  decline/required) are agent-written, not reviewed; notice and checkbox reuse
+  the register texts. Parallel task: microcopy (task list in BRIEF).
+- 2026-12-20 (agent): independent review fixes: open redirect, framing headers,
+  call-back table grants and trigger (SQL untested: no database access, H1),
+  e-mail link, dead CSS. The real-Supabase login test runs only with LIVE_AUTH=1.
+  404 without JavaScript stays a known gap (Next 16 error shell).
 
 ## Content problems for the parallel chats and Roy
 

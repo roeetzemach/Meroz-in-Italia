@@ -185,9 +185,14 @@ Legal (drafts by the agent, approval by a professional - H8)
       applicability, EUR pricing s.17ד, continuing-service cancellation, "I have read"
       wording s.4(12) Standard Contracts Law, placeholders, wrong WhatsApp number, claims
       true only from M3). Goes to the professional with the texts (H8).
-- [ ] First-time Google sign-in shows the privacy notice and asks for consent once,
+- [x] First-time Google sign-in shows the privacy notice and asks for consent once,
       storing time and policy version, before the client area (legal review P1).
       Added 2026-12-20 by the agent: without it privacy s.5 is untrue for Google users.
+      Evidence e042e3b: `e2e/consent.spec.ts` green (he, en, JS off; signed-out visitors go to
+      login; checkbox required; 'not now' signs out). Screenshots `evidence/m1/consent-*`.
+      Not testable locally: the redirect after a real Google sign-in and the saved
+      consent; on the G1 check list. Known gap: Google creates the account before the
+      screen; a visitor who declines keeps an account without consent until deleted.
 
 Account flows
 - [ ] `/auth/forgot-password` and the reset flow, he and en, end to end.
