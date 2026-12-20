@@ -180,6 +180,14 @@ Legal (drafts by the agent, approval by a professional - H8)
       Progress 2026-12-20: all three texts (drafts from the parallel chats) are live on
       the preview through the legal template. Still open: the agent's own strict review
       of each text (BRIEF), the professional's approval (H8), the facts only Roy has.
+      Progress 2026-12-20: the agent's strict review of all three texts is done:
+      `evidence/m1/legal-review.md` (blockers: Google sign-up without consent, GDPR
+      applicability, EUR pricing s.17ד, continuing-service cancellation, "I have read"
+      wording s.4(12) Standard Contracts Law, placeholders, wrong WhatsApp number, claims
+      true only from M3). Goes to the professional with the texts (H8).
+- [ ] First-time Google sign-in shows the privacy notice and asks for consent once,
+      storing time and policy version, before the client area (legal review P1).
+      Added 2026-12-20 by the agent: without it privacy s.5 is untrue for Google users.
 
 Account flows
 - [ ] `/auth/forgot-password` and the reset flow, he and en, end to end.
@@ -311,6 +319,9 @@ Build
 - [ ] Client area completed to its artboard: progress steps, next meeting with
       add-to-calendar and reschedule, payments with receipt link, questionnaire
       status, files empty state.
+- [ ] "ביטול עסקה" link, prominent on the homepage and every page, once deals can
+      be made on the site (Consumer Protection Law s.14ט(ב); legal review T-list).
+      Added 2026-12-20 by the agent.
 - [ ] Failure paths: declined card, abandoned checkout, confirmation that arrives
       twice, confirmation that never arrives, booking without payment attempt.
 

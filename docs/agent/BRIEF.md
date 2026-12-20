@@ -16,7 +16,8 @@ Stable context. Change it only when a decision changes, and log the change in ST
   There is an annual revenue ceiling for an עוסק פטור. The August 2026 plan
   recorded 122,833 ILS for 2026. Verify the current year's figure from an official
   source before building anything that depends on it.
-- Contact: phone (Italy) +39 3517231156, WhatsApp (Israel) +972 544614060,
+- Contact: phone and WhatsApp (Italy) +39 3517231156 (Roee, 20 Dec 2026, H18;
+  the Israeli number +972 544614060 is no longer published),
   Instagram @Meroz_In_Toscana, domain merozinitalia.com,
   mailboxes info@merozinitalia.com and roy@merozinitalia.com.
 

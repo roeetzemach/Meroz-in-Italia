@@ -28,9 +28,8 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (ab35ebe): forms pass the agent checks.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Also done (ff3a4bf): metadata, OG image, icons, sitemap, accessibility pass.
-- Next tasks, in order:
-  sitemap/metadata, accessibility pass, agent review of the
-  legal drafts.
+- Next tasks, in order: the agent's strict review of the three legal drafts,
+  then milestone QA and the G1 report.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
   preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
@@ -319,6 +318,10 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   visible text ("EN, English version"), and the logo link reads "Meroz In
   Italia": WCAG label-in-name. Differs from content/microcopy langSwitchLabel.
 - 2026-12-20 (agent): added @axe-core/playwright (dev only) for the axe checks.
+
+- 2026-12-20 (agent): legal review findings that need code became tasks: the
+  first-time Google consent screen (M1) and the "ביטול עסקה" link (M3). BRIEF's
+  contact line updated to the Italian WhatsApp number (H18).
 
 ## Content problems for the parallel chats and Roy
 
