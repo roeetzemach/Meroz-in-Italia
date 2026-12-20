@@ -164,7 +164,9 @@ Report the whole queue at G0 and the open part at every gate.
 | H16 | Roee | RESOLVED 2026-12-20 (project restored, auth answers again). Was: URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
 | H17 | Roee | Vercel preview links ask for a Vercel login, so the agent cannot test them. Either switch off Vercel Authentication for previews (Project Settings, Deployment Protection), or create a "Protection Bypass for Automation" secret there and put it in `.env.local` as `VERCEL_AUTOMATION_BYPASS_SECRET` (do not paste it in chat) | Milestone QA runs on a local production build; Roee opens previews while logged in to Vercel | Milestone QA on previews |
 | H18 | Roy | RESOLVED 2026-12-20 by Roee: WhatsApp uses the Italian number +39 351 723 1156 (`src/lib/contact.ts`). | - | - |
-| H19 | Roee | IN PROGRESS. 2026-12-20: sign-in link sent to r.tzemach@albyan.de from the live login page; the email arrived; tapping it landed Roee on the HOMEPAGE (old design, expected: M1 is not merged), not on "החשבון שלי". Checked: the Supabase redirect allow-list accepts `https://merozinitalia.com/{he,en}/auth/callback` and localhost (an unknown host falls back to the homepage). The callback route sends success to /dashboard and failure to /auth/login?error=callback_failed, never to the homepage. Suspect: the Supabase email template links to the Site URL instead of the confirmation URL. Asked Roee to forward that email to roeetzemach@gmail.com so the agent can read the link. Also to fix in M1 regardless: a link opened in another browser than the one that asked for it (Gmail app) cannot finish PKCE; plan a token-hash confirm route | Agent assumes the template is wrong until the link is seen | G0 auth tick, M1 account flows |
+| H19 | Roee | ROOT CAUSE FOUND 2026-12-20. The forwarded email ("Confirm Your Signup", Supabase default English template) links with `redirect_to=https://merozinitalia.com`. Reason: production serves from `www.merozinitalia.com` (the bare domain 308s to www), the login page asks Supabase to return to `https://www.merozinitalia.com/{locale}/auth/callback`, and the Supabase redirect allow-list has only the bare domain, so Supabase falls back to the Site URL (homepage) and the one-time code is never used. Same for Google sign-in and registration emails: on production only password sign-in can work. Fix in code on ms/1-trust: middleware forwards `?code=` from `/` or `/{locale}` to the callback (e2e/auth-rescue.spec.ts). Fix in Supabase: see H20. Still to retest end to end after H20 | none | G0 auth tick |
+| H20 | Roee | Supabase dashboard → Authentication → URL Configuration → Redirect URLs: add `https://www.merozinitalia.com/**`, and set Site URL to `https://www.merozinitalia.com`. Auth-provider setting, so Roee decides. Fixes production sign-in by link and Google today, without a deploy | Until done, production link and Google sign-in land on the homepage signed out; the middleware fix reaches production only at G1 | Now (production is affected) |
+| H21 | Roee | Supabase auth email templates are the default English ones ("Confirm your signup", "powered by Supabase"). Hebrew/English branded templates need texts from the emails chat and a dashboard change | Agent writes working versions in M1, Roee pastes them at G1 | G1 |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -250,6 +252,11 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, fourth run: read the forwarded sign-in email, found the www vs
+  bare-domain allow-list mismatch (H19 root cause, H20, H21). Middleware now
+  forwards a stray `?code=` to the callback. 86 tests green. One full run hung
+  17 minutes on two form tests and passed on rerun (14.6s, and 32/32 alone);
+  probably the Mac sleeping. Watch for it.
 - 2026-12-20, third run: Roee closed H18 (Italian WhatsApp) and gave
   r.tzemach@albyan.de for H19; sign-in link sent, waiting for his click. Built the
   call-back form, the reviews page, fixed an intermittent hydration error. 74

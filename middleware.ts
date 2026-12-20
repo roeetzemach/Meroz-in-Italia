@@ -13,6 +13,14 @@ const PROTECTED_PATHS = ['/dashboard', '/admin']
 const AUTH_PATHS = ['/auth/login', '/auth/register']
 
 export async function middleware(request: NextRequest) {
+  // ─── Step 0: Rescue sign-in links that landed on the homepage ────────────
+  // When Supabase rejects the requested return address (for example the www
+  // host is missing from its allow-list) it falls back to the Site URL, so the
+  // one-time ?code= arrives at / or /{locale} and the visitor is not signed in.
+  // Forward it to the callback route, which finishes the sign-in.
+  const rescued = rescueAuthCode(request)
+  if (rescued) return rescued
+
   // ─── Step 1: Run next-intl first ─────────────────────────────────────────
   // This handles locale detection, default locale redirects (/→/he), and
   // locale-prefixing. We need its response as the base to build on.
@@ -77,6 +85,24 @@ export async function middleware(request: NextRequest) {
   }
 
   return intlResponse
+}
+
+function rescueAuthCode(request: NextRequest): NextResponse | null {
+  const { pathname, searchParams } = request.nextUrl
+  const m = pathname.match(/^\/(?:(he|en)\/?)?$/)
+  if (!m) return null
+  const code = searchParams.get('code')
+  const failed = searchParams.get('error_description') || searchParams.get('error')
+  if (!code && !failed) return null
+  const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
+  const locale = m[1] ?? (cookieLocale === 'en' ? 'en' : 'he')
+  if (code) {
+    const url = new URL(`/${locale}/auth/callback`, request.url)
+    url.searchParams.set('code', code)
+    return NextResponse.redirect(url)
+  }
+  // An expired or already used link: show the translated message on the login page.
+  return NextResponse.redirect(new URL(`/${locale}/auth/login?error=callback_failed`, request.url))
 }
 
 export const config = {
