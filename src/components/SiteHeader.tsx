@@ -18,7 +18,7 @@ export default async function SiteHeader({ locale, altLocaleHref }: Props) {
         <a href={`/${locale}`} className="brand" aria-label={t('homeLabel')}>
           <Image src="/logo.png" alt="" width={50} height={50} className="brand-logo" priority />
           <span className="brand-text" aria-hidden="true">
-            <span className="brand-name">Meroz</span>
+            <span className="brand-name">Meroz</span>{' '}
             <span className="brand-italia" lang="it">In Italia</span>
           </span>
         </a>

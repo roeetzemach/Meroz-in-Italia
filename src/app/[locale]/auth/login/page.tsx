@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { seoMetadata } from '@/lib/seo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AuthCardPage from '@/components/auth/AuthCardPage';
 import LoginForm from '@/components/auth/LoginForm';
@@ -13,8 +14,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'auth.login' });
-  return { title: `${t('title')} | Meroz in Italia` };
+  return seoMetadata(locale, 'login', { path: '/auth/login' });
 }
 
 export default async function LoginPage({ params, searchParams }: Props) {

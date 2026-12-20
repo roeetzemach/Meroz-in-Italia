@@ -6,7 +6,11 @@ import { WhatsAppIcon } from '@/components/home/icons';
 
 type Props = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = { robots: { index: false, follow: true } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'home.callback' });
+  return { title: `${t('successTitle')} | Meroz in Italia`, robots: { index: false, follow: true } };
+}
 
 // Result page of the call-back form, with its own URL (BRIEF: forms an agent can complete).
 export default async function CallbackThanks({ params }: Props) {

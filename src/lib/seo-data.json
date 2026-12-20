@@ -1,0 +1,188 @@
+{
+  "he": {
+    "status": "draft",
+    "pages": {
+      "home": {
+        "path": "/he",
+        "robots": "index, follow",
+        "title": "תכנון טיול בטוסקנה בהתאמה אישית | Meroz in Italia",
+        "description": "רועי מרוז גר בטוסקנה ומתכנן לכם טיול אישי: מסלול יום אחר יום, הזמנות למסעדות וליקבים וליווי לאורך כל הטיול. אפשר גם להתחיל בשיחת ייעוץ אחת.",
+        "ogTitle": "טיול בטוסקנה, מתוכנן על ידי מי שגר שם",
+        "ogDescription": "מסלול אישי, הזמנות וליווי לאורך הטיול. בוחרים שירות, קובעים שיחה עם רועי ויוצאים לדרך."
+      },
+      "full-planning": {
+        "path": "/he/services/full-planning",
+        "robots": "index, follow",
+        "title": "תכנון מסע מלא בטוסקנה, עם הזמנות וליווי | Meroz in Italia",
+        "description": "שאלון אישי, שתי שיחות זום, מסלול מפורט יום אחר יום, הזמנות למסעדות, ליקבים ולקורסים וליווי לאורך כל הטיול. מקדמה בהזמנה, והיתרה אחרי אישור המסלול.",
+        "ogTitle": "תכנון מסע מלא בטוסקנה: יוצאים לדרך עם הכל מוכן",
+        "ogDescription": "רועי בונה איתכם את המסלול, מטפל בהזמנות ונשאר זמין לאורך כל הטיול."
+      },
+      "consultation": {
+        "path": "/he/services/consultation",
+        "robots": "index, follow",
+        "title": "שיחת ייעוץ לטיול בטוסקנה, בזום | Meroz in Italia",
+        "description": "שיחת זום אחת עם רועי מרוז, שגר בטוסקנה: המלצות לפי ההעדפות שלכם, הסבר על האזורים ומסגרת למסלול. משלמים מראש, קובעים מועד וממשיכים לתכנן לבד.",
+        "ogTitle": "שיחת ייעוץ אחת, לפני שמתכננים את טוסקנה לבד",
+        "ogDescription": "המלצות, הסבר על האזורים ומסגרת למסלול בשיחת זום עם רועי. משם אתם ממשיכים לבד."
+      },
+      "advisory": {
+        "path": "/he/services/advisory",
+        "robots": "index, follow",
+        "title": "כבר בניתם מסלול לטוסקנה? ייעוץ למסע בנוי | Meroz in Italia",
+        "description": "שולחים לרועי את המסלול שבניתם ועוברים עליו יחד בשיחת זום: מה חסר, מה כדאי לשנות ואילו מקומות להוסיף. משלמים מראש, שולחים את המסלול וקובעים שיחה.",
+        "ogTitle": "יש לכם מסלול לטוסקנה? רועי עובר עליו איתכם",
+        "ogDescription": "סקירה של המסלול הקיים, המלצות לשדרוג ומקומות פחות מתוירים, בשיחת זום אחת."
+      },
+      "reviews": {
+        "path": "/he/reviews",
+        "robots": "index, follow",
+        "title": "המלצות של לקוחות על רועי מרוז | Meroz in Italia",
+        "description": "מה כתבו מטיילים שרועי מרוז תכנן להם טיול בטוסקנה: על המסלול, על ההזמנות ועל הליווי בזמן הטיול. ההמלצות מובאות במילים של הלקוחות.",
+        "ogTitle": "מה מספרים מי שטיילו בטוסקנה עם מסלול של רועי",
+        "ogDescription": "המלצות של לקוחות על התכנון ועל הליווי, במילים שלהם."
+      },
+      "faq": {
+        "path": "/he/faq",
+        "robots": "index, follow",
+        "title": "שאלות נפוצות על תכנון טיול בטוסקנה | Meroz in Italia",
+        "description": "איך משלמים, מה כולל כל שירות, האם יש ליווי בזמן הטיול ולאילו אזורים מתכננים. תשובות קצרות לפני שבוחרים שירות, ואפשר גם לשאול את רועי בוואטסאפ.",
+        "ogTitle": "לפני שמתחילים: שאלות ותשובות על השירות",
+        "ogDescription": "תשלום, ליווי, אזורים ומה מתאים למי. תשובות קצרות לשאלות שחוזרות."
+      },
+      "register": {
+        "path": "/he/auth/register",
+        "robots": "noindex, follow",
+        "title": "הרשמה והזמנת שירות | Meroz in Italia",
+        "description": "פותחים חשבון בכמה פרטים קצרים, ממשיכים לתשלום וקובעים פגישה עם רועי. הסכום מוצג לכם לפני התשלום.",
+        "ogTitle": "הרשמה: מתחילים לתכנן את הטיול",
+        "ogDescription": "כמה פרטים קצרים, תשלום וקביעת פגישה עם רועי."
+      },
+      "login": {
+        "path": "/he/auth/login",
+        "robots": "noindex, follow",
+        "title": "כניסה לחשבון | Meroz in Italia",
+        "description": "כניסה לחשבון שלכם באתר. אפשר להיכנס עם Google, עם סיסמה או עם קישור שנשלח אליכם במייל.",
+        "ogTitle": "כניסה לחשבון שלכם",
+        "ogDescription": "כניסה עם Google, עם סיסמה או עם קישור במייל."
+      },
+      "privacy": {
+        "path": "/he/privacy",
+        "robots": "index, follow",
+        "title": "מדיניות פרטיות | Meroz in Italia",
+        "description": "איזה מידע נאסף באתר ובמהלך השירות, למה הוא נאסף, איפה הוא נשמר ומה הזכויות שלכם. כתוב בשפה פשוטה.",
+        "ogTitle": "מדיניות הפרטיות של האתר",
+        "ogDescription": "איזה מידע נאסף, למה, ומה הזכויות שלכם."
+      },
+      "terms": {
+        "path": "/he/terms",
+        "robots": "index, follow",
+        "title": "תקנון ותנאי שימוש | Meroz in Italia",
+        "description": "התנאים של השירותים באתר: מה כולל כל שירות, איך מזמינים ומשלמים, ומה מדיניות הביטולים וההחזרים.",
+        "ogTitle": "התקנון ותנאי השימוש של האתר",
+        "ogDescription": "מה כולל כל שירות, איך משלמים ואיך מבטלים."
+      },
+      "accessibility": {
+        "path": "/he/accessibility",
+        "robots": "index, follow",
+        "title": "הצהרת נגישות | Meroz in Italia",
+        "description": "מצב הנגישות של האתר, התקן שלפיו הוא נבדק, המגבלות הידועות ודרכי הפנייה לבקשות ולדיווח על בעיות נגישות.",
+        "ogTitle": "הצהרת הנגישות של האתר",
+        "ogDescription": "מצב הנגישות, המגבלות הידועות ואיך פונים אלינו."
+      }
+    }
+  },
+  "en": {
+    "status": "draft",
+    "pages": {
+      "home": {
+        "path": "/en",
+        "robots": "index, follow",
+        "title": "Custom Tuscany Trip Planning by a Local | Meroz in Italia",
+        "description": "Roy Meroz lives in Tuscany and plans your trip around you: a day-by-day itinerary, restaurant and winery bookings, and support throughout your trip.",
+        "ogTitle": "Your Tuscany trip, planned by someone who lives there",
+        "ogDescription": "A personal itinerary, bookings handled, and Roy on hand while you travel. Or start with one consultation call."
+      },
+      "full-planning": {
+        "path": "/en/services/full-planning",
+        "robots": "index, follow",
+        "title": "Full Tuscany Trip Planning and Bookings | Meroz in Italia",
+        "description": "Two Zoom calls, a day-by-day itinerary, restaurant and winery bookings, and support during your trip. An advance to start; the balance after plan approval.",
+        "ogTitle": "Full Tuscany trip planning: leave with everything arranged",
+        "ogDescription": "Roy builds the itinerary with you, handles the bookings and stays available throughout your trip."
+      },
+      "consultation": {
+        "path": "/en/services/consultation",
+        "robots": "index, follow",
+        "title": "Tuscany Trip Consultation Call on Zoom | Meroz in Italia",
+        "description": "One Zoom call with Roy Meroz, who lives in Tuscany: recommendations based on what you like, the regions explained, and an outline for your trip.",
+        "ogTitle": "One call before you plan Tuscany on your own",
+        "ogDescription": "Recommendations, the regions explained and a trip outline, in one Zoom call with Roy."
+      },
+      "advisory": {
+        "path": "/en/services/advisory",
+        "robots": "index, follow",
+        "title": "Itinerary Review for Your Tuscany Trip | Meroz in Italia",
+        "description": "Send Roy the itinerary you built and go through it together on Zoom: what is missing, what to change and which places to add. Paid in full up front.",
+        "ogTitle": "Already have a Tuscany itinerary? Roy reviews it with you",
+        "ogDescription": "A review of your plan, suggested upgrades and less-visited places, in one Zoom call."
+      },
+      "reviews": {
+        "path": "/en/reviews",
+        "robots": "index, follow",
+        "title": "Client Reviews of Tuscany Trip Planning | Meroz in Italia",
+        "description": "What travelers wrote after Roy Meroz planned their Tuscany trip: the itinerary, the bookings and the support during the trip. Translated from Hebrew.",
+        "ogTitle": "What travelers say about a Tuscany trip planned by Roy",
+        "ogDescription": "Client reviews of the planning and the support, translated from Hebrew."
+      },
+      "faq": {
+        "path": "/en/faq",
+        "robots": "index, follow",
+        "title": "Tuscany Trip Planning FAQ | Meroz in Italia",
+        "description": "How payment works, what each service includes, whether Roy is available during your trip and which regions he plans. Short answers before you choose.",
+        "ogTitle": "Before you start: questions and answers",
+        "ogDescription": "Payment, support during the trip, regions and which service fits you."
+      },
+      "register": {
+        "path": "/en/auth/register",
+        "robots": "noindex, follow",
+        "title": "Create an Account and Book a Service | Meroz in Italia",
+        "description": "Create an account with a few details, continue to payment and schedule your meeting with Roy. You see the amount before you pay.",
+        "ogTitle": "Sign up and start planning your trip",
+        "ogDescription": "A few details, payment and a meeting with Roy."
+      },
+      "login": {
+        "path": "/en/auth/login",
+        "robots": "noindex, follow",
+        "title": "Sign In to Your Account | Meroz in Italia",
+        "description": "Sign in to your account with Google, a password or a link sent to your email.",
+        "ogTitle": "Sign in to your account",
+        "ogDescription": "Sign in with Google, a password or an email link."
+      },
+      "privacy": {
+        "path": "/en/privacy",
+        "robots": "index, follow",
+        "title": "Privacy Policy | Meroz in Italia",
+        "description": "What information is collected on the site and during the service, why, where it is stored and what your rights are. Written in plain language.",
+        "ogTitle": "Privacy policy for this site",
+        "ogDescription": "What is collected, why, and what your rights are."
+      },
+      "terms": {
+        "path": "/en/terms",
+        "robots": "index, follow",
+        "title": "Terms of Service | Meroz in Italia",
+        "description": "The terms for the services on this site: what each service includes, how ordering and payment work, and the cancellation and refund policy.",
+        "ogTitle": "Terms of service for this site",
+        "ogDescription": "What each service includes, how payment works and how to cancel."
+      },
+      "accessibility": {
+        "path": "/en/accessibility",
+        "robots": "index, follow",
+        "title": "Accessibility Statement | Meroz in Italia",
+        "description": "The accessibility status of this site, the standard it was tested against, known limitations and how to contact us with a request or a problem.",
+        "ogTitle": "Accessibility statement for this site",
+        "ogDescription": "Accessibility status, known limitations and how to reach us."
+      }
+    }
+  }
+}

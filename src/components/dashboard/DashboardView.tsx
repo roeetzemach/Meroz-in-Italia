@@ -25,7 +25,7 @@ export default async function DashboardView({ locale, firstName, serviceId }: Da
         <div className="dash-header-inner">
           <a href={`/${locale}`} className="brand" aria-label={h('homeLabel')}>
             <Image src="/logo.png" alt="" width={44} height={44} className="brand-logo" />
-            <span className="brand-text" aria-hidden="true"><span className="brand-name">Meroz</span><span className="brand-italia" lang="it">In Italia</span></span>
+            <span className="brand-text" aria-hidden="true"><span className="brand-name">Meroz</span>{' '}<span className="brand-italia" lang="it">In Italia</span></span>
           </a>
           <nav aria-label={t('navLabel')} className="dash-nav">
             <a href={`/${alt}/dashboard`} hrefLang={alt} lang={alt} className="header-link header-lang" aria-label={h('langSwitchLabel')}>{h('langSwitch')}</a>

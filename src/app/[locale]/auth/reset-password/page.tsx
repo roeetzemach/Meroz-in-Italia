@@ -10,7 +10,11 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'auth.reset' });
+  return { title: `${t('title')} | Meroz in Italia`, robots: { index: false, follow: false } };
+}
 
 // Reached through the reset email: /auth/callback signs the visitor in, then sends
 // them here. Without a session the link was expired, used, or opened elsewhere.

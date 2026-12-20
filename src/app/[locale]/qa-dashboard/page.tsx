@@ -6,6 +6,7 @@ import DashboardView from '@/components/dashboard/DashboardView';
 // not sign in to production). Exists only in local test runs (E2E_ERROR_ROUTE=1,
 // never on Vercel); everywhere else it is a 404.
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'QA | Meroz in Italia', robots: { index: false, follow: false } };
 
 type Props = {
   params: Promise<{ locale: string }>;

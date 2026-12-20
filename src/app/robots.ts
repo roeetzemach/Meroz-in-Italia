@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/jsonld';
 
 // Crawler policy (BRIEF, "Machines as an audience"): every reputable search and
 // AI crawler, training crawlers included, may read the public pages. Only the
@@ -38,5 +39,6 @@ export default function robots(): MetadataRoute.Robots {
   const rule = { allow: '/', disallow: PRIVATE_PATHS };
   return {
     rules: [{ userAgent: '*', ...rule }, { userAgent: NAMED_CRAWLERS, ...rule }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

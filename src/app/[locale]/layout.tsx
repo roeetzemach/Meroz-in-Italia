@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Heebo, Cormorant_Garamond } from "next/font/google";
 import "@/styles/globals.css";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/jsonld";
+
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL), applicationName: "Meroz in Italia" };
 
 // Self-hosted at build time: no request to Google from the visitor's browser.
 const heebo = Heebo({ subsets: ["hebrew", "latin"], variable: "--font-heebo", display: "swap" });

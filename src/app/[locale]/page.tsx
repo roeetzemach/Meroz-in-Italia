@@ -11,8 +11,15 @@ import Reviews from '@/components/home/Reviews';
 import Faq from '@/components/home/Faq';
 import Contact from '@/components/home/Contact';
 import { homeJsonLd, jsonLdString } from '@/lib/jsonld';
+import type { Metadata } from 'next';
+import { seoMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  return seoMetadata(locale, 'home', { path: '' });
+}
 
 // Every section is a server component: the whole page text is in the first HTML
 // response, nothing waits for JavaScript or a scroll to become visible.

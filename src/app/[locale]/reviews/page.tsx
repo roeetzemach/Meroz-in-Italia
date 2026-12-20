@@ -4,14 +4,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
+import { seoMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
 type Review = { author: string; quote: string };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'home.reviews' });
-  return { title: `${t('title')} | Meroz in Italia` };
+  return seoMetadata(locale, 'reviews', { path: '/reviews' });
 }
 
 // Every review in full, on its own URL. Server-rendered, no JavaScript needed.

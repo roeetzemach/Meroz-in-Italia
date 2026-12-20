@@ -6,26 +6,24 @@ import SiteFooter from '@/components/SiteFooter';
 import LegalInline from '@/components/legal/LegalInline';
 import { EMAIL } from '@/lib/contact';
 import { LEGAL_DOCS, isLegalDoc, loadLegal, type Block } from '@/lib/legal';
+import { seoMetadata } from '@/lib/seo';
 
-type Props = { params: Promise<{ locale: string; legal: string }> };
+type LegalDoc = 'privacy' | 'terms' | 'accessibility';
 
-export function generateStaticParams() {
-  return ['he', 'en'].flatMap((locale) => LEGAL_DOCS.map((legal) => ({ locale, legal })));
-}
+type Props = { params: Promise<{ locale: string }> };
 
 function load(locale: string, legal: string) {
   if (!isLegalDoc(legal)) notFound();
   return loadLegal(legal, locale === 'en' ? 'en' : 'he');
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, legal } = await params;
-  const doc = load(locale, legal);
-  return {
-    title: `${doc.title} | Meroz in Italia`,
+// Shared by /[locale]/privacy, /terms and /accessibility.
+export function legalMetadata(legal: LegalDoc) {
+  return async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale } = await params;
+    const doc = load(locale, legal);
     // A text that is not approved must not be indexed as the business's legal terms.
-    robots: doc.status === 'approved' ? undefined : { index: false, follow: true },
-    alternates: { languages: { he: `/he/${legal}`, en: `/en/${legal}` } },
+    return seoMetadata(locale, legal, { path: `/${legal}`, noindex: doc.status !== 'approved' });
   };
 }
 
@@ -52,8 +50,9 @@ function BlockView({ b }: { b: Block }) {
   }
 }
 
-export default async function LegalPage({ params }: Props) {
-  const { locale, legal } = await params;
+export function legalPage(legal: LegalDoc) {
+  return async function LegalPage({ params }: Props) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const doc = load(locale, legal);
   const t = await getTranslations('legal');
@@ -101,4 +100,5 @@ export default async function LegalPage({ params }: Props) {
       <SiteFooter locale={locale} />
     </div>
   );
+}
 }

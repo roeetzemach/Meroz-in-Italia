@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { seoMetadata } from '@/lib/seo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AuthCardPage from '@/components/auth/AuthCardPage';
 import RegisterForm from '@/components/auth/RegisterForm';
@@ -11,8 +12,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'auth.register' });
-  return { title: `${t('title')} | Meroz in Italia` };
+  return seoMetadata(locale, 'register', { path: '/auth/register', withDescription: false });
 }
 
 export default async function RegisterPage({ params, searchParams }: Props) {
