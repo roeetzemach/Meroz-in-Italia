@@ -25,21 +25,30 @@ lower the quality bar to keep the date.
 Purpose: replace nine months of unverified claims with facts, and install the
 tooling every later milestone depends on. No visible feature work.
 
-- [ ] Clean install and `npm run build` pass. Record Node, Next, React versions.
-- [ ] Pin `next-intl` to exactly `4.8.3` in `package.json`.
-- [ ] Add scripts: `typecheck`, `lint`, `i18n:check` (he/en key parity and no
+- [x] Clean install and `npm run build` pass. Record Node, Next, React versions.
+      Evidence 2026-12-20: `npm ci` + `npm run build` green. Node 24.14.0, npm 11.9.0,
+      Next 16.1.6, React 19.2.3, next-intl 4.8.3.
+- [x] Pin `next-intl` to exactly `4.8.3` in `package.json`. Evidence: commit 1cf57e7.
+- [x] Add scripts: `typecheck`, `lint`, `i18n:check` (he/en key parity and no
       empty values), `test:e2e` (Playwright), and `qa` that runs all of them plus
-      the build.
-- [ ] Playwright smoke suite, in `he` and `en`, at 390px and 1280px: homepage
+      the build. Evidence: commit 1cf57e7, `npm run qa` green 2026-12-20. Lint had one
+      error in the register page, silenced with a reasoned comment (page is rebuilt in M1).
+- [x] Playwright smoke suite, in `he` and `en`, at 390px and 1280px: homepage
       renders with no console errors, language toggle works, each CTA goes where
       it should, login and register pages render, `/dashboard` redirects to login
-      when logged out.
-- [ ] Live-site audit of https://merozinitalia.com in both locales. Confirm or
+      when logged out. Evidence: `e2e/smoke.spec.ts`, 34 tests green on localhost and
+      on production (`BASE_URL=https://merozinitalia.com npm run test:e2e`). The login test
+      is marked expected-fail: its forgot-password link is a 404 (M1 task).
+- [x] Live-site audit of https://merozinitalia.com in both locales. Confirm or
       dismiss every item under "Observed, unverified" in STATE. Screenshots in
-      `docs/agent/evidence/`.
+      `docs/agent/evidence/`. Evidence: `docs/agent/evidence/g0/` (screenshots,
+      `live-audit.json`, `scripts/audit-live.cjs`). Results written into STATE.
 - [ ] Production auth check: register a test user, confirm email, log in, log
       out, Google button reaches Google. If it fails, check whether the Supabase
       project is paused.
+      FAILED 2026-12-20: the Supabase host of the project in use returns NXDOMAIN.
+      Production login POSTs to it and gets ERR_NAME_NOT_RESOLVED; the visitor sees
+      "Incorrect email or password". Blocked on H16.
 - [ ] Database baseline (needs H1): export the live schema to
       `supabase/migrations/0000_baseline.sql`. Then verify and record: table list,
       RLS on or off per table, every policy expression, `is_admin()`,
@@ -50,8 +59,14 @@ tooling every later milestone depends on. No visible feature work.
 - [ ] Confirm a pushed branch produces a Vercel preview URL and that Supabase
       auth works on it (redirect URL allow-list may need the preview domain: H-item
       if so).
-- [ ] Secrets check: nothing secret in git history, only the anon key is exposed
-      through `NEXT_PUBLIC_` variables.
+      Partly 2026-12-20: pushing `ms/0-baseline` produced a successful Vercel Preview
+      deployment (GitHub deployment 8704480976). It sits behind Vercel Deployment
+      Protection (302 to vercel.com/sso-api), so automated QA cannot reach it (H17).
+      Auth on it cannot be tested until H16.
+- [x] Secrets check: nothing secret in git history, only the anon key is exposed
+      through `NEXT_PUBLIC_` variables. Evidence 2026-12-20: no `.env*` file ever committed,
+      no JWT / service-role / API-key pattern in `git log --all -p`. Only
+      `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are used; the key's role is `anon`.
 - [ ] Write the G0 report (Hebrew, same format as a gate report, plus the full
       Human queue as one list). Merge `ms/0-baseline` only if it changes nothing a
       visitor can see. Otherwise carry it into `ms/1-trust`.

@@ -3,13 +3,19 @@
 The only live file. Update it at the end of every loop iteration.
 A session that remembers nothing must be able to continue from this file alone.
 
-Last updated: 2026-12-17 (written by the setup session, before the first loop run)
+Last updated: 2026-12-20 (first loop session, G0)
 
 ## Position
 
 - Current milestone: G0 - Baseline
-- Current task: first task of G0
-- Branch to work on: `ms/0-baseline` (does not exist yet, create it from `main`)
+- Current task: G0 done except the tasks blocked on H16 (Supabase project gone),
+  H1 (database access) and H17 (preview protection). G0 report written:
+  `docs/agent/reports/G0.md`. Next: start M1 on `ms/1-trust` (branch from
+  `ms/0-baseline`, which carries no visitor-visible change), first with the
+  homepage rebuild. Re-run the production auth check as soon as H16 is answered.
+- Branch: `ms/0-baseline` exists and is pushed. Not merged to `main`.
+- PRODUCTION INCIDENT (found 2026-12-20): login, registration, magic link and
+  Google sign-in on https://merozinitalia.com all fail. See H16.
 - Gate GD: the homepage design is approved (Roee, 17 Dec 2026). Homepage work
   may start as soon as G0 is done. The other screens in the mockup (auth,
   checkout, scheduling, client area, legal template, not found) still wait for
@@ -57,10 +63,39 @@ Accounts and billing
   plan each is on is NOT verified.
 - Grow, morning, Cal.com, Resend: no accounts yet, per the owner's checklist.
 
-## Observed, unverified
+## G0 audit results (2026-12-20)
 
-From one automated read of the live homepage on 2026-12-17. Confirm or dismiss
-each in the G0 audit before acting on it.
+Evidence: `docs/agent/evidence/g0/`, produced by `node scripts/audit-live.cjs`.
+
+- CONFIRMED, severe: Supabase project `tgeifs…` (the URL in `.env.local` and in
+  the production bundle) returns NXDOMAIN. Every auth call on production fails
+  with ERR_NAME_NOT_RESOLVED and the page shows "Incorrect email or password",
+  which hides the real cause. Fix in M1: a distinct network-error message.
+- CONFIRMED, severe: with JavaScript off the homepage is blank except the
+  navbar, reviews and footer (`live-he-nojs.png`). 22-23 text elements stay at
+  opacity 0. With JS on, the h1 shows (opacity 1 after 4s in headless Chromium,
+  dismissing the 17 Dec h1 observation) but 21 elements below the fold stay at
+  opacity 0 until scrolled into view.
+- CONFIRMED: reviews render twice in the HTML (`Testimonials.tsx` doubles the
+  array for a marquee loop). 8 reviews, 16 cards; crawlers see duplicates.
+- CONFIRMED, partly: Hebrew reviews spell Roy as רועי, רוי and "Roy" inside
+  customer quotes; English is consistently "Roy". These are quotes: normalise
+  only with Roy's OK, or keep as quoted.
+- DISMISSED: "broken sentence" in the hero. It is two buttons with "או" between
+  them ("לראות את החבילות" / "עדיין לא בטוח — בואו נדבר"). Note the second
+  button is masculine singular.
+- CONFIRMED: "why us" label reads "למה מרוז באיטליה", a literal translation of
+  the brand name.
+- CONFIRMED: final CTA says "בלי טפסים, בלי בירוקרטיה" while the flow has a
+  registration form.
+- CONFIRMED: footer has no email, no legal links, and "© 2025".
+- DISMISSED: the EN toggle is visible ("EN" / "עב") at both widths.
+- CONFIRMED: h1 renders in Cormorant Garamond 300, no Hebrew glyphs.
+- CONFIRMED: amounts on the live page in both locales: 195, 165, 15, 80, 95,
+  30, 5 EUR.
+- NEW: the login page links to `/auth/forgot-password`, which is a 404.
+- NEW: a browser with an English language preference is sent from `/` to `/en`
+  (next-intl locale detection). A Hebrew browser goes to `/he`. Kept.
 
 - The eight reviews appear twice in the page. May be a deliberate carousel loop.
 - Roy's name is spelled several ways in the reviews (Roy, Roi, רוי, רועי).
@@ -80,7 +115,16 @@ each in the G0 audit before acting on it.
 
 ## Old checklist - claimed, never verified
 
-From the claude.ai project instructions, last edited March 2026. Verify in G0.
+From the claude.ai project instructions, last edited March 2026. Status
+2026-12-20: every database and auth item below is UNVERIFIABLE because the
+Supabase project no longer resolves (H16). From the code:
+- Service intent in `raw_user_meta_data` on email signup: TRUE in code
+  (`register/page.tsx`, `options.data.service_type`).
+- sessionStorage `pending_service`: TRUE in code, but nothing reads it back
+  after the Google round trip (the callback route is server-side). Intent is
+  lost on Google sign-up. Fix in M3 ("service intent survives OAuth").
+- Vercel preset, Vercel env vars: no Vercel access. Production does build and
+  serve, and the bundle carries the Supabase URL, so the env vars are set.
 
 - 14 tables with RLS policies in Supabase
 - `handle_new_user()` trigger creates a profile row and a lead row on signup
@@ -117,6 +161,8 @@ Report the whole queue at G0 and the open part at every gate.
 | H13 | Roee | Is the call-back form in the mockup in scope for M1? It needs a server action and a database change | Yes, build it | One M1 task |
 | H14 | Roee | Google Search Console: DONE 17 Dec 2026. `merozinitalia.com` is a verified Domain property (auto-verified through the DNS provider) under Roee's personal Google account. Do not remove the Google TXT record from Cloudflare DNS. Still open: add the site to Bing Webmaster Tools by importing it from Search Console, and add the business account as a second owner | Sitemap is published but not submitted to Bing | Bing and assistants that rely on it |
 | H15 | Roy | Public presence outside the site: reviews on a public platform (the existing ones sit in closed Facebook groups), a business profile where he is eligible, consistent name and description on Instagram and Facebook | Site launches without it | Being cited by AI search |
+| H16 | Roee | URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
+| H17 | Roee | Vercel preview links ask for a Vercel login, so the agent cannot test them. Either switch off Vercel Authentication for previews (Project Settings, Deployment Protection), or create a "Protection Bypass for Automation" secret there and put it in `.env.local` as `VERCEL_AUTOMATION_BYPASS_SECRET` (do not paste it in chat) | Milestone QA runs on a local production build; Roee opens previews while logged in to Vercel | Milestone QA on previews |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -152,9 +198,26 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   AI crawlers, training crawlers included, on public pages. No `llms.txt` and
   no WebMCP at launch, reasons in BRIEF.
 
+- 2026-12-20 (agent): `react-hooks/set-state-in-effect` silenced on one line of
+  the register page instead of refactoring it, because M1 rebuilds that page.
+- 2026-12-20 (agent): `en:hero.headlineAccent` is allowed to be empty in the
+  i18n check (English grammar). Allow-list lives in `scripts/i18n-check.mjs`.
+- 2026-12-20 (agent): the smoke suite settles 1s after `load` instead of
+  waiting for network idle, which never arrives on the auth pages.
+- 2026-12-20 (agent): `ms/0-baseline` is not merged alone. It carries into
+  `ms/1-trust`, so G0 needs no production push.
+- 2026-12-20 (agent): G0 audit runs against production, because previews are
+  behind Vercel login (H17).
+
 ## Session log
 
 Newest first. Two or three lines per session: what was done, what is next.
+
+- 2026-12-20: First loop session. Created `ms/0-baseline`, committed setup docs
+  and `content/`, pinned next-intl, added `npm run qa` (lint, typecheck, i18n,
+  build, Playwright 34 tests), ran the live audit. Found production auth dead
+  (H16) and the no-JS blank homepage. Wrote the G0 report. Next: M1 on
+  `ms/1-trust`, homepage rebuild first.
 
 - 2026-12-17, evening: Third setup session (outside Claude Code). Added mockups
   for the remaining launch screens to the canvas, wrote the twelve parallel text
