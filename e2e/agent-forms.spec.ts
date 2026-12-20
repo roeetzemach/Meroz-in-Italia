@@ -26,7 +26,7 @@ for (const locale of ['he', 'en'] as const) {
         const fields = [...el.querySelectorAll('input, select, textarea')] as HTMLInputElement[];
         for (const i of fields) {
           if (i.type === 'hidden' || i.type === 'submit') continue;
-          const trap = i.closest('[aria-hidden="true"]');
+          const trap = i.closest('[aria-hidden="true"], [hidden]');
           const label = (i.labels?.[0]?.textContent ?? i.getAttribute('aria-label') ?? '').trim();
           if (trap) {
             if (i.tabIndex !== -1) problems.push(`${i.name}: trap is focusable`);
@@ -40,6 +40,9 @@ for (const locale of ['he', 'en'] as const) {
         return problems;
       });
       expect(report).toEqual([]);
+      // A spam trap must be invisible to agents reading the page or its accessibility tree.
+      const trapShown = await f.evaluate((el) => [...el.querySelectorAll('input[name="website"]')].some((i) => (i as HTMLElement).offsetParent !== null));
+      expect(trapShown).toBe(false);
 
       const html = await page.content();
       expect(html).not.toMatch(/recaptcha|hcaptcha|turnstile|captcha/i);
