@@ -23,9 +23,10 @@ Last updated: 2026-12-20 (first loop session, G0)
   screen); a service chosen before "continue with Google" is not kept.
 - Also done (57669af): translated 404 and error pages.
 - Also done (e699848): client area shell (name, service, help, sign out without JS).
+- Also done (db478f4): full-text-in-HTML test for all public pages.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Next tasks, in order:
-  full-text check, JSON-LD, canonical description, sitemap/metadata, accessibility pass, agent review of the
+  JSON-LD, canonical description, sitemap/metadata, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest

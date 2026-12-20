@@ -219,9 +219,13 @@ Machines as an audience (rules in BRIEF)
       Cloudflare is DNS only (nameservers on Cloudflare, responses served by Vercel, no
       cf-ray), so no Cloudflare bot rules apply. Limit: requests came from one IP, not
       the crawlers' own; recheck in Search Console / Bing Webmaster after launch.
-- [ ] Every public page delivers its complete text in the first HTML response,
+- [x] Every public page delivers its complete text in the first HTML response,
       including FAQ answers and all review text. Evidence: a plain HTTP fetch
       with JavaScript off, compared with the rendered page.
+      Evidence 2026-12-20, commit db478f4: `e2e/fulltext.spec.ts` green, he and en, for
+      /, /reviews, /privacy, /terms, /accessibility, /callback/thanks: every visible
+      text node of the rendered page (FAQ opened) is in the plain HTTP response, no
+      text at opacity 0, all FAQ answers and all 8 reviews present.
 - [ ] JSON-LD on the homepage: business and founder, the three services, FAQ,
       generated from the same strings as the visible text. Validate it.
 - [ ] Canonical business description from `content/ai-search/` (task 13) used
