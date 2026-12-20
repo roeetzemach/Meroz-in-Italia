@@ -1,15 +1,14 @@
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import SectionHead from './SectionHead';
-import { ChevronIcon } from './icons';
 
 type Review = { author: string; quote: string; excerpt?: string };
 
-// Three short excerpts, then every review in full inside a <details> that works
-// without JavaScript. No star rating: the source posts carry none.
-export default async function Reviews() {
+// Three short excerpts and a link to the reviews page, as in the mockup.
+// No star rating: the source posts carry none.
+export default async function Reviews({ locale }: { locale: string }) {
   const t = await getTranslations('home.reviews');
-  const items = t.raw('items') as Review[];
-  const featured = items.filter((r) => r.excerpt);
+  const featured = (t.raw('items') as Review[]).filter((r) => r.excerpt);
   const note = t('translationNote');
   return (
     <section id="reviews" className="band band-cream" aria-labelledby="reviews-title">
@@ -24,20 +23,7 @@ export default async function Reviews() {
             </figure>
           ))}
         </div>
-        <details className="reviews-all">
-          <summary className="btn btn-outline reviews-toggle">
-            {t('showAll')} <span className="reviews-count">({t('showAllCount', { count: items.length })})</span>
-            <ChevronIcon className="details-chevron" />
-          </summary>
-          <div className="reviews-full">
-            {items.map((r) => (
-              <figure key={r.author} className="card review-card">
-                <blockquote className="review-quote review-quote-full">{r.quote}</blockquote>
-                <figcaption className="review-author">{r.author}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </details>
+        <Link href={`/${locale}/reviews`} className="btn btn-outline reviews-toggle">{t('showAll')}</Link>
       </div>
     </section>
   );

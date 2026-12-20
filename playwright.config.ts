@@ -15,5 +15,12 @@ export default defineConfig({
   ],
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: 'npx next start -p 3100', url: 'http://localhost:3100/he', reuseExistingServer: true, timeout: 60_000 },
+    : {
+        command: 'npx next start -p 3100',
+        url: 'http://localhost:3100/he',
+        reuseExistingServer: false,
+        timeout: 60_000,
+        // Valid call-back submissions must not write to the production database during tests.
+        env: { CALLBACK_DRY_RUN: '1' },
+      },
 });

@@ -2,9 +2,12 @@ import { getTranslations } from 'next-intl/server';
 import { EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from '@/lib/contact';
 import SectionHead from './SectionHead';
 import { WhatsAppIcon } from './icons';
+import CallbackForm from './CallbackForm';
 
-export default async function Contact() {
+export default async function Contact({ locale }: { locale: string }) {
   const t = await getTranslations('home.contact');
+  const svc = await getTranslations('home.services');
+  const services = (svc.raw('items') as { id: string; title: string }[]).map(({ id, title }) => ({ id, title }));
   return (
     <section id="contact" className="band band-green" aria-labelledby="contact-title">
       <div className="container contact">
@@ -20,6 +23,7 @@ export default async function Contact() {
             <li><span>{t('instagram')}:</span> <a href={INSTAGRAM_URL} dir="ltr">{INSTAGRAM_HANDLE}</a></li>
           </ul>
         </div>
+        <CallbackForm locale={locale} services={services} />
       </div>
     </section>
   );

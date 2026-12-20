@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { EMAIL, INSTAGRAM_URL, whatsappLink } from '@/lib/contact';
 
-export default async function SiteFooter() {
+export default async function SiteFooter({ locale }: { locale: string }) {
   const t = await getTranslations('home.footer');
   const nav = await getTranslations('home.header.nav');
   const contact = await getTranslations('home.contact');
@@ -16,11 +16,11 @@ export default async function SiteFooter() {
             <span>{t('tagline')}</span>
           </div>
           <nav aria-label={t('siteNav')} className="footer-col">
-            <a href="#services">{nav('services')}</a>
-            <a href="#how">{nav('how')}</a>
-            <a href="#about">{t('about')}</a>
-            <a href="#reviews">{nav('reviews')}</a>
-            <a href="#faq">{nav('faq')}</a>
+            <a href={`/${locale}#services`}>{nav('services')}</a>
+            <a href={`/${locale}#how`}>{nav('how')}</a>
+            <a href={`/${locale}#about`}>{t('about')}</a>
+            <a href={`/${locale}/reviews`}>{nav('reviews')}</a>
+            <a href={`/${locale}#faq`}>{nav('faq')}</a>
           </nav>
           <nav aria-label={t('contactNav')} className="footer-col">
             <a href={whatsappLink()}>{t('whatsapp')}</a>

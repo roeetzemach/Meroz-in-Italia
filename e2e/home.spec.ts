@@ -18,7 +18,7 @@ for (const locale of ['he', 'en'] as const) {
         home.about.p1, home.reviews.title, home.faq.title, home.contact.title,
         ...home.services.items.flatMap((s) => [s.title, s.payment, ...s.includes]),
         ...home.how.steps.map((s) => s.text),
-        ...home.reviews.items.map((r) => r.quote),
+        ...home.reviews.items.filter((r) => 'excerpt' in r).map((r) => (r as { excerpt: string }).excerpt),
         ...home.faq.items.flatMap((f) => [f.q, f.a]),
       ];
       const missing = must.filter((s) => !html.includes(s));
@@ -46,15 +46,19 @@ for (const locale of ['he', 'en'] as const) {
       await page.goto(`/${locale}`);
       await expect(page.locator('h1')).toHaveCount(1);
       for (const id of ['services', 'how', 'about', 'reviews', 'faq']) {
-        await expect(page.locator(`header nav a[href="#${id}"]`)).toHaveCount(1);
+        await expect(page.locator(`header nav a[href="/${locale}#${id}"]`)).toHaveCount(1);
         await expect(page.locator(`#${id}`)).toHaveCount(1);
       }
     });
 
-    test('all reviews open without losing the excerpts', async ({ page }) => {
+    test('reviews link opens a page with every review in full, in the server HTML', async ({ page, request }) => {
       await page.goto(`/${locale}`);
-      await page.locator('.reviews-toggle').click();
-      await expect(page.locator('.reviews-full .review-card')).toHaveCount(home.reviews.items.length);
+      await page.locator(`#reviews a[href="/${locale}/reviews"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/reviews$`));
+      await expect(page.locator('h1')).toHaveText(home.reviews.title);
+      await expect(page.locator('.review-card')).toHaveCount(home.reviews.items.length);
+      const html = (await (await request.get(`/${locale}/reviews`)).text()).replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      expect(home.reviews.items.filter((r) => !html.includes(r.quote)).map((r) => r.author)).toEqual([]);
     });
   });
 }

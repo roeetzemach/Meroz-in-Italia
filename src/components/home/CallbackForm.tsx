@@ -1,0 +1,67 @@
+'use client';
+
+import { useActionState } from 'react';
+import { useTranslations } from 'next-intl';
+import { submitCallback, type CallbackState } from '@/app/actions/callback';
+import { whatsappLink } from '@/lib/contact';
+
+type Props = { locale: string; services: { id: string; title: string }[] };
+
+// A plain <form> posting to a server action: works with JavaScript off, and every
+// state (sending, field error, form error) has visible text.
+export default function CallbackForm({ locale, services }: Props) {
+  const t = useTranslations('home.callback');
+  const [state, action, pending] = useActionState<CallbackState, FormData>(submitCallback, {});
+  const v = state.values;
+  const fe = state.fieldErrors ?? {};
+
+  return (
+    <form action={action} noValidate className="callback-form" aria-labelledby="callback-title">
+      <h3 id="callback-title" className="callback-title">{t('title')}</h3>
+
+      {state.formError ? (
+        <p role="alert" className="form-alert">
+          {t(state.formError)}{' '}
+          <a href={whatsappLink()}>{t('whatsappLink')}</a>
+        </p>
+      ) : null}
+
+      <input type="hidden" name="locale" value={locale} />
+      <div className="hp-field" aria-hidden="true">
+        <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
+
+      <div className="field">
+        <label htmlFor="cb-name">{t('nameLabel')}</label>
+        <input id="cb-name" name="name" type="text" autoComplete="name" defaultValue={v?.name}
+          aria-invalid={fe.name ? true : undefined} aria-describedby={fe.name ? 'cb-name-err' : undefined} maxLength={100} />
+        {fe.name ? <p id="cb-name-err" className="field-error">{t(fe.name)}</p> : null}
+      </div>
+
+      <div className="field">
+        <label htmlFor="cb-phone">{t('phoneLabel')}</label>
+        <input id="cb-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" defaultValue={v?.phone}
+          aria-invalid={fe.phone ? true : undefined}
+          aria-describedby={fe.phone ? 'cb-phone-err cb-phone-help' : 'cb-phone-help'} maxLength={25} />
+        <p id="cb-phone-help" className="field-help">{t('phoneHelp')}</p>
+        {fe.phone ? <p id="cb-phone-err" className="field-error">{t(fe.phone)}</p> : null}
+      </div>
+
+      <div className="field">
+        <label htmlFor="cb-service">{t('serviceLabel')}</label>
+        <select id="cb-service" name="service" defaultValue={v?.service ?? 'not_sure'}>
+          {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+          <option value="not_sure">{t('notSure')}</option>
+        </select>
+      </div>
+
+      <button type="submit" className="btn btn-burgundy btn-lg btn-block" disabled={pending} aria-disabled={pending}>
+        {pending ? t('submitting') : t('submit')}
+      </button>
+
+      <p className="callback-privacy">
+        {t.rich('privacyNotice', { link: (chunks) => <a href={`/${locale}/privacy`}>{chunks}</a> })}
+      </p>
+    </form>
+  );
+}
