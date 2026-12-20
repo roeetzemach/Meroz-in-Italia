@@ -1,0 +1,240 @@
+# ROADMAP - milestones, tasks, gates
+
+Tick a task only with evidence written next to it. Order is binding.
+Requests outside the current milestone go to "Later" at the bottom.
+
+## Target
+
+Launch by 31 December 2026. "Launch" means a stranger arriving from a Facebook
+group on a phone can: understand the offer, trust the business (legal pages,
+working account flows), pay for a service, book a meeting, and Roy is notified.
+That is G0 + M1 + M3. The admin area, client portal and automation come after
+launch. Until then Roy handles clients from email notifications, the payment
+provider's dashboard, Cal.com and the Supabase table view.
+
+Target dates (code side): G0 by 18 Dec. M1 preview by 23 Dec. M3 preview by 29 Dec.
+Launch 31 Dec. The redesign added to M1 on 17 Dec makes this tight: if one of the
+two has to slip, M3 slips, not the quality of M1. The dates hold only if the Human queue in STATE is answered on
+time. If a human input is late, say so in the report with the new date. Do not
+lower the quality bar to keep the date.
+
+---
+
+## G0 - Baseline (branch `ms/0-baseline`, report and continue, no approval needed)
+
+Purpose: replace nine months of unverified claims with facts, and install the
+tooling every later milestone depends on. No visible feature work.
+
+- [ ] Clean install and `npm run build` pass. Record Node, Next, React versions.
+- [ ] Pin `next-intl` to exactly `4.8.3` in `package.json`.
+- [ ] Add scripts: `typecheck`, `lint`, `i18n:check` (he/en key parity and no
+      empty values), `test:e2e` (Playwright), and `qa` that runs all of them plus
+      the build.
+- [ ] Playwright smoke suite, in `he` and `en`, at 390px and 1280px: homepage
+      renders with no console errors, language toggle works, each CTA goes where
+      it should, login and register pages render, `/dashboard` redirects to login
+      when logged out.
+- [ ] Live-site audit of https://merozinitalia.com in both locales. Confirm or
+      dismiss every item under "Observed, unverified" in STATE. Screenshots in
+      `docs/agent/evidence/`.
+- [ ] Production auth check: register a test user, confirm email, log in, log
+      out, Google button reaches Google. If it fails, check whether the Supabase
+      project is paused.
+- [ ] Database baseline (needs H1): export the live schema to
+      `supabase/migrations/0000_baseline.sql`. Then verify and record: table list,
+      RLS on or off per table, every policy expression, `is_admin()`,
+      `handle_new_user()`, whether `leads.service_type` exists, security advisor
+      findings.
+- [ ] Claimed vs actual: go through "Old checklist" in STATE and mark each item
+      verified or false, with evidence.
+- [ ] Confirm a pushed branch produces a Vercel preview URL and that Supabase
+      auth works on it (redirect URL allow-list may need the preview domain: H-item
+      if so).
+- [ ] Secrets check: nothing secret in git history, only the anon key is exposed
+      through `NEXT_PUBLIC_` variables.
+- [ ] Write the G0 report (Hebrew, same format as a gate report, plus the full
+      Human queue as one list). Merge `ms/0-baseline` only if it changes nothing a
+      visitor can see. Otherwise carry it into `ms/1-trust`.
+
+## GD - Design direction (no branch, approval needed before M1 visual work)
+
+- [x] Compare the current site with plannit.co.il, tripplanner.co.il and
+      ish-haolam.co.il. Done in the setup session, 17 Dec 2026.
+- [x] Mockup of the redesigned homepage, desktop and phone. Link in BRIEF.
+- [x] Roee approved the homepage mockup, 17 Dec 2026 ("looks excellent").
+- [x] Mockups of the other launch screens added to the same canvas: register,
+      login, forgot password, checkout, scheduling, not found, client area,
+      legal page template.
+- [ ] Roee looks at the other screens and approves or changes them (H12).
+- [ ] Roee decides whether the call-back form is in scope for M1 (H13).
+
+G0 does not wait for GD. M1 tasks that are not visual (legal drafts, account
+flows, SEO files) do not wait for GD either.
+
+## M1 - Trust (branch `ms/1-trust`) - GATE G1
+
+Purpose: a stranger can believe this is a real, legal, working business, and the
+site looks current next to its competitors.
+
+Redesign (after GD)
+- [ ] Rebuild the homepage to the approved mockup: tokens, typography, header,
+      hero, why us, services, how it works, about, reviews, FAQ, contact, footer.
+      Hebrew and English. No text hidden behind a reveal animation.
+- [ ] Rebuild login, register and forgot-password to their artboards.
+- [ ] Legal page template to its artboard. Texts come from `content/legal/`.
+- [ ] Not-found and error pages to the not-found artboard.
+- [ ] Client area shell to its artboard, with real data only where it exists in
+      M1 (name, service). The payment, meeting and files cards arrive in M3.
+- [ ] Call-back form, if H13 says yes: saves a lead on the server, validates,
+      rate-limits, shows a translated confirmation. Needs a migration (H1).
+- [ ] Roy's photo in the about section (H9). Until it arrives the slot stays a
+      marked placeholder and blocks publishing.
+
+Pricing and copy
+- [ ] Remove every amount from the site, in both locale files and in any
+      component. Each service card states how payment works (wording in BRIEF,
+      Roy confirms: H5).
+- [ ] Fix every confirmed content defect from the G0 audit: duplicated reviews,
+      inconsistent spelling of Roy's name, broken hero sentence, "no forms" copy
+      that contradicts the real flow, mistranslated headings.
+- [ ] Footer: dynamic year, links to privacy, terms and accessibility statement.
+
+Legal (drafts by the agent, approval by a professional - H8)
+- [ ] Privacy policy, he and en. Covers what is collected at registration, Google
+      sign-in, Supabase, Vercel, analytics if any, the Israeli privacy law
+      requirements in force at the time of writing (check the current law, do not
+      rely on memory).
+- [ ] Terms of service, he and en. Names the business and its עוסק פטור status
+      (needs H11), prices without VAT, קבלה per payment, cancellation and refund
+      rules that comply with the Israeli consumer protection law for distance
+      selling (check the current law), the advance-then-quote flow, and the refund
+      policy for a rejected quote (needs H4).
+- [ ] Accessibility statement page, he and en.
+
+Account flows
+- [ ] `/auth/forgot-password` and the reset flow, he and en, end to end.
+- [ ] Register page: the browser autofill bug (phone field receives the email).
+- [ ] Register and login errors: distinct, translated messages for rate limit,
+      duplicate email, invalid input and network failure. No raw errors.
+- [ ] Branded 404 and error pages in both locales.
+
+Machines as an audience (rules in BRIEF)
+- [ ] `robots.txt` with an explicit allow policy for search and AI crawlers on
+      public pages and disallow for private areas. Take every crawler name from
+      its vendor's current documentation and list the source URLs in a comment.
+- [ ] Confirm nothing upstream blocks those crawlers: Vercel firewall and bot
+      settings, Cloudflare settings for the domain. Evidence: a request with
+      each crawler's user agent returns 200 with the full page text.
+- [ ] Every public page delivers its complete text in the first HTML response,
+      including FAQ answers and all review text. Evidence: a plain HTTP fetch
+      with JavaScript off, compared with the rendered page.
+- [ ] JSON-LD on the homepage: business and founder, the three services, FAQ,
+      generated from the same strings as the visible text. Validate it.
+- [ ] Canonical business description from `content/ai-search/` (task 13) used
+      on the homepage, in the metadata and in the JSON-LD.
+- [ ] Call-back form and auth forms pass the agent checks in QA.md.
+
+Accessibility and SEO
+- [ ] Accessibility fixes: contrast, alt text, labels, keyboard path through every
+      interactive element, visible focus, reduced-motion respected.
+- [ ] Per-locale metadata, Open Graph image, favicon and app icons, `sitemap.xml`,
+      `robots.txt`, `hreflang` alternates, canonical URLs.
+
+Exit
+- [ ] Milestone QA (QA.md section 2) green, evidence recorded.
+- [ ] G1 report sent. Approval received. Merged. Production smoke suite green.
+
+G1 cannot publish with: any placeholder, an unanswered refund policy, or legal
+text that no professional has approved. The agent's own review of the legal texts
+is part of the G1 report and does not replace that approval. If Roee decides to
+publish with the professional review still pending, record the decision with its
+date.
+
+## M3 - Money and booking (branch `ms/3-money`) - GATE G3
+
+Purpose: first revenue. Runs before M2 because it does not depend on Roy's
+content and it is what "launch" means.
+
+Design first (one document, `docs/agent/M3-design.md`, agent decides)
+- [ ] Read the current official API docs of Grow, morning and Cal.com. Record
+      what each can do today, with links. Decide: Grow API plus morning API, or
+      morning payment links alone (see BRIEF). Bring it to Roee only if the choice
+      changes cost or which accounts Roy must open.
+- [ ] Decide the entry flow: pay then schedule, per service, with a free
+      discovery call alongside that cannot be used as a free consultation.
+      Evaluate whether registration must come before payment, or whether the
+      account is created from the payment details. Cold mobile traffic drops at
+      every extra form. Default: the fewest steps that still give Roy a name, a
+      phone number and an email. Log the decision.
+- [ ] Decide currency handling (needs H5): amounts were set in EUR, Israeli
+      clearing normally charges ILS. The amount shown in checkout must be the
+      amount charged.
+
+Build
+- [ ] Migrations: `leads.service_type`, the `handle_new_user()` update, a
+      payments table (provider reference, service, amount, currency, status,
+      receipt reference), status history on leads. Additive only.
+- [ ] Service intent survives email signup and the Google OAuth round trip.
+- [ ] Checkout for the three fixed amounts, created on the server only.
+- [ ] Payment confirmation endpoint: verifies authenticity, idempotent, updates
+      payment and lead status, never trusts the browser redirect alone.
+- [ ] קבלה issued automatically on confirmed payment. Document type driven by a
+      `business_config` so a later move to עוסק מורשה is configuration.
+- [ ] Cal.com embed, unlocked after payment: first planning meeting, consultation,
+      advisory review. Free discovery call event available without payment.
+- [ ] Emails through Resend (needs H10): payment confirmation and booking
+      confirmation to the client, in the client's language. Notification to Roy
+      on new registration, payment and booking.
+- [ ] Checkout summary and scheduling screens to their artboards.
+- [ ] Client area completed to its artboard: progress steps, next meeting with
+      add-to-calendar and reschedule, payments with receipt link, questionnaire
+      status, files empty state.
+- [ ] Failure paths: declined card, abandoned checkout, confirmation that arrives
+      twice, confirmation that never arrives, booking without payment attempt.
+
+Exit
+- [ ] Full audit of code and database (QA.md section 2, including the RLS tests).
+- [ ] End-to-end test in the provider's test mode on the preview URL.
+- [ ] G3 report. Approval. Merge. Then one real payment on production made by
+      Roee or Roy with a real card, a real קבלה received, a real meeting booked,
+      and the payment refunded. Launch is declared only after this.
+
+## M2 - Content (branch `ms/2-content`) - GATE G2
+
+Entry: Roy delivers the raw content (H9). Can run in parallel with M3 if the
+content arrives. If it has not arrived by launch, M2 happens in January.
+
+- [ ] Service detail pages: full planning, consultation, advisory.
+- [ ] Partner sections: hotels, villas, guides, attractions, wineries, restaurants.
+- [ ] Real testimonials with consent, real photo of Roy.
+- [ ] Per-page SEO: headings, metadata, JSON-LD per service page, each page
+      answering the questions in `content/ai-search/questions.md`.
+
+## After launch (do not start before G3 is approved)
+
+- M4 - Manual admin and client portal: pipeline board, pre-meeting questionnaire,
+  notes, manual itinerary builder, final quote and remainder payment link, partner
+  database, booking tracking, revenue against the עוסק פטור ceiling, client
+  dashboard, messaging, manual file sending. Exit: Roy runs three real clients
+  through it.
+- M5 - Plan deliverable: the trip plan format (Roy specifies it first), client
+  approval action, delivery by portal, email and WhatsApp link.
+- M6 - Automation: only for bottlenecks that M4 and M5 demonstrated. Candidates:
+  meeting transcript summaries, AI plan drafting, email sequences, review
+  collection, admin notifications, analytics.
+
+## After launch, standing task: is the site found and cited
+
+- [ ] Search Console and Bing Webmaster Tools verified, sitemap submitted (H14).
+- [ ] Two weeks after launch: check server logs or Vercel analytics for visits
+      by search and AI crawlers. No visits means something blocks them.
+- [ ] Monthly: run the question list from `content/ai-search/questions.md` in
+      the main assistants and in Google, record whether the site is cited and
+      what is said about the business. Wrong facts are fixed at the source.
+
+## Later (requests that arrived outside the current milestone)
+
+- WebMCP tools for the call-back form and the booking flow, once the standard
+  ships outside an origin trial. Asked for on 17 Dec 2026 as part of "usable by
+  AI agents".
+- `llms.txt`, only if a major assistant documents that it reads it.
