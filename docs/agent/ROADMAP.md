@@ -238,7 +238,11 @@ Machines as an audience (rules in BRIEF)
       (`data-canonical="business-description"`) and is the JSON-LD description. Still
       open: page metadata (with the metadata task). The fact sheet is `draft`: it needs
       `reviewed` before production (H23).
-- [ ] Call-back form and auth forms pass the agent checks in QA.md.
+- [x] Call-back form and auth forms pass the agent checks in QA.md.
+      Evidence 2026-12-20, commit ab35ebe: `e2e/agent-forms.spec.ts` green (he, en, JS off;
+      labels, autocomplete, named buttons, POST, no CAPTCHA, result page URL). Fixed: the
+      spam-trap label was untranslated "Website"; it now says to leave it empty. The
+      fresh-agent walkthrough runs in milestone QA on the preview URL (needs H17).
 
 Accessibility and SEO
 - [ ] Accessibility fixes: contrast, alt text, labels, keyboard path through every

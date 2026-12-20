@@ -25,6 +25,7 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (e699848): client area shell (name, service, help, sign out without JS).
 - Also done (db478f4): full-text-in-HTML test for all public pages.
 - Also done (bbed578): homepage JSON-LD, canonical description in footer.
+- Also done (ab35ebe): forms pass the agent checks.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Next tasks, in order:
   canonical description in metadata, sitemap/metadata, accessibility pass, agent review of the
