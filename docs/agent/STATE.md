@@ -164,8 +164,8 @@ Report the whole queue at G0 and the open part at every gate.
 | H15 | Roy | Public presence outside the site: reviews on a public platform (the existing ones sit in closed Facebook groups), a business profile where he is eligible, consistent name and description on Instagram and Facebook | Site launches without it | Being cited by AI search |
 | H16 | Roee | RESOLVED 2026-12-20 (project restored, auth answers again). Was: URGENT. Production login and sign-up are dead: the Supabase project address no longer exists. Open supabase.com/dashboard, find the project for this site and report its state: "paused" (press Restore), "not found" or "deleted". Paused free projects can only be restored for a limited time | Agent builds and tests against code only | Production auth today, H1, all DB work, G1 |
 | H17 | Roee | Vercel preview links ask for a Vercel login, so the agent cannot test them. Either switch off Vercel Authentication for previews (Project Settings, Deployment Protection), or create a "Protection Bypass for Automation" secret there and put it in `.env.local` as `VERCEL_AUTOMATION_BYPASS_SECRET` (do not paste it in chat) | Milestone QA runs on a local production build; Roee opens previews while logged in to Vercel | Milestone QA on previews |
-| H18 | Roy | Which number receives WhatsApp from the site: +39 351 723 1156 (the live site and the code) or +972 54 461 4060 (BRIEF, mockup). One constant in `src/lib/contact.ts` | Italian number, as the live site | Nothing; one-line change |
-| H19 | Roee | A full signup test on production needs an inbox the agent can read. Either allow the agent to use a `+test` alias of an existing mailbox through the Gmail connector, or run the signup once yourself | Partial check only (login rejects a wrong password, Google button reaches Google) | G0 auth tick |
+| H18 | Roy | RESOLVED 2026-12-20 by Roee: WhatsApp uses the Italian number +39 351 723 1156 (`src/lib/contact.ts`). | - | - |
+| H19 | Roee | IN PROGRESS. Roee gave r.tzemach@albyan.de for the production signup test (the agent cannot read that inbox). On 2026-12-20 the agent requested a sign-in link for it on https://merozinitalia.com/he/auth/login: Supabase answered 200, the page showed "הקישור בדרך!" (`evidence/g0/live-magic-link-sent.png`). Roee: open the email, tap the link, report where it lands (expected: the "החשבון שלי" page). The agent does not type passwords on the live site, so the password signup path is tested on a local build only | - | G0 auth tick |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -226,6 +226,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   working flow) instead of `#contact` as drawn. M3 replaces this with checkout.
 - 2026-12-20 (agent): fonts self-hosted with `next/font` (Heebo, Cormorant
   Garamond), replacing the Google Fonts `@import`.
+
+- 2026-12-20 (Roee): WhatsApp links use the Italian number (H18).
 
 ## Session log
 

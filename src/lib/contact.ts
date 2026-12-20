@@ -1,6 +1,5 @@
 // Contact details shown on the site. One place, so a change is one edit.
-// WhatsApp number: the live site has always linked the Italian number. Which number
-// Roy wants published is an open question (STATE, Human queue).
+// WhatsApp number: the Italian number, decided by Roee on 2026-12-20 (H18).
 export const WHATSAPP_NUMBER = '393517231156';
 export const PHONE_DISPLAY = '+39 351 723 1156';
 export const PHONE_TEL = '+393517231156';
