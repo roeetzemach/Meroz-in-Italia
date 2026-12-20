@@ -202,12 +202,23 @@ Account flows
       Screenshots `evidence/m1/404-he-390.png`, `error-en-390.png`.
 
 Machines as an audience (rules in BRIEF)
-- [ ] `robots.txt` with an explicit allow policy for search and AI crawlers on
+- [x] `robots.txt` with an explicit allow policy for search and AI crawlers on
       public pages and disallow for private areas. Take every crawler name from
       its vendor's current documentation and list the source URLs in a comment.
-- [ ] Confirm nothing upstream blocks those crawlers: Vercel firewall and bot
+      Evidence 2026-12-20, commit d74f284: `src/app/robots.ts` (sources in its header;
+      Bing's page did not load, Bing falls under `*`); `e2e/robots.spec.ts` green. Live
+      /robots.txt is still 404 until the G1 merge.
+- [x] Confirm nothing upstream blocks those crawlers: Vercel firewall and bot
       settings, Cloudflare settings for the domain. Evidence: a request with
       each crawler's user agent returns 200 with the full page text.
+      Evidence 2026-12-20: https://www.merozinitalia.com/he fetched with 15 crawler user
+      agents (Googlebot, OAI-SearchBot, GPTBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
+      Claude-User, PerplexityBot, Perplexity-User, bingbot, Applebot, CCBot, DuckDuckBot,
+      meta-externalagent, facebookexternalhit): all 200 with the full Hebrew text, same
+      byte size as a browser (bingbot differs only in framework metadata markup).
+      Cloudflare is DNS only (nameservers on Cloudflare, responses served by Vercel, no
+      cf-ray), so no Cloudflare bot rules apply. Limit: requests came from one IP, not
+      the crawlers' own; recheck in Search Console / Bing Webmaster after launch.
 - [ ] Every public page delivers its complete text in the first HTML response,
       including FAQ answers and all review text. Evidence: a plain HTTP fetch
       with JavaScript off, compared with the rendered page.

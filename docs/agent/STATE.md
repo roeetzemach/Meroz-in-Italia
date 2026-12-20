@@ -23,8 +23,9 @@ Last updated: 2026-12-20 (first loop session, G0)
   screen); a service chosen before "continue with Google" is not kept.
 - Also done (57669af): translated 404 and error pages.
 - Also done (e699848): client area shell (name, service, help, sign out without JS).
+- Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Next tasks, in order:
-  robots/sitemap/metadata/JSON-LD, accessibility pass, agent review of the
+  full-text check, JSON-LD, canonical description, sitemap/metadata, accessibility pass, agent review of the
   legal drafts.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
@@ -317,6 +318,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-20, eleventh run: content defects verified gone, robots.txt, upstream
+  crawler check. 236 tests green.
 - 2026-12-20, tenth run: H22 closed (no agent sign-ins on production). Client
   area shell built. 234 tests green.
 - 2026-12-20, ninth run: G0 production auth check passed (sign out verified by
