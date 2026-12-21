@@ -1,7 +1,8 @@
 -- Account consent columns and the 7-day clean-up of incomplete accounts.
--- Decisions: Roee 2026-12-21 (handoff). Additive. Written 2026-12-21, NOT applied.
--- Apply at the G1 merge, and only after checking it against the G0 database
--- baseline (H1): the profiles table and its foreign keys were made by hand.
+-- Decisions: Roee 2026-12-21 (handoff). Additive. Applied 2026-12-21 on Roee's
+-- instruction, after checking the live schema: profiles.id -> auth.users on delete
+-- cascade; leads, meetings, messages, payments, documents and the rest cascade
+-- from profiles or leads; reviews.profile_id is set null.
 --
 -- The app writes consent into the user's metadata (privacy_consent_at,
 -- marketing_consent_at). A trigger copies both into profiles, so the database
@@ -65,8 +66,8 @@ set search_path = public
 as $$
 declare n integer;
 begin
-  -- Rows in profiles and leads go with the user through their foreign keys
-  -- (on delete cascade: verify against the baseline before applying).
+  -- Rows in profiles, leads and everything under a lead go with the user
+  -- (on delete cascade, checked 2026-12-21); reviews keep their text, profile_id null.
   delete from auth.users u
    using public.incomplete_accounts i
    where u.id = i.id and i.delete_after < now();
@@ -76,7 +77,5 @@ end;
 $$;
 revoke all on function public.delete_incomplete_accounts() from public, anon, authenticated;
 
--- Daily at 03:17 UTC.
-create extension if not exists pg_cron;
-select cron.unschedule(jobid) from cron.job where jobname = 'delete-incomplete-accounts';
-select cron.schedule('delete-incomplete-accounts', '17 3 * * *', $$select public.delete_incomplete_accounts()$$);
+-- The daily schedule is a separate migration (20261221130000), applied only after
+-- Roee has seen the list of accounts it would delete.
