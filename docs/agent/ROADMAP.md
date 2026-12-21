@@ -277,21 +277,30 @@ Accessibility and SEO
 
 Handoff 2026-12-21 (Roee's planning chat, `~/Downloads/claude-code-handoff.md`)
 - [ ] Supabase access for the agent (H1): CLI login, then the G0 database baseline.
-- [ ] Roy's photo in the About section (public/images/roy-meroz.jpg, next/image).
-- [ ] Favicon set B (M monogram, cream on burgundy) and the web manifest; old
-      logo-crop icons removed.
-- [ ] Legal research in content/legal; terms and privacy drafts rewritten
+- [x] Roy's photo in the About section (public/images/roy-meroz.jpg, next/image).
+      Evidence 2026-12-21, 3361a0f: evidence/m1/about-photo-he-*.png; no EXIF/GPS.
+- [x] Favicon set B (M monogram, cream on burgundy) and the web manifest; old
+      logo-crop icons removed. Evidence 2026-12-21, 3361a0f: `e2e/metadata.spec.ts`
+      (ico + svg + apple icon + manifest, no logo icon; manifest icons 200, theme
+      #7A2D35). Tab check in dark/light browser themes on a preview: not done (H17).
+- [x] Legal research in content/legal; terms and privacy drafts rewritten
       (cancellation per research s.5, GDPR + Italian Privacy Code, 18+, no
       "package"); open questions in terms-notes. Status "draft - for lawyer review".
-- [ ] Separate unticked marketing checkbox at signup and on the Google consent
-      screen; time stored.
+      Evidence 2026-12-21, cf437e6: grep (no package/חבילה/EUR/יורו), parser reads
+      all four (23 / 22 placeholders), `e2e/legal.spec.ts` green.
+- [x] Separate unticked marketing checkbox at signup and on the Google consent
+      screen; time stored. Evidence 3361a0f: `e2e/auth.spec.ts`, `e2e/consent.spec.ts`.
 - [ ] `profiles.privacy_accepted_at`; incomplete accounts (no privacy consent, or
       email not verified) listed and deleted automatically after 7 days.
+      Progress 2026-12-21: draft migration 322af42, to check against the baseline (H1).
 - [ ] Verify what an email signup writes (auth.users, profiles, leads) before the
       email is verified; fix if rows are missing.
 - [ ] Call-back table with RLS as a migration (with preferred time to call),
-      form wired. Applied at the G1 merge.
-- [ ] No tracking cookies, so no cookie banner (privacy policy says so).
+      form wired. Applied at the G1 merge. Progress 2026-12-21: migration and form
+      done (`e2e/callback.spec.ts`); applying and the RLS test wait for H1.
+- [x] No tracking cookies, so no cookie banner (privacy policy says so).
+      Evidence 2026-12-21: no analytics or ad script in src or package.json; fonts
+      self-hosted by next/font; privacy s. on cookies (cf437e6).
 
 Exit
 - [ ] Milestone QA (QA.md section 2) green, evidence recorded.
