@@ -27,7 +27,7 @@ export type LegalText = {
 const NOT_PAGE_TEXT = /^##\s+(שאלות פתוחות|open questions)/i;
 // No \b here: in JavaScript \b does not see Hebrew letters as word characters.
 const UPDATED = /^(עודכ\S* לאחרונה|עדכון אחרון|last updated)(?=[:\s])/i;
-const DRAFT_LINE = /^\*\*(טיוטה|draft)\b.*\*\*$/i;
+const DRAFT_LINE = /^\*\*(טיוטה|draft)(?!\p{L}).*\*\*$/iu;
 
 export function isLegalDoc(s: string): s is LegalDoc {
   return (LEGAL_DOCS as readonly string[]).includes(s);

@@ -64,5 +64,7 @@ test('an unknown page under a locale is a 404 (legal route)', async ({ request }
 test('he/privacy: last-updated line sits under the title and phone numbers read left to right', async ({ page }) => {
   await page.goto('/he/privacy');
   await expect(page.locator('.legal-meta')).toContainText('עודכנה לאחרונה');
-  await expect(page.locator('.legal-article span[dir="ltr"]', { hasText: '+972' })).toHaveCount(1);
+  // WhatsApp and phone: the Italian number (H18).
+  await expect(page.locator('.legal-article span[dir="ltr"]', { hasText: '+39' }).first()).toBeVisible();
+  await expect(page.locator('.legal-article', { hasText: '544614060' })).toHaveCount(0);
 });
