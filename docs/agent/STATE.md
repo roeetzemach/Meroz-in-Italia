@@ -27,13 +27,19 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (ab35ebe): forms pass the agent checks.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Also done (ff3a4bf): metadata, OG image, icons, sitemap, accessibility pass.
-- 2026-12-21: G1 NOT approved yet. Roee sent a handoff from his planning chat
-  (`~/Downloads/claude-code-handoff.md`, version 2). Its M1 items are listed in
-  ROADMAP M1 "Handoff 2026-12-21"; its payment and cancellation items went to M3.
-  Supabase CLI login started in terminal tab "supabase login" (CLI installed in
-  the session scratchpad, not in the repo: if gone, `npm i --prefix <dir>
-  supabase@3.7.0 @supabase/cli-darwin-arm64@3.7.0`). Then: DB baseline, signup
-  check, accounts migration. Updated G1 report follows.
+- 2026-12-21: G1 APPROVED AS A DRAFT by Roee ("G1 מאושר כטיוטה"). Not merged:
+  merge to main still needs H8 (lawyer) and H11 (business details), then Roee's
+  go-ahead for the push. Handoff items done; see ROADMAP M1 "Handoff 2026-12-21".
+- 2026-12-21: DATABASE ACCESS WORKS (H1). Supabase CLI in the session scratchpad
+  (`npm i --prefix <dir> supabase@3.7.0 @supabase/cli-darwin-arm64@3.7.0`), login
+  in the macOS keychain. SQL via the management API with that token (helper
+  script in the scratchpad; if gone, rebuild: POST
+  https://api.supabase.com/v1/projects/tgeifsoklwgphfmjhqdu/database/query).
+  Reading the token from the keychain shows Roee a macOS prompt.
+- Applied to production 2026-12-21 (Roee's instruction): call-back table,
+  consent columns + sync trigger + incomplete_accounts view + delete function,
+  profiles role lock (security fix), function hardening. Not applied: the daily
+  deletion schedule (20261221130000), waiting for Roee to OK the list.
 - Merge is still blocked on: H8 (lawyer approval of legal texts), H11 (business
   details), H1 (DB access, migrations applied at the merge). Photo (H9 photo part),
   H4, H12, H23, H24 closed by Roee on 2026-12-21.
@@ -177,7 +183,7 @@ Report the whole queue at G0 and the open part at every gate.
 | ID | Who | What | Default until answered | Blocks |
 |---|---|---|---|---|
 | H0 | Roee | Permission prompts in Claude Code. Either answer "always allow" for routine npm and git commands as they appear, or copy `docs/agent/suggested-claude-settings.json` to `.claude/settings.json`. Granting permissions is the owner's act, not the agent's: do not write that file yourself | Ask per command | Speed only |
-| H1 | Roee | One-time Supabase access for the agent (CLI login or read-only connection). Roee said on 17 Dec he will arrange it | Work only from code, no DB tasks | G0 database baseline, all of M3 |
+| H1 | Roee | RESOLVED 2026-12-21: Roee logged in the Supabase CLI; the agent has full database access through it | - | - |
 | H2 | Roee | Confirm the Vercel plan and the Supabase plan (billing page, 2 minutes each) | Assume Supabase can pause when idle | Cost decisions |
 | H3 | Roy | Fixed advance amount for Full Planning. Not shown on the site any more (decision 17 Dec), still required for checkout. Open since August 2026 | Checkout built with a test amount | Publishing M3 |
 | H4 | Roy | RESOLVED 2026-12-21 (Roee, confirmed with Roy): the advance is not refunded once the discovery call took place, subject to the law; full wording in legal-research.he.md s.5 | - | - |
@@ -201,6 +207,8 @@ Report the whole queue at G0 and the open part at every gate.
 | H23 | Roee + Roy | RESOLVED 2026-12-21: fact sheet approved by Roee, status approved, used as written | - | - |
 | H24 | Roee | RESOLVED 2026-12-21: content/seo approved by Roee, status approved, used as written | - | - |
 | H25 | Roy | Zoom recordings (Roee, 21 Dec: transcript and notes only, video deleted within a week). Still open: which tool makes the transcript (Zoom's own or another service), and how long transcripts and notes are kept | Zoom's own transcript; notes kept as long as the rest of the client file | Privacy policy text (H8) |
+| H26 | Roee | Supabase "leaked password protection" (Authentication settings, checks new passwords against known leaks). It is an auth setting and may need a paid plan; Roee decides | Off | Nothing; hardening only |
+| H27 | Roee | OK the daily deletion of incomplete accounts after seeing the list (2 accounts on 21 Dec: an unverified May signup, and Roee's own test account, which has no privacy consent and would go on 27 Dec unless he signs in on the new site after the merge) | Schedule not applied; nothing deleted | Automatic deletion |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -394,7 +402,21 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   since a Google first sign-in is a signup. Its text is agent-written, not reviewed.
 - 2026-12-21 (agent): Supabase CLI kept outside the repo (no new dependency).
 
+- 2026-12-21 (agent): fixed a security hole found in the live database: any
+  signed-in user could make themselves admin (profiles role column was
+  user-writable). Migration 20261221140000, applied with the G1 batch.
+- 2026-12-21 (agent): function hardening per the Supabase security advisor
+  (20261221150000). is_admin() stays callable because RLS needs it.
+- 2026-12-21 (agent): schema baseline reconstructed from the catalog (no pg_dump
+  or Docker on this Mac) and recorded as applied in a new migration history table.
+- 2026-12-21 (agent): one real call-back submitted to production through the site
+  to test the full path; the test row was deleted by its id right after.
+
 ## Content problems for the parallel chats and Roy
+
+- Fact for the legal texts (privacy processors table): the Supabase project is in
+  eu-west-1 (Ireland), verified 2026-12-21. The placeholder "[to confirm]" for
+  Supabase can be filled.
 
 - NEW BUSINESS FACT from Roee, 2026-12-21, for the legal chat: Zoom calls are
   recorded only to make a transcript and notes; the video file is deleted within
@@ -425,6 +447,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-21, fifteenth run: handoff items, DB access, migrations applied,
+  security fix, deletion list for Roee. 428 tests green.
 - 2026-12-21, fourteenth run: G1 feedback from Roee: phone country picker,
   service card order, recording fact passed to the legal chat. 426 tests green.
 - 2026-12-20, thirteenth run: legal review, independent review and fixes, Google

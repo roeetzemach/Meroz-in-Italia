@@ -58,11 +58,13 @@ tooling every later milestone depends on. No visible feature work.
       allow-list). A forwarded link opened later fails (PKCE window/browser), fixed for
       G1 by `/auth/confirm` + H21. Log out (Roee, 2026-12-20): "Sign out" lands on
       https://www.merozinitalia.com/en, signed out. All steps passed.
-- [ ] Database baseline (needs H1): export the live schema to
+- [x] Database baseline (needs H1): export the live schema to
       `supabase/migrations/0000_baseline.sql`. Then verify and record: table list,
       RLS on or off per table, every policy expression, `is_admin()`,
       `handle_new_user()`, whether `leads.service_type` exists, security advisor
-      findings.
+      findings. Evidence 2026-12-21: `supabase/migrations/20260306000000_baseline.sql`
+      (reconstructed from the catalog, no pg_dump), `evidence/m1/db-2026-12-21.md`.
+      Found and fixed: any user could make themselves admin (20261221140000).
 - [ ] Claimed vs actual: go through "Old checklist" in STATE and mark each item
       verified or false, with evidence.
 - [ ] Confirm a pushed branch produces a Vercel preview URL and that Supabase
@@ -276,7 +278,8 @@ Accessibility and SEO
       pages stay out of the sitemap and noindex until approved (H8).
 
 Handoff 2026-12-21 (Roee's planning chat, `~/Downloads/claude-code-handoff.md`)
-- [ ] Supabase access for the agent (H1): CLI login, then the G0 database baseline.
+- [x] Supabase access for the agent (H1): CLI login, then the G0 database baseline.
+      Done 2026-12-21 (Roee logged in); see `evidence/m1/db-2026-12-21.md`.
 - [x] Roy's photo in the About section (public/images/roy-meroz.jpg, next/image).
       Evidence 2026-12-21, 3361a0f: evidence/m1/about-photo-he-*.png; no EXIF/GPS.
 - [x] Favicon set B (M monogram, cream on burgundy) and the web manifest; old
@@ -292,12 +295,16 @@ Handoff 2026-12-21 (Roee's planning chat, `~/Downloads/claude-code-handoff.md`)
       screen; time stored. Evidence 3361a0f: `e2e/auth.spec.ts`, `e2e/consent.spec.ts`.
 - [ ] `profiles.privacy_accepted_at`; incomplete accounts (no privacy consent, or
       email not verified) listed and deleted automatically after 7 days.
-      Progress 2026-12-21: draft migration 322af42, to check against the baseline (H1).
-- [ ] Verify what an email signup writes (auth.users, profiles, leads) before the
-      email is verified; fix if rows are missing.
-- [ ] Call-back table with RLS as a migration (with preferred time to call),
-      form wired. Applied at the G1 merge. Progress 2026-12-21: migration and form
-      done (`e2e/callback.spec.ts`); applying and the RLS test wait for H1.
+      Progress 2026-12-21: columns, consent sync trigger, list view and delete
+      function applied and tested. The daily schedule (20261221130000) waits for
+      Roee's go-ahead on the list of 2 accounts it would delete.
+- [x] Verify what an email signup writes (auth.users, profiles, leads) before the
+      email is verified; fix if rows are missing. Evidence 2026-12-21: rows exist
+      before verification (live data + simulated signup). No fix needed.
+- [x] Call-back table with RLS as a migration (with preferred time to call),
+      form wired. Applied 2026-12-21 on Roee's instruction (before the merge). Progress 2026-12-21: migration and form
+      done (`e2e/callback.spec.ts`). Applied; 4 RLS tests and one real
+      submission pass (`evidence/m1/db-2026-12-21.md`).
 - [x] No tracking cookies, so no cookie banner (privacy policy says so).
       Evidence 2026-12-21: no analytics or ad script in src or package.json; fonts
       self-hosted by next/font; privacy s. on cookies (cf437e6).
