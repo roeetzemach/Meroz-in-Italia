@@ -293,11 +293,11 @@ Handoff 2026-12-21 (Roee's planning chat, `~/Downloads/claude-code-handoff.md`)
       all four (23 / 22 placeholders), `e2e/legal.spec.ts` green.
 - [x] Separate unticked marketing checkbox at signup and on the Google consent
       screen; time stored. Evidence 3361a0f: `e2e/auth.spec.ts`, `e2e/consent.spec.ts`.
-- [ ] `profiles.privacy_accepted_at`; incomplete accounts (no privacy consent, or
+- [x] `profiles.privacy_accepted_at`; incomplete accounts (no privacy consent, or
       email not verified) listed and deleted automatically after 7 days.
       Progress 2026-12-21: columns, consent sync trigger, list view and delete
-      function applied and tested. The daily schedule (20261221130000) waits for
-      Roee's go-ahead on the list of 2 accounts it would delete.
+      function applied and tested. Daily schedule applied 2026-12-21 after Roee
+      approved the list; re-signup with a deleted email tested (rolled back).
 - [x] Verify what an email signup writes (auth.users, profiles, leads) before the
       email is verified; fix if rows are missing. Evidence 2026-12-21: rows exist
       before verification (live data + simulated signup). No fix needed.

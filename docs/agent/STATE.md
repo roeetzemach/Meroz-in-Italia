@@ -38,8 +38,8 @@ Last updated: 2026-12-20 (first loop session, G0)
   Reading the token from the keychain shows Roee a macOS prompt.
 - Applied to production 2026-12-21 (Roee's instruction): call-back table,
   consent columns + sync trigger + incomplete_accounts view + delete function,
-  profiles role lock (security fix), function hardening. Not applied: the daily
-  deletion schedule (20261221130000), waiting for Roee to OK the list.
+  profiles role lock (security fix), function hardening, and (after Roee's OK)
+  the daily deletion schedule 20261221130000.
 - Merge is still blocked on: H8 (lawyer approval of legal texts), H11 (business
   details), H1 (DB access, migrations applied at the merge). Photo (H9 photo part),
   H4, H12, H23, H24 closed by Roee on 2026-12-21.
@@ -208,7 +208,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H24 | Roee | RESOLVED 2026-12-21: content/seo approved by Roee, status approved, used as written | - | - |
 | H25 | Roy | Zoom recordings (Roee, 21 Dec: transcript and notes only, video deleted within a week). Still open: which tool makes the transcript (Zoom's own or another service), and how long transcripts and notes are kept | Zoom's own transcript; notes kept as long as the rest of the client file | Privacy policy text (H8) |
 | H26 | Roee | Supabase "leaked password protection" (Authentication settings, checks new passwords against known leaks). It is an auth setting and may need a paid plan; Roee decides | Off | Nothing; hardening only |
-| H27 | Roee | OK the daily deletion of incomplete accounts after seeing the list (2 accounts on 21 Dec: an unverified May signup, and Roee's own test account, which has no privacy consent and would go on 27 Dec unless he signs in on the new site after the merge) | Schedule not applied; nothing deleted | Automatic deletion |
+| H27 | Roee | RESOLVED 2026-12-21: Roee approved after a test showed a deleted email can sign up again. Daily job `delete-incomplete-accounts` (03:17 UTC) is active. First run deletes the unverified May signup; Roee's test account goes on 27 Dec unless he gives consent on the new site | - | - |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -447,6 +447,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-21, sixteenth run: re-signup after deletion verified; deletion
+  schedule applied on Roee's approval.
 - 2026-12-21, fifteenth run: handoff items, DB access, migrations applied,
   security fix, deletion list for Roee. 428 tests green.
 - 2026-12-21, fourteenth run: G1 feedback from Roee: phone country picker,
