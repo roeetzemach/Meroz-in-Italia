@@ -27,10 +27,16 @@ Last updated: 2026-12-20 (first loop session, G0)
 - Also done (ab35ebe): forms pass the agent checks.
 - Also done (d74f284): robots.txt; live check that no crawler is blocked upstream.
 - Also done (ff3a4bf): metadata, OG image, icons, sitemap, accessibility pass.
-- WAITING AT GATE G1 (report `docs/agent/reports/G1.md`, 2026-12-20). Merge is
-  blocked on H9 (photo), H8+H11+H4 (legal), H1 (call-back migration, RLS check),
-  H23/H24 (draft texts). On approval plus those inputs: rerun QA, ask for the
-  push, merge, apply the migration, H21, production smoke.
+- 2026-12-21: G1 NOT approved yet. Roee sent a handoff from his planning chat
+  (`~/Downloads/claude-code-handoff.md`, version 2). Its M1 items are listed in
+  ROADMAP M1 "Handoff 2026-12-21"; its payment and cancellation items went to M3.
+  Supabase CLI login started in terminal tab "supabase login" (CLI installed in
+  the session scratchpad, not in the repo: if gone, `npm i --prefix <dir>
+  supabase@3.7.0 @supabase/cli-darwin-arm64@3.7.0`). Then: DB baseline, signup
+  check, accounts migration. Updated G1 report follows.
+- Merge is still blocked on: H8 (lawyer approval of legal texts), H11 (business
+  details), H1 (DB access, migrations applied at the merge). Photo (H9 photo part),
+  H4, H12, H23, H24 closed by Roee on 2026-12-21.
 - Vercel preview: c8a5397 failed to build once (cause unknown, logs need a
   login); the next push, 8db9739, built fine. Treated as transient. Latest
   preview: https://meroz-in-italia-4q2xllfgv-meroz-in-italia.vercel.app (behind Vercel login, H17).
@@ -44,6 +50,13 @@ Last updated: 2026-12-20 (first loop session, G0)
 
 Checked on 2026-12-17 by reading the local repo and fetching the live site.
 Re-verify anything you build on.
+
+Assets (2026-12-21)
+- Roy's photo: `public/images/roy-meroz.jpg`, 1200x1600 JPEG, no EXIF/GPS (checked
+  with sips/mdls), from Roee's handoff. Alt "רועי מרוז בפירנצה" / "Roy Meroz in Florence".
+- Favicon set B: `src/app/favicon.ico`, `src/app/icon.svg`, `src/app/apple-icon.png`,
+  `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`; manifest
+  `src/app/manifest.ts`, theme #7A2D35.
 
 Repo
 - Local path `~/Desktop/meroz-in-italia`. Branch `main`, working tree clean, level
@@ -167,14 +180,14 @@ Report the whole queue at G0 and the open part at every gate.
 | H1 | Roee | One-time Supabase access for the agent (CLI login or read-only connection). Roee said on 17 Dec he will arrange it | Work only from code, no DB tasks | G0 database baseline, all of M3 |
 | H2 | Roee | Confirm the Vercel plan and the Supabase plan (billing page, 2 minutes each) | Assume Supabase can pause when idle | Cost decisions |
 | H3 | Roy | Fixed advance amount for Full Planning. Not shown on the site any more (decision 17 Dec), still required for checkout. Open since August 2026 | Checkout built with a test amount | Publishing M3 |
-| H4 | Roy | What happens to the advance if the client rejects the quote | Draft terms with the clause marked open | Publishing terms |
-| H5 | Roy | Confirm the payment-method wording per service (BRIEF), the checkout amounts for Consultation, Advisory and the add-ons, and whether clients are charged in ILS or EUR | Mockup wording, old amounts as test values | Publishing M1 copy, M3 checkout |
+| H4 | Roy | RESOLVED 2026-12-21 (Roee, confirmed with Roy): the advance is not refunded once the discovery call took place, subject to the law; full wording in legal-research.he.md s.5 | - | - |
+| H5 | Roy | Currency part RESOLVED 2026-12-21: ILS only. Still open: confirm the payment-method wording per service (BRIEF) and the checkout amounts for Consultation, Advisory and the add-ons | Mockup wording, old amounts as test values | M3 checkout |
 | H6 | Roy | Open the payment account under his עוסק פטור. In progress as of 17 Dec, per Roee | Build against the provider's test mode | Publishing M3 |
 | H7 | Roy | Cal.com account connected to his Google Calendar, weekly availability, Zoom or Meet. In progress as of 17 Dec, per Roee | Build with a test calendar | Publishing M3 |
-| H8 | Roee | A qualified professional to approve the privacy policy and terms. Roee arranges it after the agent's own strict review of the drafts | Drafts plus the agent's review ready by M1 preview | Publishing legal pages |
-| H9 | Roy | Content for M2: service details, partner info, testimonials with consent, his photo | M2 waits | M2 |
+| H8 | Roee | Find a lawyer and send them content/legal/legal-research.he.md sections 5, 6 and 10 plus the four drafts (status "draft - for lawyer review"). Legal pages are not published before the lawyer approves | Drafts stay noindex with the draft banner | Publishing legal pages, G1 merge |
+| H9 | Roy | Photo DONE 2026-12-21 (public/images/roy-meroz.jpg). Still open for M2: service details, partner info, testimonials with consent | M2 waits | M2 |
 | H10 | Roee | Resend account and its DNS records in Cloudflare (the agent supplies the exact records) | Emails built and tested, not sending | Publishing M3 emails |
-| H12 | Roee | Homepage mockup approved 17 Dec. Still open: look at the other screens (auth, checkout, scheduling, client area, legal template, not found) and approve or change them | Build the homepage first. Build the other screens to the mockup if no answer by the time the homepage is done, and flag it in the G1 report | Auth, legal template and client area in M1 |
+| H12 | Roee | RESOLVED 2026-12-21: signup, login and client-area screens approved as designed. Checkout and scheduling screens come in M3 | - | - |
 | H13 | Roee | Is the call-back form in the mockup in scope for M1? It needs a server action and a database change | Yes, build it | One M1 task |
 | H14 | Roee | Google Search Console: DONE 17 Dec 2026. `merozinitalia.com` is a verified Domain property (auto-verified through the DNS provider) under Roee's personal Google account. Do not remove the Google TXT record from Cloudflare DNS. Still open: add the site to Bing Webmaster Tools by importing it from Search Console, and add the business account as a second owner | Sitemap is published but not submitted to Bing | Bing and assistants that rely on it |
 | H15 | Roy | Public presence outside the site: reviews on a public platform (the existing ones sit in closed Facebook groups), a business profile where he is eligible, consistent name and description on Instagram and Facebook | Site launches without it | Being cited by AI search |
@@ -185,8 +198,8 @@ Report the whole queue at G0 and the open part at every gate.
 | H20 | Roee | RESOLVED 2026-12-20. Roee changed the Supabase URL settings. Verified: Supabase now returns to `https://www.merozinitalia.com/he/auth/callback` instead of falling back to the homepage. End-to-end retest of a sign-in link on production: H19 | none | done |
 | H21 | Roee | Paste the three Supabase auth email templates from `docs/agent/supabase-email-templates.md` (Hebrew/English, built from `content/emails/`). ONLY after the code with `/[locale]/auth/confirm` is on production, else every auth email breaks. Auth-provider setting, so Roee does it | Default English templates stay until then | Right after the G1 merge |
 | H22 | Roee | CLOSED 2026-12-20. Roee consented, but the agent's own safety rules forbid it to create an account with a password or type a password into the live auth system, even with consent. Instead the real-email runs (sign-up confirm, password reset to new password) go into the G1 report's "מה לבדוק" list for Roee to click; automated tests keep the email step as a dry run | none | G1 report |
-| H23 | Roee + Roy | Approve the business descriptions in `content/ai-search/fact-sheet.*.md` (task 13) and answer its open questions 1-4 (city, year moved, studying medicine), so the file becomes `reviewed`. Default: the one-sentence version is built and shown on the preview; it has no brackets. It cannot go to production while the file is `draft` | ships the footer text and JSON-LD | before G1 merge |
-| H24 | Roee | content/seo (task 10) is `draft`. Its open questions: (1) homepage heading "הטיול לאיטליה" to "הטיול לטוסקנה" - default: keep the approved mockup wording; (2) approve the URL structure - default: as built (/he, /en, /he/reviews, legal pages); (4, Roy) Tuscany only in titles - default: yes. The file must reach `reviewed` before production | titles and share text in production | before G1 merge |
+| H23 | Roee + Roy | RESOLVED 2026-12-21: fact sheet approved by Roee, status approved, used as written | - | - |
+| H24 | Roee | RESOLVED 2026-12-21: content/seo approved by Roee, status approved, used as written | - | - |
 | H25 | Roy | Zoom recordings (Roee, 21 Dec: transcript and notes only, video deleted within a week). Still open: which tool makes the transcript (Zoom's own or another service), and how long transcripts and notes are kept | Zoom's own transcript; notes kept as long as the rest of the client file | Privacy policy text (H8) |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
@@ -344,6 +357,42 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   planning first, then consultation, then existing trip.
 - 2026-12-21 (agent): fixed in passing: the "what interests you" choice reset to
   "not sure" after a field error; it is now kept, like the name.
+
+- 2026-12-21 (Roee): Prices and charges in ILS only. Closes the currency part of H5.
+- 2026-12-21 (Roee, confirmed with Roy): Full Planning cancellation: refund minus
+  5% or 100 ILS (lower) from payment until the discovery call and within 14 days.
+  No refund after the call or after 14 days. Client confirms twice (checkout and
+  call booking). Wording in content/legal/legal-research.he.md section 5. Closes H4.
+- 2026-12-21 (Roee): Signup, login and client-area screens in the mockup are
+  approved as designed. Closes H12.
+- 2026-12-21 (Roee): Google titles and descriptions (content/seo/meta.*) and the
+  business description (content/ai-search/fact-sheet.*) are approved; status
+  lines set to approved, used as written. Closes H23 and H24.
+- 2026-12-21 (Roee): The site offers online cancellation of a transaction from
+  the client area.
+- 2026-12-21 (Roee): Incomplete accounts (no privacy consent, or email not
+  verified) are deleted automatically after 7 days.
+- 2026-12-21 (Roee): Roy is an Israeli tax resident (per his accountant). The
+  business stays עוסק פטור; receipts only.
+- 2026-12-21 (Roee): Privacy is built to GDPR plus the Italian Privacy Code.
+- 2026-12-21 (Roee): The service includes bookings with suppliers and remote
+  support during the trip. Roy pays some suppliers and clients pay others
+  directly; his lawyer reviewed this model earlier and it has run for 2+ years.
+  Site checkout charges only Roy's own fee. Never call the service a "package".
+- 2026-12-21 (Roee): Favicon option B (M monogram, cream on burgundy).
+- 2026-12-21 (Claude for Roee, reversible): No tracking cookies at launch, so no
+  cookie banner.
+- 2026-12-21 (Claude for Roee, reversible): Separate unticked marketing-consent
+  checkbox at signup. Terms state 18+.
+- 2026-12-21 (Roee): content/ files edited by the agent on Roee's direct
+  instruction (handoff): legal-research copied, terms/privacy drafts rewritten,
+  terms-notes extended, four status lines set. The "never rewrite content/" rule
+  stands for everything else.
+- 2026-12-21 (agent): call-back form asks a preferred time to call (any, morning,
+  afternoon, evening; default any), from the handoff's example columns.
+- 2026-12-21 (agent): the marketing checkbox is also on the Google consent screen,
+  since a Google first sign-in is a signup. Its text is agent-written, not reviewed.
+- 2026-12-21 (agent): Supabase CLI kept outside the repo (no new dependency).
 
 ## Content problems for the parallel chats and Roy
 

@@ -88,6 +88,11 @@ export default function RegisterForm({ locale, service }: Props) {
           <label htmlFor="rg-privacy">{t.rich('privacyCheckbox', { link: link('/privacy') })}</label>
         </div>
         {fe.privacy ? <p id="rg-privacy-err" className="field-error">{e(fe.privacy)}</p> : null}
+        {/* Optional and unticked: marketing needs its own consent (Italian Privacy Code s.130). */}
+        <div className="check-field">
+          <input id="rg-marketing" name="marketing" type="checkbox" />
+          <label htmlFor="rg-marketing">{t('marketingCheckbox')}</label>
+        </div>
 
         <button type="submit" name="intent" value="email" className="btn btn-burgundy btn-lg btn-block" disabled={pending}>
           {pending ? t('submitting') : t('registerButton')}

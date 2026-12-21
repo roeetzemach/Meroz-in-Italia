@@ -61,6 +61,8 @@ for (const locale of ['he', 'en'] as const) {
       await form.getByLabel(t.nameLabel).fill('Test Person');
       await form.getByLabel(t.phoneLabel).fill('050-123 4567');
       await form.getByLabel(t.serviceLabel).selectOption('consultation');
+      await expect(form.getByLabel(t.timeLabel)).toHaveValue('any');
+      await form.getByLabel(t.timeLabel).selectOption('evening');
       await form.getByRole('button', { name: t.submit }).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/callback/thanks$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(t.successTitle);

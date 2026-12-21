@@ -166,7 +166,8 @@ h1, h2, h3 { font-weight: 800; }
 
 /* About */
 .about { display: flex; flex-wrap: wrap; gap: 44px; align-items: center; max-width: 1100px; }
-.about-photo { flex: 1 1 300px; max-width: 420px; aspect-ratio: 4 / 5; border-radius: 24px; background: var(--line); color: var(--brown); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; border: 2px dashed #B9AE96; }
+.about-photo { flex: 1 1 300px; max-width: 420px; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--line); box-shadow: var(--shadow-soft); }
+.about-photo-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
 .about-text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px; color: var(--brown); font-size: 1.06rem; }
 .about-quote { padding: 18px 22px; background: var(--cream); border-radius: 16px; font-size: 1.25rem; font-weight: 500; color: var(--green); }
 .about-close { color: var(--green); font-weight: 700; }

@@ -140,7 +140,7 @@
       "p1": "I'm Roy Meroz, and I live in Tuscany. In my free time I follow a hobby that turned into a calling: finding the less-visited corners of Tuscany and northern Italy.",
       "p2": "Picturesque towns frozen in time. Panoramic views over the lakes. Generous wineries where tastings come with local cheeses and cured meats. Restaurants where I've eaten real Tuscan food, not the version served to tourists.",
       "p3": "All of this goes into planning your trip.",
-      "photoPlaceholder": "Roy's photo goes here"
+      "photoAlt": "Roy Meroz in Florence"
     },
     "reviews": {
       "eyebrow": "Reviews",
@@ -276,6 +276,13 @@
       "phoneInvalid": "That number looks incomplete. Check the digits and the country you picked.",
       "serviceLabel": "What are you interested in?",
       "notSure": "Not sure yet",
+      "timeLabel": "When is a good time for Roy to call?",
+      "times": {
+        "any": "Any time",
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
       "privacyNotice": "We will use your name and phone number only to get back to you about the service you chose. You do not have to provide them, but without them we cannot call you back. Your details are kept by Roy Meroz (Meroz in Italia) and his infrastructure providers, some of them outside Israel. To see, correct or delete them: info@merozinitalia.com. By tapping \"Call me back\" you accept the <link>Privacy Policy</link>.",
       "whatsappLink": "Message Roy on WhatsApp",
       "waMsg": "Hi Roy, I left my details on the site and would like to talk",
@@ -319,6 +326,7 @@
       "passwordHint": "At least 8 characters",
       "privacyNotice": "We use these details to open your account, schedule a meeting and provide the service. You are not legally required to provide them, but without them we cannot open an account. Your information is kept by Roy Meroz (Meroz in Italia) and his infrastructure providers, some of them outside Israel. You can ask to see, correct or delete it: info@merozinitalia.com.",
       "privacyCheckbox": "I have read the <link>Privacy Policy</link> and agree to my information being collected and used as it describes, including storage with providers outside Israel.",
+      "marketingCheckbox": "I would like to get updates and offers from Roy by email and WhatsApp. Optional, and you can stop them at any time.",
       "registerButton": "Create account",
       "submitting": "Sending...",
       "hasAccount": "Already have an account?",

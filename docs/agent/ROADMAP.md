@@ -275,6 +275,24 @@ Accessibility and SEO
       Texts from content/seo (draft: needs `reviewed` before production, H24). Legal
       pages stay out of the sitemap and noindex until approved (H8).
 
+Handoff 2026-12-21 (Roee's planning chat, `~/Downloads/claude-code-handoff.md`)
+- [ ] Supabase access for the agent (H1): CLI login, then the G0 database baseline.
+- [ ] Roy's photo in the About section (public/images/roy-meroz.jpg, next/image).
+- [ ] Favicon set B (M monogram, cream on burgundy) and the web manifest; old
+      logo-crop icons removed.
+- [ ] Legal research in content/legal; terms and privacy drafts rewritten
+      (cancellation per research s.5, GDPR + Italian Privacy Code, 18+, no
+      "package"); open questions in terms-notes. Status "draft - for lawyer review".
+- [ ] Separate unticked marketing checkbox at signup and on the Google consent
+      screen; time stored.
+- [ ] `profiles.privacy_accepted_at`; incomplete accounts (no privacy consent, or
+      email not verified) listed and deleted automatically after 7 days.
+- [ ] Verify what an email signup writes (auth.users, profiles, leads) before the
+      email is verified; fix if rows are missing.
+- [ ] Call-back table with RLS as a migration (with preferred time to call),
+      form wired. Applied at the G1 merge.
+- [ ] No tracking cookies, so no cookie banner (privacy policy says so).
+
 Exit
 - [ ] Milestone QA (QA.md section 2) green, evidence recorded.
       Progress 2026-12-20: run on a local production build (H17); record in
@@ -305,9 +323,10 @@ Design first (one document, `docs/agent/M3-design.md`, agent decides)
       account is created from the payment details. Cold mobile traffic drops at
       every extra form. Default: the fewest steps that still give Roy a name, a
       phone number and an email. Log the decision.
-- [ ] Decide currency handling (needs H5): amounts were set in EUR, Israeli
-      clearing normally charges ILS. The amount shown in checkout must be the
-      amount charged.
+- [x] Decide currency handling: DECIDED by Roee 2026-12-21: all amounts and
+      charges in ILS, no EUR anywhere in checkout (Consumer Protection Law s.17ד).
+      Checkout charges only Roy's own fee (advance, full payment, balance);
+      supplier payments never go through the site.
 
 Build
 - [ ] Migrations: `leads.service_type`, the `handle_new_user()` update, a
@@ -333,6 +352,19 @@ Build
 - [ ] "ביטול עסקה" link, prominent on the homepage and every page, once deals can
       be made on the site (Consumer Protection Law s.14ט(ב); legal review T-list).
       Added 2026-12-20 by the agent.
+- [ ] Cancellation consent, first time (handoff 2026-12-21): in checkout a required,
+      unticked checkbox, no payment without it: "קראתי את תנאי הביטול. ידוע לי שאפשר
+      לבטל ולקבל החזר בניכוי דמי ביטול עד מועד שיחת האפיון ובתוך 14 יום מהתשלום,
+      ושלאחר שיחת האפיון המקדמה אינה מוחזרת." Store timestamp, IP, terms version.
+- [ ] Cancellation consent, second time: the same checkbox when booking the
+      discovery call, showing the actual call date. Store the same fields.
+- [ ] Payment-received email doubles as the disclosure document (s.14ג(א)): the
+      accepted cancellation text and a link to cancel.
+- [ ] Client area: "ביטול עסקה" button on each paid order. Shows the refund the
+      policy allows (5% or 100 ILS, the lower, deducted; nothing after the call or
+      after 14 days, subject to the law), records the request in the database,
+      emails Roy, confirms to the client by email. Refunds paid by Roy manually at
+      launch.
 - [ ] Failure paths: declined card, abandoned checkout, confirmation that arrives
       twice, confirmation that never arrives, booking without payment attempt.
 

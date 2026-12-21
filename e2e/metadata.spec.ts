@@ -22,7 +22,12 @@ for (const locale of ['he', 'en'] as const) {
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', m.ogTitle);
       await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', `${SITE}/og.jpg`);
       await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', locale === 'he' ? 'he_IL' : 'en_US');
-      await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute('href', /icon/);
+      // Favicon set B: .ico, SVG and the Apple icon, plus the manifest; no PNG cut from the logo.
+      await expect(page.locator('link[rel="icon"][href*="favicon.ico"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
+      await expect(page.locator('link[rel="icon"][href*="logo"]')).toHaveCount(0);
       const robots = await page.locator('meta[name="robots"]').getAttribute('content');
       if (p.index) {
         expect(robots).toMatch(/^index/);
@@ -54,4 +59,13 @@ test('every page carries a title', async ({ page }) => {
     await page.goto(u);
     await expect(page, u).toHaveTitle(/\S+ \| Meroz in Italia$/);
   }
+});
+
+test('web manifest lists the favicon set B icons and theme colour', async ({ request }) => {
+  const res = await request.get('/manifest.webmanifest');
+  expect(res.status()).toBe(200);
+  const m = await res.json();
+  expect(m.theme_color).toBe('#7A2D35');
+  expect(m.icons.map((i: { src: string }) => i.src)).toEqual(['/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']);
+  for (const i of m.icons) expect((await request.get(i.src)).status()).toBe(200);
 });

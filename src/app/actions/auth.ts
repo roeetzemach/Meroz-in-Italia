@@ -144,6 +144,8 @@ export async function registerAction(_prev: RegisterState, fd: FormData): Promis
             // Proof of consent (content/legal/privacy-notes.md, implementation requirements).
             privacy_consent_at: new Date().toISOString(),
             privacy_policy_version: PRIVACY_POLICY_VERSION,
+            // Separate, optional marketing consent: its time, or null when not ticked.
+            marketing_consent_at: fd.get('marketing') === 'on' ? new Date().toISOString() : null,
           },
         },
       });

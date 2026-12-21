@@ -19,7 +19,12 @@ export async function giveConsent(_prev: ConsentState, fd: FormData): Promise<Co
   if (!user) redirect(`/${locale}/auth/login`);
 
   const { error } = await supabase.auth.updateUser({
-    data: { privacy_consent_at: new Date().toISOString(), privacy_policy_version: PRIVACY_POLICY_VERSION, locale },
+    data: {
+      privacy_consent_at: new Date().toISOString(),
+      privacy_policy_version: PRIVACY_POLICY_VERSION,
+      locale,
+      marketing_consent_at: fd.get('marketing') === 'on' ? new Date().toISOString() : null,
+    },
   });
   if (error) {
     console.error('consent update failed', error.code ?? error.name);
@@ -28,7 +33,8 @@ export async function giveConsent(_prev: ConsentState, fd: FormData): Promise<Co
   redirect(next);
 }
 
-// "Not now": sign out. The account Google created stays until deleted on request.
+// "Not now": sign out. The account Google created has no privacy consent, so the
+// incomplete-accounts job deletes it after 7 days (decision 2026-12-21).
 export async function declineConsent(fd: FormData) {
   const locale = fd.get('locale') === 'en' ? 'en' : 'he';
   try {

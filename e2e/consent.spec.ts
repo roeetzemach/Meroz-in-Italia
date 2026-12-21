@@ -21,7 +21,7 @@ for (const locale of ['he', 'en'] as const) {
     await page.goto(`/${locale}/qa-consent`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(c.title);
     await expect(page.getByText(messages[locale].auth.register.privacyNotice)).toBeVisible();
-    const box = page.getByRole('checkbox');
+    const box = page.locator('#cs-privacy');
     await expect(box).not.toBeChecked();
     await expect(page.locator(`label[for="cs-privacy"] a[href="/${locale}/privacy"]`)).toHaveCount(1);
     await page.getByRole('button', { name: c.continue }).click();

@@ -25,6 +25,10 @@ export default function ConsentForm({ locale, next }: { locale: string; next: st
             aria-describedby="cs-privacy-notice" />
           <label htmlFor="cs-privacy">{r.rich('privacyCheckbox', { link: (c) => <a href={`/${locale}/privacy`}>{c}</a> })}</label>
         </div>
+        <div className="check-field">
+          <input id="cs-marketing" name="marketing" type="checkbox" />
+          <label htmlFor="cs-marketing">{r('marketingCheckbox')}</label>
+        </div>
         <button type="submit" className="btn btn-burgundy btn-lg btn-block" disabled={pending}>
           {pending ? t('submitting') : t('continue')}
         </button>

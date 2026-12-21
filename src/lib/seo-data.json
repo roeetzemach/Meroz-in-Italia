@@ -1,6 +1,6 @@
 {
   "he": {
-    "status": "draft",
+    "status": "approved",
     "pages": {
       "home": {
         "path": "/he",
@@ -93,7 +93,7 @@
     }
   },
   "en": {
-    "status": "draft",
+    "status": "approved",
     "pages": {
       "home": {
         "path": "/en",

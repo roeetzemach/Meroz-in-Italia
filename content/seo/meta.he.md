@@ -1,4 +1,4 @@
-status: draft
+status: approved
 date: 2026-12-20
 language: he
 open questions: 5 - listed at the end of this file (2 for Roee, 2 for Roy, 1 for Claude Code)

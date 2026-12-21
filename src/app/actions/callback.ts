@@ -7,7 +7,7 @@ import { PRIVACY_POLICY_VERSION, validateCallback, type CallbackFieldError } fro
 export type CallbackState = {
   formError?: 'error' | 'rateLimit';
   fieldErrors?: Partial<Record<'name' | 'phone', CallbackFieldError>>;
-  values?: { name: string; phone: string; country: string; service: string };
+  values?: { name: string; phone: string; country: string; service: string; preferredTime: string };
 };
 
 // Test runs set CALLBACK_DRY_RUN=1 so a valid submission does not write to the
@@ -21,6 +21,7 @@ export async function submitCallback(_prev: CallbackState, formData: FormData): 
     phone: String(formData.get('phone') ?? ''),
     country: String(formData.get('country') ?? 'IL'),
     service: String(formData.get('service') ?? 'not_sure'),
+    preferredTime: String(formData.get('preferredTime') ?? 'any'),
   };
 
   // Honeypot: a field people never see. A bot that fills it gets the normal thank-you page.
@@ -36,6 +37,7 @@ export async function submitCallback(_prev: CallbackState, formData: FormData): 
         name: result.value.name,
         phone: result.value.phone,
         service: result.value.service,
+        preferred_time: result.value.preferredTime,
         locale,
         privacy_policy_version: PRIVACY_POLICY_VERSION,
       });

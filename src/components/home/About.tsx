@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import SectionHead from './SectionHead';
 
@@ -6,9 +7,9 @@ export default async function About() {
   return (
     <section id="about" className="band band-white" aria-labelledby="about-title">
       <div className="container about">
-        {/* PLACEHOLDER: Roy's photo (Human queue H9). Blocks publishing to production. */}
-        <div className="about-photo" data-placeholder="roy-photo" role="img" aria-label={t('photoPlaceholder')}>
-          <span aria-hidden="true">{t('photoPlaceholder')}</span>
+        <div className="about-photo">
+          <Image src="/images/roy-meroz.jpg" alt={t('photoAlt')} width={1200} height={1600}
+            sizes="(max-width: 760px) 90vw, 420px" className="about-photo-img" />
         </div>
         <div className="about-text">
           <SectionHead num="04" eyebrow={t('eyebrow')} title={t('title')} id="about-title" align="start" />

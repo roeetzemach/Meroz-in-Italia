@@ -30,6 +30,6 @@ test.describe('call-back phone number with a country', () => {
 
   test('unknown or missing country falls back to Israel', () => {
     const r = validateCallback({ name: 'A', phone: '050-1234567', service: 'x', country: 'FR' });
-    expect(r).toEqual({ ok: true, value: { name: 'A', phone: '+972501234567', service: 'not_sure' } });
+    expect(r).toEqual({ ok: true, value: { name: 'A', phone: '+972501234567', service: 'not_sure', preferredTime: 'any' } });
   });
 });

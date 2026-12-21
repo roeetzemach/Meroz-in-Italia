@@ -1,4 +1,4 @@
-status: draft
+status: approved
 date: 2026-12-20
 language: en
 open questions: same list as content/ai-search/fact-sheet.he.md (8 for Roy Meroz, 1 for Roee)

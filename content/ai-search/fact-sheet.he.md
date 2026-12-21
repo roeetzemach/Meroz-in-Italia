@@ -1,4 +1,4 @@
-status: draft
+status: approved
 date: 2026-12-20
 language: he
 open questions: 8 for Roy Meroz, 1 for Roee - listed at the end of this file

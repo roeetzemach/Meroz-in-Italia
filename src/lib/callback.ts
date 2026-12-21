@@ -11,7 +11,10 @@ export const PHONE_COUNTRIES = ['IL', 'IT', 'US'] as const;
 export type PhoneCountry = (typeof PHONE_COUNTRIES)[number];
 export const PHONE_DIAL: Record<PhoneCountry, string> = { IL: '972', IT: '39', US: '1' };
 
-export type CallbackInput = { name: string; phone: string; service: CallbackService };
+export const PREFERRED_TIMES = ['any', 'morning', 'afternoon', 'evening'] as const;
+export type PreferredTime = (typeof PREFERRED_TIMES)[number];
+
+export type CallbackInput = { name: string; phone: string; service: CallbackService; preferredTime: PreferredTime };
 export type CallbackFieldError = 'nameRequired' | 'phoneRequired' | 'phoneInvalid';
 export type CallbackValidation =
   | { ok: true; value: CallbackInput }
@@ -45,13 +48,16 @@ export function internationalPhone(raw: string, country: PhoneCountry): string |
   return /^[0-9]{6,11}$/.test(p) ? `+39${p}` : null;
 }
 
-export function validateCallback(fields: { name?: unknown; phone?: unknown; service?: unknown; country?: unknown }): CallbackValidation {
+export function validateCallback(fields: { name?: unknown; phone?: unknown; service?: unknown; country?: unknown; preferredTime?: unknown }): CallbackValidation {
   const name = typeof fields.name === 'string' ? fields.name.trim().replace(/\s+/g, ' ') : '';
   const rawPhone = typeof fields.phone === 'string' ? fields.phone : '';
   const country = (PHONE_COUNTRIES as readonly string[]).includes(String(fields.country))
     ? (fields.country as PhoneCountry)
     : 'IL';
   const phone = internationalPhone(rawPhone, country);
+  const preferredTime = (PREFERRED_TIMES as readonly string[]).includes(String(fields.preferredTime))
+    ? (fields.preferredTime as PreferredTime)
+    : 'any';
   const service = (CALLBACK_SERVICES as readonly string[]).includes(String(fields.service))
     ? (fields.service as CallbackService)
     : 'not_sure';
@@ -62,5 +68,5 @@ export function validateCallback(fields: { name?: unknown; phone?: unknown; serv
   else if (!phone) errors.phone = 'phoneInvalid';
 
   if (Object.keys(errors).length) return { ok: false, errors };
-  return { ok: true, value: { name: name.slice(0, 100), phone: phone as string, service } };
+  return { ok: true, value: { name: name.slice(0, 100), phone: phone as string, service, preferredTime } };
 }

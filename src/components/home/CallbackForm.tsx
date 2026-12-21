@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { submitCallback, type CallbackState } from '@/app/actions/callback';
 import { whatsappLink } from '@/lib/contact';
-import { PHONE_COUNTRIES, PHONE_DIAL } from '@/lib/callback';
+import { PHONE_COUNTRIES, PHONE_DIAL, PREFERRED_TIMES } from '@/lib/callback';
 
 type Props = { locale: string; services: { id: string; title: string }[] };
 
@@ -66,6 +66,13 @@ export default function CallbackForm({ locale, services }: Props) {
         <select key={`s-${v?.service ?? 'not_sure'}`} id="cb-service" name="service" defaultValue={v?.service ?? 'not_sure'}>
           {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
           <option value="not_sure">{t('notSure')}</option>
+        </select>
+      </div>
+
+      <div className="field">
+        <label htmlFor="cb-time">{t('timeLabel')}</label>
+        <select key={`t-${v?.preferredTime ?? 'any'}`} id="cb-time" name="preferredTime" defaultValue={v?.preferredTime ?? 'any'}>
+          {PREFERRED_TIMES.map((p) => <option key={p} value={p}>{t(`times.${p}`)}</option>)}
         </select>
       </div>
 

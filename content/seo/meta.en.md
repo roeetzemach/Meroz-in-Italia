@@ -1,4 +1,4 @@
-status: draft
+status: approved
 date: 2026-12-20
 language: en
 open questions: 5 - the same list as in content/seo/meta.he.md, section "Open questions"
