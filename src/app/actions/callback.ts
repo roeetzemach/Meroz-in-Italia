@@ -7,7 +7,7 @@ import { PRIVACY_POLICY_VERSION, validateCallback, type CallbackFieldError } fro
 export type CallbackState = {
   formError?: 'error' | 'rateLimit';
   fieldErrors?: Partial<Record<'name' | 'phone', CallbackFieldError>>;
-  values?: { name: string; phone: string; service: string };
+  values?: { name: string; phone: string; country: string; service: string };
 };
 
 // Test runs set CALLBACK_DRY_RUN=1 so a valid submission does not write to the
@@ -19,6 +19,7 @@ export async function submitCallback(_prev: CallbackState, formData: FormData): 
   const values = {
     name: String(formData.get('name') ?? ''),
     phone: String(formData.get('phone') ?? ''),
+    country: String(formData.get('country') ?? 'IL'),
     service: String(formData.get('service') ?? 'not_sure'),
   };
 

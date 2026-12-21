@@ -265,9 +265,15 @@
       "nameLabel": "Name",
       "nameRequired": "We're missing a name. Tell us what to call you.",
       "phoneLabel": "Phone",
-      "phoneHelp": "Roy gets in touch by WhatsApp or phone. For a number outside Israel, add the country code.",
+      "countryLabel": "Country code",
+      "countries": {
+        "IL": "Israel",
+        "IT": "Italy",
+        "US": "USA"
+      },
+      "phoneHelp": "Roy gets in touch by WhatsApp or phone. Number from another country? Type it with + and the country code.",
       "phoneRequired": "We're missing a phone number. Roy needs it to get back to you.",
-      "phoneInvalid": "That number looks incomplete. Check the digits, and add a country code if it isn't an Israeli number.",
+      "phoneInvalid": "That number looks incomplete. Check the digits and the country you picked.",
       "serviceLabel": "What are you interested in?",
       "notSure": "Not sure yet",
       "privacyNotice": "We will use your name and phone number only to get back to you about the service you chose. You do not have to provide them, but without them we cannot call you back. Your details are kept by Roy Meroz (Meroz in Italia) and his infrastructure providers, some of them outside Israel. To see, correct or delete them: info@merozinitalia.com. By tapping \"Call me back\" you accept the <link>Privacy Policy</link>.",

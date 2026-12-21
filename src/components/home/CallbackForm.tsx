@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { submitCallback, type CallbackState } from '@/app/actions/callback';
 import { whatsappLink } from '@/lib/contact';
+import { PHONE_COUNTRIES, PHONE_DIAL } from '@/lib/callback';
 
 type Props = { locale: string; services: { id: string; title: string }[] };
 
@@ -14,6 +15,8 @@ export default function CallbackForm({ locale, services }: Props) {
   const [state, action, pending] = useActionState<CallbackState, FormData>(submitCallback, {});
   const v = state.values;
   const fe = state.fieldErrors ?? {};
+  // React resets a form after its action runs; a select only takes a new defaultValue
+  // when it remounts, hence the keys below, so a picked value survives a field error.
 
   return (
     <form action={action} noValidate className="callback-form" aria-labelledby="callback-title">
@@ -42,16 +45,25 @@ export default function CallbackForm({ locale, services }: Props) {
 
       <div className="field">
         <label htmlFor="cb-phone">{t('phoneLabel')}</label>
-        <input id="cb-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" defaultValue={v?.phone}
-          aria-invalid={fe.phone ? true : undefined}
-          aria-describedby={fe.phone ? 'cb-phone-err cb-phone-help' : 'cb-phone-help'} maxLength={25} />
+        {/* Country code first, then the number: always left to right, as numbers are written. */}
+        <div className="phone-row" dir="ltr">
+          <label htmlFor="cb-country" className="sr-only">{t('countryLabel')}</label>
+          <select key={`c-${v?.country ?? 'IL'}`} id="cb-country" name="country" defaultValue={v?.country ?? 'IL'} className="phone-country">
+            {PHONE_COUNTRIES.map((c) => (
+              <option key={c} value={c}>{`${t(`countries.${c}`)} \u2066+${PHONE_DIAL[c]}\u2069`}</option>
+            ))}
+          </select>
+          <input id="cb-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={v?.phone}
+            aria-invalid={fe.phone ? true : undefined}
+            aria-describedby={fe.phone ? 'cb-phone-err cb-phone-help' : 'cb-phone-help'} maxLength={25} />
+        </div>
         <p id="cb-phone-help" className="field-help">{t('phoneHelp')}</p>
         {fe.phone ? <p id="cb-phone-err" className="field-error">{t(fe.phone)}</p> : null}
       </div>
 
       <div className="field">
         <label htmlFor="cb-service">{t('serviceLabel')}</label>
-        <select id="cb-service" name="service" defaultValue={v?.service ?? 'not_sure'}>
+        <select key={`s-${v?.service ?? 'not_sure'}`} id="cb-service" name="service" defaultValue={v?.service ?? 'not_sure'}>
           {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
           <option value="not_sure">{t('notSure')}</option>
         </select>

@@ -187,6 +187,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H22 | Roee | CLOSED 2026-12-20. Roee consented, but the agent's own safety rules forbid it to create an account with a password or type a password into the live auth system, even with consent. Instead the real-email runs (sign-up confirm, password reset to new password) go into the G1 report's "מה לבדוק" list for Roee to click; automated tests keep the email step as a dry run | none | G1 report |
 | H23 | Roee + Roy | Approve the business descriptions in `content/ai-search/fact-sheet.*.md` (task 13) and answer its open questions 1-4 (city, year moved, studying medicine), so the file becomes `reviewed`. Default: the one-sentence version is built and shown on the preview; it has no brackets. It cannot go to production while the file is `draft` | ships the footer text and JSON-LD | before G1 merge |
 | H24 | Roee | content/seo (task 10) is `draft`. Its open questions: (1) homepage heading "הטיול לאיטליה" to "הטיול לטוסקנה" - default: keep the approved mockup wording; (2) approve the URL structure - default: as built (/he, /en, /he/reviews, legal pages); (4, Roy) Tuscany only in titles - default: yes. The file must reach `reviewed` before production | titles and share text in production | before G1 merge |
+| H25 | Roy | Zoom recordings (Roee, 21 Dec: transcript and notes only, video deleted within a week). Still open: which tool makes the transcript (Zoom's own or another service), and how long transcripts and notes are kept | Zoom's own transcript; notes kept as long as the rest of the client file | Privacy policy text (H8) |
 | H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
 
 ## Decisions
@@ -331,8 +332,30 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   call-back table grants and trigger (SQL untested: no database access, H1),
   e-mail link, dead CSS. The real-Supabase login test runs only with LIVE_AUTH=1.
   404 without JavaScript stays a known gap (Next 16 error shell).
+- 2026-12-21 (Roee, G1 feedback): call-back phone gets a country picker, Israel
+  (default), Italy, USA. A number typed with + or 00 is taken as is, so other
+  countries still work. Stored as +972..., +39..., +1... (no schema change).
+- 2026-12-21 (agent): country picker texts (label, help, error) are agent-written,
+  not reviewed; they depart from content/microcopy forms.phone.help/invalid,
+  which still say "add a country code". Registration keeps its single field.
+- 2026-12-21 (Roee, G1 feedback): service cards on wide screens: full planning in
+  the middle, consultation on the left (Hebrew). English mirrors it (consultation
+  on the right). Phones, screen readers and crawlers keep the page order: full
+  planning first, then consultation, then existing trip.
+- 2026-12-21 (agent): fixed in passing: the "what interests you" choice reset to
+  "not sure" after a field error; it is now kept, like the name.
 
 ## Content problems for the parallel chats and Roy
+
+- NEW BUSINESS FACT from Roee, 2026-12-21, for the legal chat: Zoom calls are
+  recorded only to make a transcript and notes; the video file is deleted within
+  a week at most. This answers `content/legal/privacy-notes.md` question 3 and
+  replaces the bracketed placeholder in `content/legal/privacy.{he,en}.md`
+  ("When you book a meeting"), plus the Zoom row of the data table and the
+  retention list. The texts should say: clients are told before recording, what
+  is kept (transcript and notes) and for how long (H25). Not changed by the agent
+  (content/ is input only); the privacy page shows the old placeholder until the
+  legal chat updates the file.
 
 - `content/emails/*` end every client email with `https://wa.me/972544614060`
   (Israeli number); the site uses the Italian number (H18). Same question as
@@ -353,6 +376,8 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 
 Newest first. Two or three lines per session: what was done, what is next.
 
+- 2026-12-21, fourteenth run: G1 feedback from Roee: phone country picker,
+  service card order, recording fact passed to the legal chat. 426 tests green.
 - 2026-12-20, thirteenth run: legal review, independent review and fixes, Google
   consent screen, agent walkthrough, milestone QA, G1 report. 402 tests green.
 - 2026-12-20, twelfth run: full-text test, JSON-LD, agent form checks,

@@ -321,6 +321,8 @@ Build
       `business_config` so a later move to עוסק מורשה is configuration.
 - [ ] Cal.com embed, unlocked after payment: first planning meeting, consultation,
       advisory review. Free discovery call event available without payment.
+      Booking page and confirmation say the call is recorded for a transcript and
+      notes only, video deleted within a week (Roee, 2026-12-21).
 - [ ] Emails through Resend (needs H10): payment confirmation and booking
       confirmation to the client, in the client's language. Notification to Roy
       on new registration, payment and booking.

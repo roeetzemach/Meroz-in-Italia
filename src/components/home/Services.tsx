@@ -14,7 +14,7 @@ export default async function Services({ locale }: { locale: string }) {
         <SectionHead num="02" eyebrow={t('eyebrow')} title={t('title')} intro={t('intro')} id="services-title" />
         <div className="services-grid">
           {items.map((s, i) => (
-            <article key={s.id} className={`service-card${i === 0 ? ' service-card-featured' : ''}`} aria-labelledby={`svc-${s.id}`}>
+            <article key={s.id} data-service={s.id} className={`service-card${i === 0 ? ' service-card-featured' : ''}`} aria-labelledby={`svc-${s.id}`}>
               <span className="service-badge">{s.badge}</span>
               <h3 id={`svc-${s.id}`} className="service-title">{s.title}</h3>
               <p className="service-desc">{s.desc}</p>

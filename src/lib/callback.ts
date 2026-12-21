@@ -6,6 +6,11 @@ export type CallbackService = (typeof CALLBACK_SERVICES)[number];
 // The privacy notice shown with the form. Bump when the notice or the policy changes.
 export const PRIVACY_POLICY_VERSION = '2026-12-17-draft';
 
+// Country picker next to the phone field (Roee, G1 feedback 2026-12-21): Israel first and default.
+export const PHONE_COUNTRIES = ['IL', 'IT', 'US'] as const;
+export type PhoneCountry = (typeof PHONE_COUNTRIES)[number];
+export const PHONE_DIAL: Record<PhoneCountry, string> = { IL: '972', IT: '39', US: '1' };
+
 export type CallbackInput = { name: string; phone: string; service: CallbackService };
 export type CallbackFieldError = 'nameRequired' | 'phoneRequired' | 'phoneInvalid';
 export type CallbackValidation =
@@ -18,10 +23,35 @@ export function normalizePhone(raw: string): string {
   return p;
 }
 
-export function validateCallback(fields: { name?: unknown; phone?: unknown; service?: unknown }): CallbackValidation {
+/**
+ * The number in international form (+972501234567), or null if it cannot be one.
+ * A number typed with + or 00 is taken as is, whatever country is picked, so a
+ * visitor from another country can still leave a number.
+ */
+export function internationalPhone(raw: string, country: PhoneCountry): string | null {
+  const p = normalizePhone(raw);
+  if (p.startsWith('+')) return /^\+[0-9]{8,15}$/.test(p) ? p : null;
+  if (!/^[0-9]+$/.test(p)) return null;
+  if (country === 'IL') {
+    const n = p.startsWith('972') && p.length >= 11 ? p.slice(3) : p;
+    const local = n.replace(/^0/, '');
+    return /^[0-9]{8,9}$/.test(local) ? `+972${local}` : null;
+  }
+  if (country === 'US') {
+    const local = p.length === 11 && p.startsWith('1') ? p.slice(1) : p;
+    return /^[2-9][0-9]{9}$/.test(local) ? `+1${local}` : null;
+  }
+  // Italy keeps its leading 0 on landlines; mobiles start with 3.
+  return /^[0-9]{6,11}$/.test(p) ? `+39${p}` : null;
+}
+
+export function validateCallback(fields: { name?: unknown; phone?: unknown; service?: unknown; country?: unknown }): CallbackValidation {
   const name = typeof fields.name === 'string' ? fields.name.trim().replace(/\s+/g, ' ') : '';
   const rawPhone = typeof fields.phone === 'string' ? fields.phone : '';
-  const phone = normalizePhone(rawPhone);
+  const country = (PHONE_COUNTRIES as readonly string[]).includes(String(fields.country))
+    ? (fields.country as PhoneCountry)
+    : 'IL';
+  const phone = internationalPhone(rawPhone, country);
   const service = (CALLBACK_SERVICES as readonly string[]).includes(String(fields.service))
     ? (fields.service as CallbackService)
     : 'not_sure';
@@ -29,8 +59,8 @@ export function validateCallback(fields: { name?: unknown; phone?: unknown; serv
   const errors: Partial<Record<'name' | 'phone', CallbackFieldError>> = {};
   if (!name) errors.name = 'nameRequired';
   if (!rawPhone.trim()) errors.phone = 'phoneRequired';
-  else if (!/^\+?[0-9]{9,15}$/.test(phone)) errors.phone = 'phoneInvalid';
+  else if (!phone) errors.phone = 'phoneInvalid';
 
   if (Object.keys(errors).length) return { ok: false, errors };
-  return { ok: true, value: { name: name.slice(0, 100), phone, service } };
+  return { ok: true, value: { name: name.slice(0, 100), phone: phone as string, service } };
 }
