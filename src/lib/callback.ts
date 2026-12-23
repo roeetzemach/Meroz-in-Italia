@@ -4,7 +4,7 @@ export const CALLBACK_SERVICES = ['full_planning', 'consultation', 'existing_tri
 export type CallbackService = (typeof CALLBACK_SERVICES)[number];
 
 // The privacy notice shown with the form. Bump when the notice or the policy changes.
-export const PRIVACY_POLICY_VERSION = '2026-12-17-draft';
+export const PRIVACY_POLICY_VERSION = '2026-12-23';
 
 // Country picker next to the phone field (Roee, G1 feedback 2026-12-21): Israel first and default.
 export const PHONE_COUNTRIES = ['IL', 'IT', 'US'] as const;

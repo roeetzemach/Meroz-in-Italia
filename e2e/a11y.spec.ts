@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 // axe on every page a visitor can reach: no serious or critical violations
 // (QA.md section 2). Runs WCAG 2.0/2.1/2.2 A and AA rules.
 const PAGES = [
-  '', '/reviews', '/privacy', '/terms', '/accessibility', '/callback/thanks',
+  '', '/reviews', '/privacy', '/terms', '/accessibility', '/callback/thanks', '/cancel', '/cancel/sent',
   '/auth/login', '/auth/register', '/auth/register?service=full_planning',
   '/auth/forgot-password', '/auth/reset-password', '/auth/confirm?token_hash=x&type=email',
   '/no-such-page',

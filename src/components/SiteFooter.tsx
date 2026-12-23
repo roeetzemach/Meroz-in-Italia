@@ -6,6 +6,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
   const nav = await getTranslations('home.header.nav');
   const contact = await getTranslations('home.contact');
   const legal = await getTranslations('legal.docs');
+  const cancel = await getTranslations('cancel');
   const biz = await getTranslations('business');
   const year = new Date().getFullYear();
 
@@ -35,6 +36,8 @@ export default async function SiteFooter({ locale }: { locale: string }) {
             <a href={`/${locale}/privacy`}>{legal('privacy')}</a>
             <a href={`/${locale}/terms`}>{legal('terms')}</a>
             <a href={`/${locale}/accessibility`}>{legal('accessibility')}</a>
+            {/* Required on the site: Consumer Protection Law s.14ט. */}
+            <a href={`/${locale}/cancel`}>{cancel('link')}</a>
           </nav>
         </div>
         <p className="footer-copy">{t('copyright', { year })}</p>

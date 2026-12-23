@@ -22,8 +22,8 @@ export function legalMetadata(legal: LegalDoc) {
   return async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
     const doc = load(locale, legal);
-    // A text that is not approved must not be indexed as the business's legal terms.
-    return seoMetadata(locale, legal, { path: `/${legal}`, noindex: doc.status !== 'approved' });
+    // A text that is not final must not be indexed as the business's legal terms.
+    return seoMetadata(locale, legal, { path: `/${legal}`, noindex: !doc.final });
   };
 }
 
@@ -74,7 +74,7 @@ export function legalPage(legal: LegalDoc) {
             <p className="legal-meta">
               {doc.updated ? <><LegalInline text={doc.updated} /> · </> : null}{t('business')}
             </p>
-            {doc.status !== 'approved' ? (
+            {!doc.final ? (
               <p className="legal-draft" role="note" data-placeholder="legal-draft">
                 <strong>{t('draftTitle')}</strong> {t('draftBody')}
               </p>

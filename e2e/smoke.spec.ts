@@ -32,14 +32,19 @@ for (const locale of locales) {
       await expect(page.locator('html')).toHaveAttribute('lang', other);
     });
 
-    test('service CTAs go to register with the service', async ({ page }) => {
-      await page.goto(`/${locale}`);
+    test('service CTAs open the call-back form with the service chosen', async ({ page }) => {
       for (const s of services) {
-        await expect(page.locator(`a[href="/${locale}/auth/register?service=${s}"]`)).toHaveCount(1);
+        await page.goto(`/${locale}`);
+        const cta = page.locator(`.service-card[data-service="${s}"] a[href="#callback"]`);
+        await expect(cta).toHaveCount(1);
+        await cta.click();
+        await expect(page).toHaveURL(new RegExp(`/${locale}#callback$`));
+        await expect(page.locator('#cb-service')).toHaveValue(s);
+        await expect(page.locator('#callback-title')).toBeInViewport();
+        // The sticky header must not cover the form's title.
+        await expect.poll(() => page.evaluate(() =>
+          document.querySelector('#callback-title')!.getBoundingClientRect().top - document.querySelector('header')!.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
       }
-      await page.locator(`a[href="/${locale}/auth/register?service=consultation"]`).click();
-      await expect(page).toHaveURL(new RegExp(`/${locale}/auth/register\\?service=consultation`));
-      await expect(page.locator('input[type="email"]')).toBeVisible();
     });
 
     test('WhatsApp CTAs point to wa.me', async ({ page }) => {

@@ -1,11 +1,10 @@
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import SectionHead from './SectionHead';
 import { CheckIcon } from './icons';
 
 type Item = { id: string; badge: string; title: string; desc: string; includes: string[]; payment: string; cta: string };
 
-export default async function Services({ locale }: { locale: string }) {
+export default async function Services() {
   const t = await getTranslations('home.services');
   const items = t.raw('items') as Item[];
   return (
@@ -24,9 +23,10 @@ export default async function Services({ locale }: { locale: string }) {
                 ))}
               </ul>
               <p className="service-payment"><strong>{t('paymentLabel')}</strong> {s.payment}</p>
-              <Link href={`/${locale}/auth/register?service=${s.id}`} className={`btn btn-block ${i === 0 ? 'btn-cream' : 'btn-burgundy'}`}>
+              {/* Every service starts with a free phone call (Roee, 2026-12-21). The form picks up the service. */}
+              <a href="#callback" data-callback-service={s.id} className={`btn btn-block ${i === 0 ? 'btn-cream' : 'btn-burgundy'}`}>
                 {s.cta}
-              </Link>
+              </a>
             </article>
           ))}
         </div>

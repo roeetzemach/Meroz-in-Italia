@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { fillBusiness, loadLegal, parseLegal } from '../src/lib/legal';
 
 const docs = ['privacy', 'terms', 'accessibility'] as const;
 
@@ -25,11 +26,13 @@ for (const locale of ['he', 'en'] as const) {
       expect(html).not.toMatch(/open questions:|שאלות פתוחות|Notes for the builder|הערות לבונה|status: draft/i);
     });
 
-    test(`${locale}/${doc}: draft is marked, not indexed, placeholders are highlighted`, async ({ page }) => {
+    test(`${locale}/${doc}: a text with a missing detail is marked and not indexed, a complete one is not`, async ({ page }) => {
       await page.goto(`/${locale}/${doc}`);
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('[data-placeholder="legal-draft"]')).toBeVisible();
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      const final = loadLegal(doc, locale).final;
+      await expect(page.locator('[data-placeholder="legal-draft"]')).toHaveCount(final ? 0 : 1);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', final ? /^index/ : /noindex/);
+      await expect(page.locator('.legal-article mark.placeholder')).toHaveCount(loadLegal(doc, locale).placeholders);
       await expect(page.locator(`.legal-tabs a[aria-current="page"][href="/${locale}/${doc}"]`)).toHaveCount(1);
       // Every square-bracket placeholder sits in a <mark>, none is loose text.
       const loose = await page.locator('.legal-article').evaluate((el) => {
@@ -56,6 +59,25 @@ for (const locale of ['he', 'en'] as const) {
     await expect(page.locator('h1')).toBeVisible();
   });
 }
+
+for (const locale of ['he', 'en'] as const) {
+  for (const doc of docs) {
+    test(`${locale}/${doc}: only the business details are missing, and filling them makes it final`, () => {
+      const raw = readFileSync(`content/legal/${doc}.${locale}.md`, 'utf8');
+      const full = { dealerNumber: '000000000', addressIsrael: { he: 'x', en: 'x' }, addressItaly: { he: 'y', en: 'y' } };
+      const filled = parseLegal(fillBusiness(raw, locale, full));
+      expect(filled.placeholders).toBe(0);
+      expect(filled.final).toBe(true);
+      const empty = { dealerNumber: null, addressIsrael: { he: null, en: null }, addressItaly: { he: null, en: null } };
+      expect(parseLegal(fillBusiness(raw, locale, empty)).final).toBe(doc === 'accessibility');
+      expect(raw).not.toMatch(/\[[^\]]+\](?!\()/);
+    });
+  }
+}
+
+test('a text that nobody released stays a draft', () => {
+  expect(parseLegal('status: draft\n\n# T\n\ntext').final).toBe(false);
+});
 
 test('an unknown page under a locale is a 404 (legal route)', async ({ request }) => {
   expect((await request.get('/he/no-such-page')).status()).toBe(404);

@@ -37,7 +37,7 @@ export default async function HomePage({ params }: Props) {
       <main id="main">
         <Hero />
         <WhyUs />
-        <Services locale={locale} />
+        <Services />
         <HowItWorks />
         <About />
         <Reviews locale={locale} />

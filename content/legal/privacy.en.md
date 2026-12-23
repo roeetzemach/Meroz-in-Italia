@@ -1,13 +1,11 @@
-status: draft - for lawyer review
-date: 2026-12-21
+status: owner-approved
+date: 2026-12-23
 language: en
-open questions: yes - listed in content/legal/privacy-notes.md, section "Open questions"
-
-> Draft - not yet approved by a qualified professional. Do not publish before approval. Square brackets mark a detail that is missing or awaiting confirmation.
+note: Roee Tzemach decided on 2026-12-23 not to wait for a lawyer. No professional has reviewed this text. Tokens in double braces are filled from content/legal/business.json. Retention periods are Claude's defaults, not confirmed by Roy Meroz.
 
 # Privacy Policy
 
-Last updated: [publication date]
+Last updated: 23 December 2026
 
 This policy explains what information we collect on merozinitalia.com and while working with you. It explains why we collect it, on what legal basis, where it is kept and what your rights are. We have kept it plain. If anything is unclear, write to us.
 
@@ -22,7 +20,7 @@ This policy explains what information we collect on merozinitalia.com and while 
 
 ## 1. Who is responsible for your information
 
-The site and the service are run by Roy Meroz, an Israeli exempt dealer (osek patur) no. [dealer number], trading as Meroz in Italia [registered business name, if different]. Roy is responsible for your information (the controller under the GDPR, and the database controller under Israeli law). In this policy, "we" means Roy and his business.
+The site and the service are run by Roy Meroz, an Israeli exempt dealer (osek patur) no. {{dealerNumber}}, trading as Meroz in Italia. Roy is responsible for your information (the controller under the GDPR, and the database controller under Israeli law). In this policy, "we" means Roy and his business.
 
 Roy lives and works in Tuscany, Italy. So the EU General Data Protection Regulation (GDPR) and the Italian Privacy Code apply to your information. The Israeli Privacy Protection Law applies too. We wrote this policy to meet all of them.
 
@@ -30,8 +28,8 @@ Contact for privacy matters:
 
 - Email: info@merozinitalia.com
 - WhatsApp and phone (Italy): +39 3517231156
-- Address in Italy: [address in Italy]
-- Address in Israel: [address in Israel]
+- Address in Italy: {{addressItaly}}
+- Address in Israel: {{addressIsrael}}
 
 ## 2. What we collect, why, and on what legal basis
 
@@ -55,6 +53,12 @@ Every use of your information has a legal basis under Article 6 of the GDPR. The
 - **Purpose:** only to get back to you, by phone or WhatsApp, about the service you chose. We do not use these details for anything else.
 - **Legal basis:** steps you asked for before a contract (Article 6(1)(b)).
 
+### A request to cancel a transaction
+
+- **The information:** your name, the email address or phone number you ordered with, the service, and any note you added.
+- **Purpose:** to find the order, handle the cancellation and refund you when a refund is due.
+- **Legal basis:** a duty the law places on us (Article 6(1)(c)).
+
 ### Booking a call
 
 - **The information:** your name, email address, the time you picked and any note you added.
@@ -65,8 +69,8 @@ Every use of your information has a legal basis under Article 6 of the GDPR. The
 
 - **The information:** your image, your voice and what is said on the call. If the call is recorded, also the video file and the transcript and notes made from it.
 - **Purpose:** to provide the service. Roy records a call only to produce a transcript and notes for planning your trip.
-- **How it works:** calls take place on Zoom. Before a recording starts, Roy tells you that he is recording. The video file is deleted within 7 days at most. The transcript and notes are kept in your client file [how long - to be confirmed, H25].
-- **Legal basis:** the call itself: performing a contract (Article 6(1)(b)). The recording: [your consent (Article 6(1)(a)) or our legitimate interest in planning the trip from what was said on the call (Article 6(1)(f)) - for the legal professional to decide].
+- **How it works:** calls take place on Zoom. Before a recording starts, Roy tells you that he is recording and asks for your consent. If you do not agree, the call goes ahead without a recording. The video file is deleted within 7 days at most. The transcript and notes are kept in your client file, for the time stated in section 6.
+- **Legal basis:** the call itself: performing a contract (Article 6(1)(b)). The recording: your consent (Article 6(1)(a)).
 
 ### The pre-call questionnaire
 
@@ -119,18 +123,18 @@ We do not sell your information or share it for advertising. The providers in th
 
 | Provider | Role | Where the data is stored |
 | --- | --- | --- |
-| Supabase | Database and account sign-in | [storage region - to be confirmed] |
-| Vercel | Website hosting | [to be confirmed] |
-| Cloudflare | Domain management | [to be confirmed, including whether site traffic passes through it] |
+| Supabase | Database and account sign-in | Ireland, in the European Union |
+| Vercel | Website hosting | United States, and servers in other countries |
+| Cloudflare | Domain management | Site traffic does not pass through it |
 | Resend | Emails sent by the site | United States |
 | Grow | Payment processing | Israel |
 | morning (Green Invoice Ltd.) | Receipts | Israel |
-| Cal.com | Call scheduling | [to be confirmed] |
-| Google | Google sign-in, calendar and the business mailboxes | [to be confirmed] |
+| Cal.com | Call scheduling | United States |
+| Google | Google sign-in, calendar and the business mailboxes | United States, and servers in other countries |
 | Zoom | Video calls | United States |
-| WhatsApp, owned by Meta | Messages | [to be confirmed] |
+| WhatsApp, owned by Meta | Messages | United States, and servers in other countries |
 
-**Who has access on our side.** Roy, [his team members] and the person who operates the site for him, and only as far as the service requires.
+**Who has access on our side.** Roy, anyone working with him on your trip and the person who operates the site for him, and only as far as the service requires.
 
 **Authorities.** We will hand information to a competent authority only if the law requires it.
 
@@ -139,7 +143,7 @@ We do not sell your information or share it for advertising. The providers in th
 Roy works from Italy, so your information reaches him there. Some providers store information outside the European Union.
 
 - **Israel:** the European Commission has decided that Israel protects personal data to an adequate level. The decision was renewed on 15 January 2024. So information may go to Israel without extra safeguards.
-- **United States:** information goes to a US provider only with a suitable safeguard. The safeguard is the provider's certification under the EU-US Data Privacy Framework, or standard contractual clauses approved by the European Commission. [Which safeguard applies to each provider - to be confirmed.]
+- **United States:** information goes to a US provider only with a suitable safeguard. The safeguard is the provider's certification under the EU-US Data Privacy Framework, or standard contractual clauses approved by the European Commission. Write to us and we will tell you which safeguard applies to each provider.
 - **From the Israeli side:** information leaves Israel for Italy and for providers in other countries. When you register, you agree to your information being kept with providers outside Israel as well.
 
 You can ask us for a copy of the safeguards. Write to info@merozinitalia.com.
@@ -149,13 +153,14 @@ You can ask us for a copy of the safeguards. Write to info@merozinitalia.com.
 We keep information only for as long as it is needed for the purpose it was collected for, or for as long as the law requires.
 
 - **An account that was not completed:** an account where you did not accept the Privacy Policy, or did not verify your email address, is deleted automatically after 7 days.
-- **Your account and client file:** while the account is active. An account with no order is deleted after [24 months] of inactivity. Questionnaires, itineraries and correspondence are kept for [3 years] after the service ends.
-- **A call-back request:** a request that did not lead to an order is deleted after [12 months].
+- **Your account and client file:** while the account is active. An account with no order is deleted after 24 months of inactivity. Questionnaires, itineraries and correspondence are kept for 3 years after the service ends.
+- **A call-back request:** a request that did not lead to an order is deleted after 12 months.
+- **Requests to cancel a transaction:** 7 years, together with the payment documents.
 - **Payments and receipts:** 7 years, as tax law requires.
 - **Video recordings:** 7 days at most.
-- **Call transcripts and notes:** in your client file [how long - to be confirmed, H25].
+- **Call transcripts and notes:** 3 years after the service ends, with the rest of your client file.
 - **Consent to updates:** until you withdraw it. After that we keep only a record of when you gave and withdrew consent.
-- **Server logs:** [for the period each provider sets - to be confirmed].
+- **Server logs:** for the period each infrastructure provider sets, and no longer than security and fault-finding require.
 
 After that, the information is deleted or kept in a form that cannot identify you.
 
@@ -171,7 +176,7 @@ You can block or delete cookies in your browser settings. Without the sign-in co
 
 ## 8. Security
 
-Traffic to and from the site is encrypted. Access to information is limited to those who need it to provide the service, and is protected by a password [and two-step verification]. No system is completely secure. If a security incident affects your information, we will report it to the authority as the law requires. If it puts you at real risk, we will tell you too.
+Traffic to and from the site is encrypted. Access to information is limited to those who need it to provide the service, and is protected by a password. No system is completely secure. If a security incident affects your information, we will report it to the authority as the law requires. If it puts you at real risk, we will tell you too.
 
 ## 9. Your rights
 
@@ -214,4 +219,4 @@ If we change this policy, we will publish the updated version and its date here.
 
 ## 15. Language and law
 
-This policy is published in Hebrew and in English. If the two differ, the Hebrew version prevails. The GDPR, the Italian Privacy Code and the Israeli Privacy Protection Law apply to your information. If they give you different protections, you get the wider one. [For the legal professional to confirm]
+This policy is published in Hebrew and in English. If the two differ, the Hebrew version prevails. The GDPR, the Italian Privacy Code and the Israeli Privacy Protection Law apply to your information. If they give you different protections, you get the wider one.

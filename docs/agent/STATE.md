@@ -3,9 +3,18 @@
 The only live file. Update it at the end of every loop iteration.
 A session that remembers nothing must be able to continue from this file alone.
 
-Last updated: 2026-12-20 (first loop session, G0)
+Last updated: 2026-12-23 (seventeenth run, from a claude.ai chat)
 
 ## Position
+
+- 2026-12-23 (Roee, claude.ai chat): "build the site without waiting for a lawyer's
+  approval, fill in what you can". H8 no longer blocks. Done on this branch: legal
+  texts completed (he, en), homepage moved to the free-call-first payment flow,
+  `/[locale]/cancel`, call-back form no longer wider than a phone screen.
+- What still blocks the G1 merge: H11 (three business details, one file:
+  `content/legal/business.json`) and Roee's go-ahead for the push. At the merge,
+  apply migration 20261223120000 (cancellation_requests) first.
+- The lines below about H8 and "lawyer approval" are history.
 
 - Current milestone: M1 - Trust. Branch `ms/1-trust` (from `ms/0-baseline`), pushed.
 - Done in M1: homepage rebuilt to the mockup (c8a5397), all amounts removed.
@@ -190,9 +199,9 @@ Report the whole queue at G0 and the open part at every gate.
 | H5 | Roy | Currency part RESOLVED 2026-12-21: ILS only. Still open: confirm the payment-method wording per service (BRIEF) and the checkout amounts for Consultation, Advisory and the add-ons | Mockup wording, old amounts as test values | M3 checkout |
 | H6 | Roy | Open the payment account under his עוסק פטור. In progress as of 17 Dec, per Roee | Build against the provider's test mode | Publishing M3 |
 | H7 | Roy | Cal.com account connected to his Google Calendar, weekly availability, Zoom or Meet. In progress as of 17 Dec, per Roee | Build with a test calendar | Publishing M3 |
-| H8 | Roee | Find a lawyer and send them content/legal/legal-research.he.md sections 5, 6 and 10 plus the four drafts (status "draft - for lawyer review"). Legal pages are not published before the lawyer approves | Drafts stay noindex with the draft banner | Publishing legal pages, G1 merge |
+| H8 | Roee | NOT A BLOCKER since 2026-12-23: Roee decided to build and publish without waiting for a lawyer. No professional has reviewed the texts. Two questions stay worth asking one: does Roy need cover for client money (Tourism Services Law s.12A) and a travel agency filing in Tuscany (L.R. 61/2024) | Texts are `owner-approved` | Nothing |
 | H9 | Roy | Photo DONE 2026-12-21 (public/images/roy-meroz.jpg). Still open for M2: service details, partner info, testimonials with consent | M2 waits | M2 |
-| H10 | Roee | Resend account and its DNS records in Cloudflare (the agent supplies the exact records) | Emails built and tested, not sending | Publishing M3 emails |
+| H10 | Roee | Resend account and its DNS records in Cloudflare (the agent supplies the exact records). NOTE 2026-12-23: until it exists Roy gets no notice of a call-back request or a cancellation notice; they only sit in the database | Emails built and tested, not sending | Publishing M3 emails; Roy knowing about a request |
 | H12 | Roee | RESOLVED 2026-12-21: signup, login and client-area screens approved as designed. Checkout and scheduling screens come in M3 | - | - |
 | H13 | Roee | Is the call-back form in the mockup in scope for M1? It needs a server action and a database change | Yes, build it | One M1 task |
 | H14 | Roee | Google Search Console: DONE 17 Dec 2026. `merozinitalia.com` is a verified Domain property (auto-verified through the DNS provider) under Roee's personal Google account. Do not remove the Google TXT record from Cloudflare DNS. Still open: add the site to Bing Webmaster Tools by importing it from Search Console, and add the business account as a second owner | Sitemap is published but not submitted to Bing | Bing and assistants that rely on it |
@@ -206,10 +215,11 @@ Report the whole queue at G0 and the open part at every gate.
 | H22 | Roee | CLOSED 2026-12-20. Roee consented, but the agent's own safety rules forbid it to create an account with a password or type a password into the live auth system, even with consent. Instead the real-email runs (sign-up confirm, password reset to new password) go into the G1 report's "מה לבדוק" list for Roee to click; automated tests keep the email step as a dry run | none | G1 report |
 | H23 | Roee + Roy | RESOLVED 2026-12-21: fact sheet approved by Roee, status approved, used as written | - | - |
 | H24 | Roee | RESOLVED 2026-12-21: content/seo approved by Roee, status approved, used as written | - | - |
-| H25 | Roy | Zoom recordings (Roee, 21 Dec: transcript and notes only, video deleted within a week). Still open: which tool makes the transcript (Zoom's own or another service), and how long transcripts and notes are kept | Zoom's own transcript; notes kept as long as the rest of the client file | Privacy policy text (H8) |
+| H25 | Roy | Default set 2026-12-23: transcript and notes kept 3 years after the service ends, with the client file; recording only with the client's consent. Still open: which tool makes the transcript | The default stands | Nothing |
 | H26 | Roee | Supabase "leaked password protection" (Authentication settings, checks new passwords against known leaks). It is an auth setting and may need a paid plan; Roee decides | Off | Nothing; hardening only |
 | H27 | Roee | RESOLVED 2026-12-21: Roee approved after a test showed a deleted email can sign up again. Daily job `delete-incomplete-accounts` (03:17 UTC) is active. First run deletes the unverified May signup; Roee's test account goes on 27 Dec unless he gives consent on the new site | - | - |
-| H11 | Roy | Business details for the legal pages: registered business name, עוסק number, address, contact email | Marked placeholders | Publishing terms |
+| H11 | Roy | Three details for the legal pages, required by Consumer Protection Law s.14ג(א): עוסק number, address in Israel, address in Italy (each address in Hebrew and Latin letters). They go into `content/legal/business.json`; the pages then stop being drafts by themselves | Marked placeholders, pages noindex | G1 merge |
+| H28 | Roy | Confirm or correct the ten defaults Claude wrote into the terms on 2026-12-23 (list at the end of `content/legal/terms.he.md`) | The defaults stand | Nothing; must be right before the first payment |
 
 ## Decisions
 
@@ -412,7 +422,31 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 - 2026-12-21 (agent): one real call-back submitted to production through the site
   to test the full path; the test row was deleted by its id right after.
 
-## Content problems for the parallel chats and Roy
+- 2026-12-21 (Roee, recorded late, from the claude.ai project memory): the first phone
+  call is free; for every service the client pays only after it, through Roy's personal
+  offer; full planning is an advance and then the balance after the plan is approved;
+  consultation and advisory have no advance.
+- 2026-12-23 (Roee): build without waiting for a lawyer's approval; the agent fills in
+  every missing detail it reasonably can. New status `owner-approved` in content/legal:
+  released by Roee, not reviewed by a professional. A legal page is final only when
+  released AND no business detail is missing (`final` in src/lib/legal.ts).
+- 2026-12-23 (agent): content/legal rewritten on Roee's direct instruction. Defaults
+  that commit Roy are listed at the end of terms.he.md (H28).
+- 2026-12-23 (agent): service buttons open the call-back form with the service chosen,
+  instead of registration: a visitor talks to Roy before there is anything to pay.
+  Registration stays reachable from the sign-in page.
+- 2026-12-23 (agent): "ביטול עסקה" is a public page linked from every footer, not only a
+  client-area button: clients pay through a personal offer and may have no account.
+  Built now, not in M3, because Roy already sells by hand. No spam trap on it.
+- 2026-12-23 (agent): cancel page and new homepage texts are agent-written, not reviewed.
+
+## Content problems for the parallel chats
+
+- content/seo, content/emails, content/questionnaire, content/pages/services and
+  content/ai-search/fact-sheet still describe the old flow (pay first, then a call).
+  Update them before M2/M3 use them. content/emails also has the Israeli WhatsApp number.
+
+## Content problems, older: the parallel chats and Roy
 
 - Fact for the legal texts (privacy processors table): the Supabase project is in
   eu-west-1 (Ireland), verified 2026-12-21. The placeholder "[to confirm]" for
@@ -446,6 +480,10 @@ One line each: date, decision, reason. Roee can veto at the next gate.
 ## Session log
 
 Newest first. Two or three lines per session: what was done, what is next.
+
+- 2026-12-23, seventeenth run (claude.ai chat, built in a clone, brought in as a branch):
+  legal texts completed, free-call-first copy, cancel page plus migration, phone overflow
+  fixed. 486 tests green on Chrome for Testing. Next: H11, then the G1 merge, then M3.
 
 - 2026-12-21, sixteenth run: re-signup after deletion verified; deletion
   schedule applied on Roee's approval.

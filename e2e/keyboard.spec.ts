@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // Keyboard path: Tab reaches every interactive element of the page in order,
 // starting with the skip link, and every focused element shows a visible focus
 // ring. Reduced motion turns transitions and smooth scrolling off.
-const PAGES = ['', '/reviews', '/privacy', '/auth/login', '/auth/register', '/auth/forgot-password', '/no-such-page'];
+const PAGES = ['', '/reviews', '/privacy', '/terms', '/accessibility', '/cancel', '/auth/login', '/auth/register', '/auth/forgot-password', '/no-such-page'];
 
 for (const locale of ['he', 'en'] as const) {
   for (const path of PAGES) {

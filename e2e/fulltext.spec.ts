@@ -5,7 +5,7 @@ import en from '../src/messages/en.json' with { type: 'json' };
 // Every public page must carry its complete text in the first HTML response,
 // for crawlers and agents that do not run JavaScript (BRIEF, "Machines as an
 // audience"). Compares the plain HTTP response with the rendered page.
-const PAGES = ['', '/reviews', '/privacy', '/terms', '/accessibility', '/callback/thanks'];
+const PAGES = ['', '/reviews', '/privacy', '/terms', '/accessibility', '/callback/thanks', '/cancel', '/cancel/sent'];
 const messages = { he, en } as const;
 
 const decode = (s: string) =>

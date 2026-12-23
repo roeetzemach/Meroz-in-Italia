@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { submitCallback, type CallbackState } from '@/app/actions/callback';
 import { whatsappLink } from '@/lib/contact';
@@ -15,11 +15,24 @@ export default function CallbackForm({ locale, services }: Props) {
   const [state, action, pending] = useActionState<CallbackState, FormData>(submitCallback, {});
   const v = state.values;
   const fe = state.fieldErrors ?? {};
+
+  // A service card's button jumps here; its service is then already chosen. Without
+  // JavaScript the jump still works and the visitor picks the service.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const id = (e.target as Element | null)?.closest?.('[data-callback-service]')?.getAttribute('data-callback-service');
+      const select = document.getElementById('cb-service') as HTMLSelectElement | null;
+      if (id && select) select.value = id;
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   // React resets a form after its action runs; a select only takes a new defaultValue
   // when it remounts, hence the keys below, so a picked value survives a field error.
 
   return (
-    <form action={action} noValidate className="callback-form" aria-labelledby="callback-title">
+    <form id="callback" action={action} noValidate className="callback-form" aria-labelledby="callback-title">
       <h3 id="callback-title" className="callback-title">{t('title')}</h3>
 
       {state.formError ? (

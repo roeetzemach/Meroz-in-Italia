@@ -70,8 +70,8 @@
             "Written area guides + recommendations",
             "Support throughout your trip"
           ],
-          "payment": "An advance on booking. The final price is set in a call with Roy according to the trip, and the remainder is paid after you approve the itinerary.",
-          "cta": "Let's start"
+          "payment": "The first call is by phone and free. Roy then sends you a personal offer with the full price. You pay an advance, and the balance after you approve the itinerary.",
+          "cta": "Start with a free call"
         },
         {
           "id": "consultation",
@@ -84,8 +84,8 @@
             "Trip outline",
             "Full overview of the areas"
           ],
-          "payment": "Paid in full up front, then the call is scheduled. You see the amount before you pay.",
-          "cta": "Book a call"
+          "payment": "The first call is by phone and free. Roy then sends you a personal offer with the price, and you pay before the consultation call.",
+          "cta": "Start with a free call"
         },
         {
           "id": "existing_trip",
@@ -97,8 +97,8 @@
             "Recommendations to improve it and fill the gaps",
             "Places that aren't in any guidebook"
           ],
-          "payment": "Paid in full up front; you send your itinerary, then the call is scheduled. You see the amount before you pay.",
-          "cta": "Send your itinerary"
+          "payment": "The first call is by phone and free. Roy then sends you a personal offer with the price, and you pay before the call about your itinerary.",
+          "cta": "Start with a free call"
         }
       ]
     },
@@ -108,15 +108,15 @@
       "intro": "This is how Full Trip Planning works, step by step.",
       "steps": [
         {
-          "title": "Choose a service",
-          "text": "Pick what suits you and pay the advance."
+          "title": "A first phone call",
+          "text": "You tell Roy about your trip, at no cost, and he sends you a personal offer with the price."
         },
         {
-          "title": "Questionnaire and first call",
-          "text": "Fill out a personal questionnaire and schedule the first Zoom call."
+          "title": "Advance, questionnaire and booking",
+          "text": "You pay the advance, fill out a personal questionnaire and schedule a Zoom call."
         },
         {
-          "title": "Getting to know you",
+          "title": "Discovery call",
           "text": "We get to know each other, understand what you love and agree on the general direction."
         },
         {
@@ -125,7 +125,7 @@
         },
         {
           "title": "Fine-tune and approve",
-          "text": "We go over the itinerary together, change what's needed, and you give final approval."
+          "text": "We go over the itinerary together, change what's needed, you give final approval and pay the balance."
         },
         {
           "title": "Off you go",
@@ -195,7 +195,7 @@
         {
           "id": "cost",
           "q": "How much does it cost?",
-          "a": "It depends on the service. The consultation call and the existing trip advisory each have a fixed price, paid up front. For full trip planning you pay an advance, and Roy sets the final price in a call, based on your trip. You always see the exact amount before you pay."
+          "a": "The price depends on the service and on your trip. The first call with Roy is by phone and free. He then sends you a personal offer with the full price, and you pay only if you decide to go ahead. For full trip planning you pay an advance, and the balance after you approve the itinerary."
         },
         {
           "id": "difference",
@@ -220,7 +220,7 @@
         {
           "id": "calls",
           "q": "How do the calls with Roy take place?",
-          "a": "On Zoom. After you pay, you pick a day and time on the site that suit you and get an email with the link. Roy lives in Tuscany, and times on the site are shown in Israel time."
+          "a": "The first call is by phone, and the calls after payment are on Zoom. You set a day and time that suit you and get a link to the call. Roy lives in Tuscany, and times are set in Israel time."
         },
         {
           "id": "payment",
@@ -446,7 +446,7 @@
     "business": "Meroz in Italia, Roy Meroz, exempt dealer (Israel)",
     "toc": "On this page",
     "draftTitle": "Draft.",
-    "draftBody": "This text has not yet been approved by a professional. Details in square brackets are still missing.",
+    "draftBody": "Details in square brackets are still missing, so this text is not final yet.",
     "contactTitle": {
       "privacy": "A question about your information?",
       "terms": "A question about the terms?",
@@ -473,5 +473,44 @@
     "name": "Meroz in Italia",
     "founder": "Roy Meroz",
     "description": "Roy Meroz lives in Tuscany and plans Tuscany trips as Meroz in Italia: full trip planning, a consultation call, or a review of your own itinerary."
+  },
+  "cancel": {
+    "link": "Cancel a transaction",
+    "metaTitle": "Cancel a transaction",
+    "title": "Cancel a transaction",
+    "intro": "Use this page to tell Roy that you want to cancel a service you paid for. You do not need to give a reason.",
+    "nameLabel": "Full name",
+    "nameRequired": "Your name is missing. Write the name you ordered with.",
+    "contactLabel": "The email or phone number you ordered with",
+    "contactHelp": "Roy will send you a confirmation of the cancellation here.",
+    "contactRequired": "An email or phone number is missing. Without one we cannot find the order.",
+    "contactInvalid": "This looks incomplete. Write an email like name@example.com or a phone number.",
+    "serviceLabel": "Which service do you want to cancel?",
+    "services": {
+      "full_planning": "Full Trip Planning",
+      "consultation": "Consultation Call",
+      "existing_trip": "Existing Trip Advisory",
+      "other": "Other, or not sure"
+    },
+    "noteLabel": "Anything Roy should know? (optional)",
+    "submit": "Send cancellation notice",
+    "submitting": "Sending...",
+    "error": "The notice was not sent. Email it to info@merozinitalia.com or send it on WhatsApp; that counts as a cancellation notice too.",
+    "rateLimit": "We received a cancellation notice from you a moment ago. There is no need to send it again.",
+    "privacy": "We use these details only to handle the cancellation. You do not have to give them here, and you can cancel in other ways too. More about your information in the <link>Privacy Policy</link>.",
+    "rulesTitle": "What happens next",
+    "rules": [
+      "Roy confirms that your notice arrived and checks the order.",
+      "If a refund is due, it is paid within 14 days of the day the notice was received.",
+      "Section 6 of the terms says when you can cancel and how much is refunded."
+    ],
+    "termsLink": "Cancellation terms",
+    "otherTitle": "Other ways to cancel",
+    "other": "You can also cancel by email to <email></email>, on WhatsApp or by phone at <phone></phone>.",
+    "whatsapp": "Cancel on WhatsApp",
+    "waMsg": "Hello Roy, I want to cancel a transaction. My name: ",
+    "successTitle": "Your cancellation notice was saved",
+    "successBody": "Roy will get back to you to confirm. If you have not heard back within 2 business days, message him on WhatsApp.",
+    "backHome": "Back to the home page"
   }
 }

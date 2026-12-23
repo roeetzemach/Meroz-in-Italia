@@ -317,6 +317,9 @@ Exit
       `docs/agent/reports/G1.md`.
 - [ ] G1 report sent. Approval received. Merged. Production smoke suite green.
 
+Decision 2026-12-23 (Roee): publish with the professional review still pending. The
+placeholder rule below stands (H11).
+
 G1 cannot publish with: any placeholder, an unanswered refund policy, or legal
 text that no professional has approved. The agent's own review of the legal texts
 is part of the G1 report and does not replace that approval. If Roee decides to
@@ -365,7 +368,7 @@ Build
 - [ ] Client area completed to its artboard: progress steps, next meeting with
       add-to-calendar and reschedule, payments with receipt link, questionnaire
       status, files empty state.
-- [ ] "ביטול עסקה" link, prominent on the homepage and every page, once deals can
+- [x] (2026-12-23, `e2e/cancel.spec.ts`, evidence/m1/legal-2026-12-23.md; migration not applied) "ביטול עסקה" link, prominent on the homepage and every page, once deals can
       be made on the site (Consumer Protection Law s.14ט(ב); legal review T-list).
       Added 2026-12-20 by the agent.
 - [ ] Cancellation consent, first time (handoff 2026-12-21): in checkout a required,

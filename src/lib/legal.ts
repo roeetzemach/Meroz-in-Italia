@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import business from '../../content/legal/business.json';
 
 // Legal texts are written in parallel chats into content/legal/ (CLAUDE.md, "Texts
 // written in parallel chats"). This reads them at build time and turns the small
@@ -22,7 +23,29 @@ export type LegalText = {
   updated: string | null;
   blocks: Block[];
   placeholders: number;
+  /** The text may be published: released by its owner and no detail missing. */
+  final: boolean;
 };
+
+// `approved`: a professional approved the text. `owner-approved`: Roee released it
+// without waiting for a professional (his decision, 2026-12-23).
+const RELEASED = ['approved', 'owner-approved'];
+
+// Business details only Roy can give. Null shows a marked placeholder and keeps the
+// page a draft, so a missing detail can never be published by mistake.
+const MISSING = {
+  he: { dealerNumber: '[מספר עוסק]', addressIsrael: '[כתובת בישראל]', addressItaly: '[כתובת באיטליה]' },
+  en: { dealerNumber: '[dealer number]', addressIsrael: '[address in Israel]', addressItaly: '[address in Italy]' },
+} as const;
+
+type Business = { dealerNumber: string | null; addressIsrael: { he: string | null; en: string | null }; addressItaly: { he: string | null; en: string | null } };
+
+export function fillBusiness(raw: string, locale: 'he' | 'en', b: Business = business as Business): string {
+  return raw
+    .replaceAll('{{dealerNumber}}', b.dealerNumber || MISSING[locale].dealerNumber)
+    .replaceAll('{{addressIsrael}}', b.addressIsrael[locale] || MISSING[locale].addressIsrael)
+    .replaceAll('{{addressItaly}}', b.addressItaly[locale] || MISSING[locale].addressItaly);
+}
 
 const NOT_PAGE_TEXT = /^##\s+(שאלות פתוחות|open questions)/i;
 // No \b here: in JavaScript \b does not see Hebrew letters as word characters.
@@ -35,7 +58,7 @@ export function isLegalDoc(s: string): s is LegalDoc {
 
 export function loadLegal(doc: LegalDoc, locale: 'he' | 'en'): LegalText {
   const raw = readFileSync(path.join(process.cwd(), 'content', 'legal', `${doc}.${locale}.md`), 'utf8');
-  return parseLegal(raw);
+  return parseLegal(fillBusiness(raw, locale));
 }
 
 export function parseLegal(raw: string): LegalText {
@@ -95,5 +118,5 @@ export function parseLegal(raw: string): LegalText {
   const all = [title, updated ?? '', ...blocks.flatMap((b) =>
     b.type === 'ul' || b.type === 'ol' ? b.items : b.type === 'table' ? [...b.head, ...b.rows.flat()] : [b.text])].join('\n');
   const placeholders = (all.match(/\[[^\]]+\](?!\()/g) ?? []).length;
-  return { status, title, updated, blocks, placeholders };
+  return { status, title, updated, blocks, placeholders, final: RELEASED.includes(status) && placeholders === 0 };
 }
