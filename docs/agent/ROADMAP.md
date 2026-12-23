@@ -65,8 +65,8 @@ tooling every later milestone depends on. No visible feature work.
       findings. Evidence 2026-12-21: `supabase/migrations/20260306000000_baseline.sql`
       (reconstructed from the catalog, no pg_dump), `evidence/m1/db-2026-12-21.md`.
       Found and fixed: any user could make themselves admin (20261221140000).
-- [ ] Claimed vs actual: go through "Old checklist" in STATE and mark each item
-      verified or false, with evidence.
+- [x] Claimed vs actual: go through "Old checklist" in STATE and mark each item
+      verified or false, with evidence. Done 2026-12-24, results in STATE.
 - [ ] Confirm a pushed branch produces a Vercel preview URL and that Supabase
       auth works on it (redirect URL allow-list may need the preview domain: H-item
       if so).
@@ -93,8 +93,9 @@ tooling every later milestone depends on. No visible feature work.
 - [x] Mockups of the other launch screens added to the same canvas: register,
       login, forgot password, checkout, scheduling, not found, client area,
       legal page template.
-- [ ] Roee looks at the other screens and approves or changes them (H12).
-- [ ] Roee decides whether the call-back form is in scope for M1 (H13).
+- [x] Roee looks at the other screens and approves or changes them (H12). Approved 2026-12-21.
+- [x] Roee decides whether the call-back form is in scope for M1 (H13). In scope: he
+      asked for changes to it and for its table on 2026-12-21.
 
 G0 does not wait for GD. M1 tasks that are not visual (legal drafts, account
 flows, SEO files) do not wait for GD either.
@@ -135,17 +136,16 @@ Redesign (after GD)
       sign out works with JS off). Screenshots `evidence/m1/dashboard-*`. Checked
       through a local-only test view (`/qa-dashboard`, 404 on Vercel), because the
       agent does not sign in to production; Roee checks the real one at G1.
-- [ ] Call-back form, if H13 says yes: saves a lead on the server, validates,
+- [x] Call-back form, if H13 says yes: saves a lead on the server, validates,
       rate-limits, shows a translated confirmation. Needs a migration (H1).
       Progress 2026-12-20, commit e77517d: form, server action, validation, honeypot,
       thank-you page and migration `20261220120000_callback_requests.sql` (insert-only
       RLS, consent time and policy version, rate-limit trigger) built; `e2e/callback.spec.ts`
       green (labels, errors, kept values, dry-run success, works with JS off).
-      NOT ticked: the insert and the rate limit are untested against a real table until
-      the migration is applied (H1, at the gate). Until then a real submission shows
-      the translated error message, never a raw one.
-- [ ] Roy's photo in the about section (H9). Until it arrives the slot stays a
-      marked placeholder and blocks publishing.
+      Table applied 2026-12-21; insert, rate limit and one real submission pass
+      (`evidence/m1/db-2026-12-21.md`).
+- [x] Roy's photo in the about section (H9). Evidence 3361a0f,
+      `evidence/m1/about-photo-he-*.png`.
 
 Pricing and copy
 - [x] Remove every amount from the site, in both locale files and in any
@@ -295,6 +295,9 @@ Handoff 2026-12-21 (Roee's planning chat, `~/Downloads/claude-code-handoff.md`)
       screen; time stored. Evidence 3361a0f: `e2e/auth.spec.ts`, `e2e/consent.spec.ts`.
 - [x] `profiles.privacy_accepted_at`; incomplete accounts (no privacy consent, or
       email not verified) listed and deleted automatically after 7 days.
+      BUG found 2026-12-24: the live site (main) records no consent, so the job would
+      delete every live signup after 7 days. Nobody affected so far. Fix written and
+      tested, not applied: 20261224120000 (H29).
       Progress 2026-12-21: columns, consent sync trigger, list view and delete
       function applied and tested. Daily schedule applied 2026-12-21 after Roee
       approved the list; re-signup with a deleted email tested (rolled back).

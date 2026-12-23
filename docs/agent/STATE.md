@@ -11,6 +11,12 @@ Last updated: 2026-12-23 (seventeenth run, from a claude.ai chat)
   approval, fill in what you can". H8 no longer blocks. Done on this branch: legal
   texts completed (he, en), homepage moved to the free-call-first payment flow,
   `/[locale]/cancel`, call-back form no longer wider than a phone screen.
+- URGENT, before 27 Dec 03:17 UTC: H29 (deletion job fix, migration 20261224120000,
+  needs Roee's OK to apply). At the G1 merge add a migration that replaces
+  'infinity' in public.incomplete_accounts with the go-live time.
+- 2026-12-24: commit 0804992 (claude.ai chat, via bundle) reviewed and retested on
+  this Mac: 486 passed, 44 skipped. `Claude outputs/` holds Roee's copy of the
+  bundle: untracked, do not commit or delete.
 - What still blocks the G1 merge: H11 (three business details, one file:
   `content/legal/business.json`) and Roee's go-ahead for the push. At the merge,
   apply migration 20261223120000 (cancellation_requests) first.
@@ -160,29 +166,18 @@ Evidence: `docs/agent/evidence/g0/`, produced by `node scripts/audit-live.mjs`.
 
 ## Old checklist - claimed, never verified
 
-From the claude.ai project instructions, last edited March 2026. Status
-2026-12-20: every database and auth item below is UNVERIFIABLE because the
-Supabase project no longer resolves (H16). From the code:
-- Service intent in `raw_user_meta_data` on email signup: TRUE in code
-  (`register/page.tsx`, `options.data.service_type`).
-- sessionStorage `pending_service`: TRUE in code, but nothing reads it back
-  after the Google round trip (the callback route is server-side). Intent is
-  lost on Google sign-up. Fix in M3 ("service intent survives OAuth").
-- Vercel preset, Vercel env vars: no Vercel access. Production does build and
-  serve, and the bundle carries the Supabase URL, so the env vars are set.
-
-- 14 tables with RLS policies in Supabase
-- `handle_new_user()` trigger creates a profile row and a lead row on signup
-- `is_admin()` function exists
-- Auth: email+password, magic link, Google OAuth, published to production
-- Supabase Site URL set to https://merozinitalia.com, redirect allow-list has
-  production and localhost
-- Environment variables set in Vercel
-- Service intent (`full_planning`, `consultation`, `existing_trip`) saved in
-  `raw_user_meta_data` on email signup, and in sessionStorage `pending_service`
-  for Google sign-in
-- Vercel Framework Preset is "Next.js"
-- A July 2026 audit "passed". Its findings were never recorded. Treat as not done.
+Checked 2026-12-24 against the evidence named on each line.
+- 14 tables with RLS: TRUE (`evidence/m1/db-2026-12-21.md`). But the rules let any
+  user make themselves admin; fixed 2026-12-21.
+- `handle_new_user()` creates profile and lead: TRUE. `is_admin()` exists: TRUE.
+- Email+password, magic link, Google enabled: TRUE (public auth settings,
+  2026-12-24). A real Google sign-in is still untested.
+- Supabase Site URL and allow-list: was FALSE, corrected by Roee 2026-12-20 (H20).
+- Vercel env vars and "Next.js" preset: no Vercel access; production builds, serves
+  and reaches Supabase, so they work in practice.
+- Service intent saved on email signup: TRUE in code. For Google: FALSE in effect,
+  `pending_service` is never read back (M3 task).
+- "A July 2026 audit passed": no record exists. Treat as not done.
 
 ## Human queue
 
@@ -218,6 +213,7 @@ Report the whole queue at G0 and the open part at every gate.
 | H25 | Roy | Default set 2026-12-23: transcript and notes kept 3 years after the service ends, with the client file; recording only with the client's consent. Still open: which tool makes the transcript | The default stands | Nothing |
 | H26 | Roee | Supabase "leaked password protection" (Authentication settings, checks new passwords against known leaks). It is an auth setting and may need a paid plan; Roee decides | Off | Nothing; hardening only |
 | H27 | Roee | RESOLVED 2026-12-21: Roee approved after a test showed a deleted email can sign up again. Daily job `delete-incomplete-accounts` (03:17 UTC) is active. First run deletes the unverified May signup; Roee's test account goes on 27 Dec unless he gives consent on the new site | - | - |
+| H29 | Roee | OK to apply 20261224120000 to production. The daily deletion treats every signup on today's live site as incomplete, because the old site records no consent. The fix: missing consent counts only after the new site is live | Not applied; first wrong deletion possible 27 Dec 03:17 UTC (Roee's test account) | Real clients who sign up on the live site |
 | H11 | Roy | Three details for the legal pages, required by Consumer Protection Law s.14ג(א): עוסק number, address in Israel, address in Italy (each address in Hebrew and Latin letters). They go into `content/legal/business.json`; the pages then stop being drafts by themselves | Marked placeholders, pages noindex | G1 merge |
 | H28 | Roy | Confirm or correct the ten defaults Claude wrote into the terms on 2026-12-23 (list at the end of `content/legal/terms.he.md`) | The defaults stand | Nothing; must be right before the first payment |
 
@@ -439,6 +435,9 @@ One line each: date, decision, reason. Roee can veto at the next gate.
   client-area button: clients pay through a personal offer and may have no account.
   Built now, not in M3, because Roy already sells by hand. No spam trap on it.
 - 2026-12-23 (agent): cancel page and new homepage texts are agent-written, not reviewed.
+
+- 2026-12-24 (agent): my error: the deletion schedule went live on 21 Dec before the
+  site that records consent. Fix waits for Roee (H29).
 
 ## Content problems for the parallel chats
 
